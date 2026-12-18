@@ -1,0 +1,14 @@
+# Copyright 2026 Open Marine Stereo Project
+# SPDX-License-Identifier: Apache-2.0
+
+board:
+  name: marine_stereo_v1
+  full_name: Open Marine Stereo V1 (Headless NMEA 2000 Black Box)
+  vendor: marine-stereo
+  socs:
+    - name: mimxrt1176
+  revision:
+    format: "letter"
+    default: "A"
+    revisions:
+      - name: "A"

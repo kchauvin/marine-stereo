@@ -1,0 +1,63 @@
+/*
+ * Copyright 2026 Open Marine Stereo Project
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * Enable V2 front-bezel expansion: 2-lane MIPI-DSI panel (J_DSI / LCDIFv2),
+ * PWM backlight (FlexPWM1_A2), LPI2C3 capacitive touch controller, rotary
+ * quadrature volume encoder (gpio-qdec), and 5 helm UI pushbuttons (J_UI).
+ */
+
+/ {
+	aliases {
+		lcd0 = &lcdifv2;
+		qdec0 = &ui_qdec;
+	};
+
+	dsi_touch: mipi_touch {
+		compatible = "gpio-nexus";
+		#gpio-cells = <2>;
+		gpio-map-mask = <0xffffffff 0xffffffc0>;
+		gpio-map-pass-thru = <0 0x3f>;
+		gpio-map = <0 0 &gpio4 25 0>, /* DISP_EN  (GPIO_DISP_B1_04) */
+			   <1 0 &gpio4 26 0>, /* TOUCH_INT_N (GPIO_DISP_B1_05) */
+			   <2 0 &gpio4 1 0>;  /* TOUCH_RST_N (GPIO_AD_34) */
+	};
+};
+
+&lcdifv2 {
+	status = "okay";
+};
+
+&mipi_dsi {
+	status = "okay";
+};
+
+&flexpwm1_pwm2 {
+	status = "okay";
+};
+
+&dsi_backlight_pwm {
+	status = "okay";
+};
+
+&lpi2c3 {
+	status = "okay";
+
+	ft5336_touch: ft5336@38 {
+		compatible = "focaltech,ft5336";
+		reg = <0x38>;
+		int-gpios = <&gpio4 26 GPIO_ACTIVE_LOW>;
+		reset-gpios = <&gpio4 1 GPIO_ACTIVE_LOW>;
+		status = "okay";
+	};
+};
+
+&ui_keys {
+	pinctrl-0 = <&pinmux_ui_gpios>;
+	pinctrl-names = "default";
+	status = "okay";
+};
+
+&ui_qdec {
+	status = "okay";
+};

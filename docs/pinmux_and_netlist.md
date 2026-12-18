@@ -84,17 +84,17 @@ Every `BT_CFG` ball carries a **`47 kΩ` pull-down to `GND`** (`12'h000`). Only 
 | `BT_CFG05` | `A14` | `GPIO_DISP_B1_11` | Reserved / Spare Strap Only | Dedicated `47 kΩ` PD (`0`), no external driver |
 | `BT_CFG06` | `E8` | `GPIO_DISP_B2_00` | Optional `TAS6584` `SDOUT` (`R_SDOUT_DNP`) | `R_SDOUT_DNP` unpopulated + `47 kΩ` PD (`0`) |
 | `BT_CFG07` | `F8` | `GPIO_DISP_B2_01` | Reserved / Spare Strap Only | Dedicated `47 kΩ` PD (`0`), no external driver |
-| `BT_CFG08` | `E9` | `GPIO_DISP_B2_02` | `ETH_RMII_TXD0` (DNP `U16.17`) | Connected only to hi-Z `U16` input + `47 kΩ` PD (`0`) |
-| `BT_CFG09` | `D7` | `GPIO_DISP_B2_03` | `ETH_RMII_TXD1` (DNP `U16.18`) | Connected only to hi-Z `U16` input + `47 kΩ` PD (`0`) |
-| `BT_CFG10` | `C7` | `GPIO_DISP_B2_04` | `ETH_RMII_TX_EN` (DNP `U16.16`) | Connected only to hi-Z `U16` input + `47 kΩ` PD (`0`) |
-| `BT_CFG11` | `C9` | `GPIO_DISP_B2_05` | `ETH_RMII_REF_CLK` (DNP `U16.6 XI`) | Connected only to hi-Z clock input `U16.6` + `47 kΩ` PD (`0`) |
+| `BT_CFG08` | `E9` | `GPIO_DISP_B2_02` | `ETH_RMII_TXD0` (DNP `U16.23`) | Connected only to hi-Z `U16` input + `47 kΩ` PD (`0`) |
+| `BT_CFG09` | `D7` | `GPIO_DISP_B2_03` | `ETH_RMII_TXD1` (DNP `U16.24`) | Connected only to hi-Z `U16` input + `47 kΩ` PD (`0`) |
+| `BT_CFG10` | `C7` | `GPIO_DISP_B2_04` | `ETH_RMII_TX_EN` (DNP `U16.1`) | Connected only to hi-Z `U16` input + `47 kΩ` PD (`0`) |
+| `BT_CFG11` | `C9` | `GPIO_DISP_B2_05` | `ETH_RMII_REF_CLK` (DNP `U16.13 XI`) | Connected only to hi-Z clock input `U16.13` + `47 kΩ` PD (`0`) |
 
 ---
 
 ## 3. Complete DRC-Verified Functional Pinmux & Netlist Table (`82` Muxed Balls + `9` Dedicated MIPI/USB Balls)
 
 > [!NOTE]
-> All `iomuxc_*` labels below match NXP/Zephyr `mimxrt1176avm8a-pinctrl.dtsi` / `mimxrt1176cvm8a-pinctrl.dtsi` (`hal_nxp`) verbatim. Note that on `MIMXRT1176`, `GPIO_AD_00` (`N12`) maps to `GPIO8_IO31`, while `GPIO9_IO00` starts at `GPIO_AD_01` (`R14`).
+> All `iomuxc_*` labels below match NXP/Zephyr `mimxrt1176avm8a-pinctrl.dtsi` / `mimxrt1176cvm8a-pinctrl.dtsi` (`hal_nxp`) verbatim. Note that on `MIMXRT1176`, `GPIO_AD_00` (`N12`) maps to `GPIO8_IO31` (`ALT10`) or `GPIO2_IO31` (`ALT5`), while `GPIO9_IO00` (`ALT10`) / `GPIO3_IO00` (`ALT5`) starts at `GPIO_AD_01` (`R14`). Because `ALT5` (`gpio_mux2..5` -> `&gpio2..&gpio5`) shares the exact same BGA balls while supporting NVIC interrupts on both Cortex-M7 and Cortex-M4 (whereas `CM7_GPIO2/3` / `gpio8..11` lack NVIC lines in standard Zephyr DT), the Zephyr board `marine_stereo_v1-pinctrl.dtsi` selects `ALT5` (`gpio_mux2..5`) for all GPIO pins.
 
 ### 3.1 FlexSPI1 QSPI NOR Flash (`U2` `IS25LP128F-JBLE`, `3.3 V` `NVCC_SD2`)
 
@@ -131,21 +131,21 @@ Every `BT_CFG` ball carries a **`47 kΩ` pull-down to `GND`** (`12'h000`). Only 
 
 | Ball | Pad Name | IO Rail | ALT | Zephyr Pinctrl Label | Net Name | Dir | Pull / Term | Destination |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `N15` | `GPIO_AD_17` | `NVCC_GPIO` | `ALT0` | `iomuxc_gpio_ad_17_sai1_mclk` | `AUD_MCLK_12M288` | Out | `33 Ω` series | `U14` `PCM1862.SCKI` |
-| `K12` | `GPIO_AD_22` | `NVCC_GPIO` | `ALT0` | `iomuxc_gpio_ad_22_sai1_tx_bclk` | `AMP_ADC_BCLK` | Out | `33 Ω` series (`3.072 MHz` I2S / `6.144 MHz` TDM4) | `U12` `TAS6584.SCLK` & `U14` `PCM1862.BCK` |
-| `J12` | `GPIO_AD_23` | `NVCC_GPIO` | `ALT0` | `iomuxc_gpio_ad_23_sai1_tx_sync` | `AMP_ADC_FSYNC` | Out | `33 Ω` series (`48.000 kHz`) | `U12` `TAS6584.FSYNC` & `U14` `PCM1862.LRCK` |
-| `K14` | `GPIO_AD_21` | `NVCC_GPIO` | `ALT0` | `iomuxc_gpio_ad_21_sai1_tx_data00` | `AMP_TDM_SDIN` | Out | `33 Ω` series | `U12` `TAS6584.SDIN` |
-| `K13` | `GPIO_AD_20` | `NVCC_GPIO` | `ALT0` | `iomuxc_gpio_ad_20_sai1_rx_data00` | `ADC_I2S_DOUT` | In | `33 Ω` series | `U14` `PCM1862.DOUT` (sync to TX; zero ASRC needed) |
-| `M16` | `GPIO_AD_18` | `NVCC_GPIO` | `ALT10` | `iomuxc_gpio_ad_18_gpio9_io17` | `AMP_FAULT_N` | In | `10 kΩ` PU to `3V3_DIG` | `U12` `TAS6584./FAULT` |
-| `L16` | `GPIO_AD_19` | `NVCC_GPIO` | `ALT10` | `iomuxc_gpio_ad_19_gpio9_io18` | `AMP_WARN_N` | In | `10 kΩ` PU to `3V3_DIG` | `U12` `TAS6584./WARN` |
+| `N15` | `GPIO_AD_17` | `NVCC_GPIO` | `ALT0` | `iomuxc_gpio_ad_17_sai1_mclk` | `AUD_MCLK_12M288` | Out | `33 Ω` series | `U14A.15 SCKI` |
+| `K12` | `GPIO_AD_22` | `NVCC_GPIO` | `ALT0` | `iomuxc_gpio_ad_22_sai1_tx_bclk` | `AMP_ADC_BCLK` | Out | `33 Ω` series (`3.072 MHz` I2S / `6.144 MHz` TDM4) | `U12.5 SCLK` & `U14A.17 BCK` |
+| `J12` | `GPIO_AD_23` | `NVCC_GPIO` | `ALT0` | `iomuxc_gpio_ad_23_sai1_tx_sync` | `AMP_ADC_FSYNC` | Out | `33 Ω` series (`48.000 kHz`) | `U12.6 FSYNC` & `U14A.16 LRCK` |
+| `K14` | `GPIO_AD_21` | `NVCC_GPIO` | `ALT0` | `iomuxc_gpio_ad_21_sai1_tx_data00` | `AMP_TDM_SDIN` | Out | `33 Ω` series | `U12.7 SDIN_1` |
+| `K13` | `GPIO_AD_20` | `NVCC_GPIO` | `ALT0` | `iomuxc_gpio_ad_20_sai1_rx_data00` | `ADC_I2S_DOUT` | In | `33 Ω` series | `U14A.18 DOUT` (sync to TX; zero ASRC needed) |
+| `M16` | `GPIO_AD_18` | `NVCC_GPIO` | `ALT10` | `iomuxc_gpio_ad_18_gpio9_io17` | `AMP_FAULT_N` | In | `10 kΩ` PU to `3V3_DIG` | `U12.61 FAULT_N` |
+| `L16` | `GPIO_AD_19` | `NVCC_GPIO` | `ALT10` | `iomuxc_gpio_ad_19_gpio9_io18` | `AMP_WARN_N` | In | `10 kΩ` PU to `3V3_DIG` | `U12.9 GPIO_1 (/WARN)` |
 
 ### 3.5 SAI2 (`MOD1` `BM83` Async BT RX -> ASRC Pair A; `U13` `PCM5102A-Q1` Sync Pre-Out TX, `3.3 V` `NVCC_EMC2`)
 
 | Ball | Pad Name | IO Rail | ALT | Zephyr Pinctrl Label | Net Name | Dir | Pull / Term | Destination |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `T1` | `GPIO_EMC_B2_06` | `NVCC_EMC2` | `ALT2` | `iomuxc_gpio_emc_b2_06_sai2_rx_bclk` | `BT_I2S_BCLK` | In | `33 Ω` series (`BM83` I2S master) | `MOD1` `BM83.BCLK` |
-| `N1` | `GPIO_EMC_B2_05` | `NVCC_EMC2` | `ALT2` | `iomuxc_gpio_emc_b2_05_sai2_rx_sync` | `BT_I2S_LRCK` | In | `33 Ω` series | `MOD1` `BM83.LRCK` |
-| `M3` | `GPIO_EMC_B2_07` | `NVCC_EMC2` | `ALT2` | `iomuxc_gpio_emc_b2_07_sai2_rx_data` | `BT_I2S_DOUT` | In | `33 Ω` series | `MOD1` `BM83.DT_OUT` |
+| `T1` | `GPIO_EMC_B2_06` | `NVCC_EMC2` | `ALT2` | `iomuxc_gpio_emc_b2_06_sai2_rx_bclk` | `BT_I2S_BCLK` | In | `33 Ω` series (`BM83` I2S master) | `MOD1.3 SCLK1` |
+| `N1` | `GPIO_EMC_B2_05` | `NVCC_EMC2` | `ALT2` | `iomuxc_gpio_emc_b2_05_sai2_rx_sync` | `BT_I2S_LRCK` | In | `33 Ω` series | `MOD1.2 RFS1` |
+| `M3` | `GPIO_EMC_B2_07` | `NVCC_EMC2` | `ALT2` | `iomuxc_gpio_emc_b2_07_sai2_rx_data` | `BT_I2S_DOUT` | In | `33 Ω` series | `MOD1.4 DT1` |
 | `N2` | `GPIO_EMC_B2_09` | `NVCC_EMC2` | `ALT2` | `iomuxc_gpio_emc_b2_09_sai2_tx_bclk` | `PREOUT_I2S_BCK` | Out | `33 Ω` series (`3.072 MHz`) | `U13.13 BCK` (`U13.12 SCK` tied to `GND`) |
 | `R2` | `GPIO_EMC_B2_10` | `NVCC_EMC2` | `ALT2` | `iomuxc_gpio_emc_b2_10_sai2_tx_sync` | `PREOUT_I2S_LRCK` | Out | `33 Ω` series (`48.000 kHz`) | `U13.15 LRCK` |
 | `P1` | `GPIO_EMC_B2_08` | `NVCC_EMC2` | `ALT2` | `iomuxc_gpio_emc_b2_08_sai2_tx_data` | `PREOUT_I2S_DIN` | Out | `33 Ω` series | `U13.14 DIN` |
@@ -154,9 +154,9 @@ Every `BT_CFG` ball carries a **`47 kΩ` pull-down to `GND`** (`12'h000`). Only 
 
 | Ball | Pad Name | IO Rail | ALT | Zephyr Pinctrl Label | Net Name | Dir | Pull / Term | Destination |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `M2` | `GPIO_EMC_B2_12` | `NVCC_EMC2` | `ALT3` | `iomuxc_gpio_emc_b2_12_sai3_rx_bclk` | `FM_I2S_BCK` | In | `33 Ω` series (`TEF6686` master) | `U15` `TEF6686.IIS_BCK` |
-| `L4` | `GPIO_EMC_B2_11` | `NVCC_EMC2` | `ALT3` | `iomuxc_gpio_emc_b2_11_sai3_rx_sync` | `FM_I2S_WS` | In | `33 Ω` series | `U15` `TEF6686.IIS_WS` |
-| `K5` | `GPIO_EMC_B2_13` | `NVCC_EMC2` | `ALT3` | `iomuxc_gpio_emc_b2_13_sai3_rx_data` | `FM_I2S_SD` | In | `33 Ω` series | `U15` `TEF6686.IIS_SD_0` |
+| `M2` | `GPIO_EMC_B2_12` | `NVCC_EMC2` | `ALT3` | `iomuxc_gpio_emc_b2_12_sai3_rx_bclk` | `FM_I2S_BCK` | In | `33 Ω` series (`TEF6686` master) | `U15.18 I2S_BCK` |
+| `L4` | `GPIO_EMC_B2_11` | `NVCC_EMC2` | `ALT3` | `iomuxc_gpio_emc_b2_11_sai3_rx_sync` | `FM_I2S_WS` | In | `33 Ω` series | `U15.17 I2S_WS` |
+| `K5` | `GPIO_EMC_B2_13` | `NVCC_EMC2` | `ALT3` | `iomuxc_gpio_emc_b2_13_sai3_rx_data` | `FM_I2S_SD` | In | `33 Ω` series | `U15.16 I2S_SD_0` |
 
 ### 3.7 I2C Buses (`LPI2C1` FRAM, `LPI2C2` Audio ICs, `LPI2C3` V2 DSI Touch)
 
@@ -164,8 +164,8 @@ Every `BT_CFG` ball carries a **`47 kΩ` pull-down to `GND`** (`12'h000`). Only 
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | `R15` | `GPIO_AD_08` | `NVCC_GPIO` | `ALT1` | `iomuxc_gpio_ad_08_lpi2c1_scl` | `FRAM_I2C1_SCL` | Out | `2.2 kΩ` PU to `3V3_DIG` | `U3.6 SCL` (`FM24CL16B`) |
 | `R16` | `GPIO_AD_09` | `NVCC_GPIO` | `ALT1` | `iomuxc_gpio_ad_09_lpi2c1_sda` | `FRAM_I2C1_SDA` | I/O | `2.2 kΩ` PU to `3V3_DIG` | `U3.5 SDA` (`FM24CL16B`) |
-| `K2` | `GPIO_EMC_B2_00` | `NVCC_EMC2` | `ALT9` | `iomuxc_gpio_emc_b2_00_lpi2c2_scl` | `AUD_I2C2_SCL` | Out | `2.2 kΩ` PU to `3V3_DIG` | `U12.SCL`, `U14.SCL`, `U15.SCL` |
-| `K4` | `GPIO_EMC_B2_01` | `NVCC_EMC2` | `ALT9` | `iomuxc_gpio_emc_b2_01_lpi2c2_sda` | `AUD_I2C2_SDA` | I/O | `2.2 kΩ` PU to `3V3_DIG` | `U12.SDA`, `U14.SDA`, `U15.SDA` |
+| `K2` | `GPIO_EMC_B2_00` | `NVCC_EMC2` | `ALT9` | `iomuxc_gpio_emc_b2_00_lpi2c2_scl` | `AUD_I2C2_SCL` | Out | `2.2 kΩ` PU to `3V3_DIG` | `U12.13`, `U14A.24`, `U15.25` |
+| `K4` | `GPIO_EMC_B2_01` | `NVCC_EMC2` | `ALT9` | `iomuxc_gpio_emc_b2_01_lpi2c2_sda` | `AUD_I2C2_SDA` | I/O | `2.2 kΩ` PU to `3V3_DIG` | `U12.12`, `U14A.23`, `U15.24` |
 | `D11` | `GPIO_DISP_B1_02` | `NVCC_DISP1` | `ALT2` | `iomuxc_gpio_disp_b1_02_lpi2c3_scl` | `DSI_I2C3_SCL` | Out | `2.2 kΩ` PU to `3V3_DIG` | `J_DSI.20` (`SCL0`) |
 | `E11` | `GPIO_DISP_B1_03` | `NVCC_DISP1` | `ALT2` | `iomuxc_gpio_disp_b1_03_lpi2c3_sda` | `DSI_I2C3_SDA` | I/O | `2.2 kΩ` PU to `3V3_DIG` | `J_DSI.21` (`SDA0`) |
 
@@ -175,51 +175,51 @@ Every `BT_CFG` ball carries a **`47 kΩ` pull-down to `GND`** (`12'h000`). Only 
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | `L13` | `GPIO_AD_24` | `NVCC_GPIO` | `ALT0` | `iomuxc_gpio_ad_24_lpuart1_tx` | `DBG_UART1_TX` | Out | — | `J_DBG_UART.2` |
 | `M15` | `GPIO_AD_25` | `NVCC_GPIO` | `ALT0` | `iomuxc_gpio_ad_25_lpuart1_rx` | `DBG_UART1_RX` | In | `10 kΩ` PU to `3V3_DIG` | `J_DBG_UART.3` |
-| `D9` | `GPIO_DISP_B2_10` | `NVCC_DISP2` | `ALT2` | `iomuxc_gpio_disp_b2_10_lpuart2_tx` | `BT_UART2_TX` | Out | — | `MOD1` `BM83.HCI_RXD` |
-| `A6` | `GPIO_DISP_B2_11` | `NVCC_DISP2` | `ALT2` | `iomuxc_gpio_disp_b2_11_lpuart2_rx` | `BT_UART2_RX` | In | `10 kΩ` PU to `3V3_DIG` | `MOD1` `BM83.HCI_TXD` |
-| `B6` | `GPIO_DISP_B2_12` | `NVCC_DISP2` | `ALT3` | `iomuxc_gpio_disp_b2_12_lpuart2_cts_b` | `BT_UART2_CTS_N` | In | `10 kΩ` PU to `3V3_DIG` | `MOD1` `BM83.RTS` |
-| `A5` | `GPIO_DISP_B2_13` | `NVCC_DISP2` | `ALT3` | `iomuxc_gpio_disp_b2_13_lpuart2_rts_b` | `BT_UART2_RTS_N` | Out | — | `MOD1` `BM83.CTS` |
+| `D9` | `GPIO_DISP_B2_10` | `NVCC_DISP2` | `ALT2` | `iomuxc_gpio_disp_b2_10_lpuart2_tx` | `BT_UART2_TX` | Out | — | `MOD1.29 P8_6/UART_RXD` |
+| `A6` | `GPIO_DISP_B2_11` | `NVCC_DISP2` | `ALT2` | `iomuxc_gpio_disp_b2_11_lpuart2_rx` | `BT_UART2_RX` | In | `10 kΩ` PU to `3V3_DIG` | `MOD1.30 P8_5/UART_TXD` |
+| `B6` | `GPIO_DISP_B2_12` | `NVCC_DISP2` | `ALT3` | `iomuxc_gpio_disp_b2_12_lpuart2_cts_b` | `BT_UART2_CTS_N` | In | `10 kΩ` PU to `3V3_DIG` | `MOD1.31 P3_4/UART_RTS` |
+| `A5` | `GPIO_DISP_B2_13` | `NVCC_DISP2` | `ALT3` | `iomuxc_gpio_disp_b2_13_lpuart2_rts_b` | `BT_UART2_RTS_N` | Out | — | `MOD1.48 P3_7/UART_CTS` |
 
 ### 3.9 DNP `10/100` Ethernet RMII (`ENET` -> `U16` `DP83825IRMQR` DNP + `J_ETH` DNP)
 
 | Ball | Pad Name | IO Rail | ALT | Zephyr Pinctrl Label | Net Name | Dir | Pull / Term | Destination (All DNP in V1) |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `E9` | `GPIO_DISP_B2_02` | `NVCC_DISP2` | `ALT1` | `iomuxc_gpio_disp_b2_02_enet_tdata00` | `ETH_RMII_TXD0` | Out | `47 kΩ` PD (**Always populated** `BT_CFG08`) | `U16.17 TX_D0` |
-| `D7` | `GPIO_DISP_B2_03` | `NVCC_DISP2` | `ALT1` | `iomuxc_gpio_disp_b2_03_enet_tdata01` | `ETH_RMII_TXD1` | Out | `47 kΩ` PD (**Always populated** `BT_CFG09`) | `U16.18 TX_D1` |
-| `C7` | `GPIO_DISP_B2_04` | `NVCC_DISP2` | `ALT1` | `iomuxc_gpio_disp_b2_04_enet_tx_en` | `ETH_RMII_TX_EN` | Out | `47 kΩ` PD (**Always populated** `BT_CFG10`) | `U16.16 TX_EN` |
-| `C9` | `GPIO_DISP_B2_05` | `NVCC_DISP2` | `ALT2` | `iomuxc_gpio_disp_b2_05_enet_ref_clk` | `ETH_RMII_REF_CLK` | Out | `47 kΩ` PD (**Always populated** `BT_CFG11`); `22 Ω` DNP | `U16.6 XI` (`50 MHz` output from RT1176) |
-| `C6` | `GPIO_DISP_B2_06` | `NVCC_DISP2` | `ALT1` | `iomuxc_gpio_disp_b2_06_enet_rdata00` | `ETH_RMII_RXD0` | In | `22 Ω` DNP | `U16.1 RX_D0` |
-| `D6` | `GPIO_DISP_B2_07` | `NVCC_DISP2` | `ALT1` | `iomuxc_gpio_disp_b2_07_enet_rdata01` | `ETH_RMII_RXD1` | In | `22 Ω` DNP | `U16.24 RX_D1` |
-| `B5` | `GPIO_DISP_B2_08` | `NVCC_DISP2` | `ALT1` | `iomuxc_gpio_disp_b2_08_enet_rx_en` | `ETH_RMII_CRS_DV` | In | — | `U16.14 CRS_DV` |
-| `D8` | `GPIO_DISP_B2_09` | `NVCC_DISP2` | `ALT1` | `iomuxc_gpio_disp_b2_09_enet_rx_er` | `ETH_RMII_RX_ER` | In | — | `U16.13 RX_ER` |
-| `K16` | `GPIO_AD_32` | `NVCC_GPIO` | `ALT3` | `iomuxc_gpio_ad_32_enet_mdc` | `ETH_MDC` | Out | — | `U16.11 MDC` |
-| `H17` | `GPIO_AD_33` | `NVCC_GPIO` | `ALT3` | `iomuxc_gpio_ad_33_enet_mdio` | `ETH_MDIO` | I/O | `1.5 kΩ` DNP PU to `3V3_DIG` | `U16.10 MDIO` |
-| `A7` | `GPIO_DISP_B2_14` | `NVCC_DISP2` | `ALT10` | `iomuxc_gpio_disp_b2_14_gpio11_io15` | `ETH_PHY_RST_N` | Out | `10 kΩ` DNP PD | `U16.19 RESET_N` |
-| `A4` | `GPIO_DISP_B2_15` | `NVCC_DISP2` | `ALT10` | `iomuxc_gpio_disp_b2_15_gpio11_io16` | `ETH_PHY_INT_N` | In | `10 kΩ` DNP PU | `U16.12 INT/PWDN` |
+| `E9` | `GPIO_DISP_B2_02` | `NVCC_DISP2` | `ALT1` | `iomuxc_gpio_disp_b2_02_enet_tdata00` | `ETH_RMII_TXD0` | Out | `47 kΩ` PD (**Always populated** `BT_CFG08`) | `U16.23 TX_D0` |
+| `D7` | `GPIO_DISP_B2_03` | `NVCC_DISP2` | `ALT1` | `iomuxc_gpio_disp_b2_03_enet_tdata01` | `ETH_RMII_TXD1` | Out | `47 kΩ` PD (**Always populated** `BT_CFG09`) | `U16.24 TX_D1` |
+| `C7` | `GPIO_DISP_B2_04` | `NVCC_DISP2` | `ALT1` | `iomuxc_gpio_disp_b2_04_enet_tx_en` | `ETH_RMII_TX_EN` | Out | `47 kΩ` PD (**Always populated** `BT_CFG10`) | `U16.1 TX_EN` |
+| `C9` | `GPIO_DISP_B2_05` | `NVCC_DISP2` | `ALT2` | `iomuxc_gpio_disp_b2_05_enet_ref_clk` | `ETH_RMII_REF_CLK` | Out | `47 kΩ` PD (**Always populated** `BT_CFG11`); `22 Ω` DNP | `U16.13 XI` (`50 MHz` output from RT1176) |
+| `C6` | `GPIO_DISP_B2_06` | `NVCC_DISP2` | `ALT1` | `iomuxc_gpio_disp_b2_06_enet_rdata00` | `ETH_RMII_RXD0` | In | `22 Ω` DNP | `U16.18 RX_D0` |
+| `D6` | `GPIO_DISP_B2_07` | `NVCC_DISP2` | `ALT1` | `iomuxc_gpio_disp_b2_07_enet_rdata01` | `ETH_RMII_RXD1` | In | `22 Ω` DNP | `U16.17 RX_D1` |
+| `B5` | `GPIO_DISP_B2_08` | `NVCC_DISP2` | `ALT1` | `iomuxc_gpio_disp_b2_08_enet_rx_en` | `ETH_RMII_CRS_DV` | In | — | `U16.20 CRS_DV` |
+| `D8` | `GPIO_DISP_B2_09` | `NVCC_DISP2` | `ALT1` | `iomuxc_gpio_disp_b2_09_enet_rx_er` | `ETH_RMII_RX_ER` | In | — | `U16.22 RX_ER` |
+| `K16` | `GPIO_AD_32` | `NVCC_GPIO` | `ALT3` | `iomuxc_gpio_ad_32_enet_mdc` | `ETH_MDC` | Out | — | `U16.16 MDC` |
+| `H17` | `GPIO_AD_33` | `NVCC_GPIO` | `ALT3` | `iomuxc_gpio_ad_33_enet_mdio` | `ETH_MDIO` | I/O | `1.5 kΩ` DNP PU to `3V3_DIG` | `U16.15 MDIO` |
+| `A7` | `GPIO_DISP_B2_14` | `NVCC_DISP2` | `ALT10` | `iomuxc_gpio_disp_b2_14_gpio11_io15` | `ETH_PHY_RST_N` | Out | `10 kΩ` DNP PD | `U16.5 RESET_N` |
+| `A4` | `GPIO_DISP_B2_15` | `NVCC_DISP2` | `ALT10` | `iomuxc_gpio_disp_b2_15_gpio11_io16` | `ETH_PHY_INT_N` | In | `10 kΩ` DNP PU | `U16.3 INTR/PWDN` |
 
 ### 3.10 Analog Sensing (`LPADC1`, Full-Scale `0–1.8 V`)
 
 | Ball | Pad Name | IO Rail | ALT | Zephyr Pinctrl Label | Net Name | Dir | Pull / Term | Destination |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | `N13` | `GPIO_AD_06` | `NVCC_GPIO` | `ALT5` | `iomuxc_gpio_ad_06_adc1_ch0a` | `ADC_VBAT_MON` | Analog | `240 kΩ / 10 kΩ` 1% divider from `PVDD` + `10 nF` C0G | Monitors `0–43.2 V` -> `0–1.728 V` |
-| `T17` | `GPIO_AD_07` | `NVCC_GPIO` | `ALT5` | `iomuxc_gpio_ad_07_adc1_ch0b` | `ADC_ANT_ISENSE` | Analog | `R_SNS` to `GND` + `100 nF` (`<= 1.8 V` clamp Zener) | `U11` `TPS7B7702.SENSE` (Ch2 `ANT_PWR` load diag) |
+| `T17` | `GPIO_AD_07` | `NVCC_GPIO` | `ALT5` | `iomuxc_gpio_ad_07_adc1_ch0b` | `ADC_ANT_ISENSE` | Analog | `1 µF` comp cap + `750 Ω / 750 Ω` 1% `2:1` divider + `100 nF` | `U11.6 SENSE2` (`0–1.14 V` normal, `<= 1.65 V` fault) |
 | `R17` | `GPIO_AD_10` | `NVCC_GPIO` | `ALT5` | `iomuxc_gpio_ad_10_adc1_ch2a` | `ADC_AMP_TEMP` | Analog | `10 kΩ` 1% PU to **`1V8_ADC_FILT`** + `10 kΩ` NTC + `100 nF` | NTC placed adjacent to `U12` `TAS6584QPHDRQ1` |
 
 ### 3.11 Power Supervision, Mute & Peripheral Control GPIOs (`3.3 V` `NVCC_GPIO`)
 
 | Ball | Pad Name | IO Rail | ALT | Zephyr Pinctrl Label | Net Name | Dir | Pull / Term | Destination |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `N12` | `GPIO_AD_00` | `NVCC_GPIO` | `ALT10` | `iomuxc_gpio_ad_00_gpio8_io31` | `PWR_FAIL_IRQ_N` | In | Monitors `/HW_MUTE` wire directly (`< 5 µs` edge IRQ) | `/HW_MUTE` (`U7.RESET` & `U12./STBY` & `U13.17 XSMT`) |
-| `R14` | `GPIO_AD_01` | `NVCC_GPIO` | `ALT10` | `iomuxc_gpio_ad_01_gpio9_io00` | `MCU_UNMUTE` | Out | Drives `/HW_MUTE` through `4.7 kΩ` series (`47 kΩ` PD at `/HW_MUTE`) | `R_MUTE` -> `/HW_MUTE` (`U7` overrides low if `VIN < 6.2 V`) |
-| `R13` | `GPIO_AD_02` | `NVCC_GPIO` | `ALT10` | `iomuxc_gpio_ad_02_gpio9_io01` | `AMP_PD_N` | Out | `47 kΩ` PD to `GND` (never pull up at boot) | `U12` `TAS6584QPHDRQ1./PD` |
-| `P15` | `GPIO_AD_03` | `NVCC_GPIO` | `ALT10` | `iomuxc_gpio_ad_03_gpio9_io02` | `REM_OUT_EN` | Out | `10 kΩ` PD to `GND` | `U11` `TPS7B7702.EN1` |
-| `P13` | `GPIO_AD_05` | `NVCC_GPIO` | `ALT10` | `iomuxc_gpio_ad_05_gpio9_io04` | `ANT_PWR_EN` | Out | `10 kΩ` PD to `GND` | `U11` `TPS7B7702.EN2` |
-| `P16` | `GPIO_AD_11` | `NVCC_GPIO` | `ALT10` | `iomuxc_gpio_ad_11_gpio9_io10` | `REM_FAULT_N` | In | `10 kΩ` PU to `3V3_DIG` | `U11` `TPS7B7702./ERR` |
-| `L14` | `GPIO_AD_26` | `NVCC_GPIO` | `ALT10` | `iomuxc_gpio_ad_26_gpio9_io25` | `BT_RST_N` | Out | `10 kΩ` PD to `GND` | `MOD1` `BM83.RST_N` |
-| `N16` | `GPIO_AD_27` | `NVCC_GPIO` | `ALT10` | `iomuxc_gpio_ad_27_gpio9_io26` | `BT_MFB` | Out | `10 kΩ` PD to `GND` | `MOD1` `BM83.MFB` |
-| `L17` | `GPIO_AD_28` | `NVCC_GPIO` | `ALT10` | `iomuxc_gpio_ad_28_gpio9_io27` | `BT_STATUS_IND` | In | `10 kΩ` PU to `3V3_DIG` | `MOD1` `BM83.P0_0` / Status |
-| `M17` | `GPIO_AD_29` | `NVCC_GPIO` | `ALT10` | `iomuxc_gpio_ad_29_gpio9_io28` | `FM_RST_N` | Out | `10 kΩ` PD to `GND` | `U15` `TEF6686.RST_N` |
-| `K17` | `GPIO_AD_30` | `NVCC_GPIO` | `ALT10` | `iomuxc_gpio_ad_30_gpio9_io29` | `ADC_PDN_N` | Out | `10 kΩ` PD to `GND` | `U14` `PCM1862./PWRDN` |
+| `N12` | `GPIO_AD_00` | `NVCC_GPIO` | `ALT10` | `iomuxc_gpio_ad_00_gpio8_io31` | `PWR_FAIL_IRQ_N` | In | Monitors `/HW_MUTE` wire directly (`< 5 µs` edge IRQ) | `/HW_MUTE` (`U7.1 /RESET`, `U12.60 STBY_N`, `U13.17 XSMT`) |
+| `R14` | `GPIO_AD_01` | `NVCC_GPIO` | `ALT10` | `iomuxc_gpio_ad_01_gpio9_io00` | `MCU_UNMUTE` | Out | Drives `/HW_MUTE` through `4.7 kΩ` series (`47 kΩ` PD at `/HW_MUTE`) | `R_MUTE` -> `/HW_MUTE` (`U7` overrides low if `VIN < 6.22 V`) |
+| `R13` | `GPIO_AD_02` | `NVCC_GPIO` | `ALT10` | `iomuxc_gpio_ad_02_gpio9_io01` | `AMP_PD_N` | Out | `47 kΩ` PD to `GND` (never pull up at boot) | `U12.59 PD_N` (`TAS6584QPHDRQ1`) |
+| `P15` | `GPIO_AD_03` | `NVCC_GPIO` | `ALT10` | `iomuxc_gpio_ad_03_gpio9_io02` | `REM_OUT_EN` | Out | `10 kΩ` PD to `GND` | `U11.2 EN1` |
+| `P13` | `GPIO_AD_05` | `NVCC_GPIO` | `ALT10` | `iomuxc_gpio_ad_05_gpio9_io04` | `ANT_PWR_EN` | Out | `10 kΩ` PD to `GND` | `U11.3 EN2` |
+| `P16` | `GPIO_AD_11` | `NVCC_GPIO` | `ALT10` | `iomuxc_gpio_ad_11_gpio9_io10` | `REM_FAULT_N` | In | `10 kΩ` PU to `3V3_DIG` | `U11.9 ERR` |
+| `L14` | `GPIO_AD_26` | `NVCC_GPIO` | `ALT10` | `iomuxc_gpio_ad_26_gpio9_io25` | `BT_RST_N` | Out | `10 kΩ` PD to `GND` | `MOD1.43 RST_N` |
+| `N16` | `GPIO_AD_27` | `NVCC_GPIO` | `ALT10` | `iomuxc_gpio_ad_27_gpio9_io26` | `BT_MFB` | Out | `10 kΩ` PD to `GND` | `MOD1.26 PWR(MFB)` |
+| `L17` | `GPIO_AD_28` | `NVCC_GPIO` | `ALT10` | `iomuxc_gpio_ad_28_gpio9_io27` | `BT_STATUS_IND` | In | `10 kΩ` PU to `3V3_DIG` | `MOD1.49 P0_0` / Status |
+| `M17` | `GPIO_AD_29` | `NVCC_GPIO` | `ALT10` | `iomuxc_gpio_ad_29_gpio9_io28` | `FM_RST_N` | Out | `10 kΩ` PD to `GND` | `U15.28 GPIO_0` (via `0 Ω` DNP) |
+| `K17` | `GPIO_AD_30` | `NVCC_GPIO` | `ALT10` | `iomuxc_gpio_ad_30_gpio9_io29` | `ADC_INT_N` | In | `10 kΩ` PU to `3V3_DIG` | `U14A.21 GPIO1/INTA` (`PCM1862`) |
 | `J17` | `GPIO_AD_31` | `NVCC_GPIO` | `ALT10` | `iomuxc_gpio_ad_31_gpio9_io30` | `STATUS_LED` | Out | `330 Ω` series LED driver | `D_STATUS` (internal PCB green LED) |
 
 ### 3.12 V2 Local `MIPI-DSI` (`J_DSI`), Helm UI Controls (`J_UI`) & Service `USB1` (`J_USB`)
@@ -259,30 +259,31 @@ Every `BT_CFG` ball carries a **`47 kΩ` pull-down to `GND`** (`12'h000`). Only 
 | **`U14` `PCM1862DBTR`** (RCA Line-In ADC) | `SAI1 RX` | `RT1176` Master (`MCLK = 12.288 MHz`, `3.072 MHz` BCLK) | `48.000 kHz` I²S | Locked to `SAI1` TX frame/bit clock — **0 ASRC pairs used** |
 | **`U13` `PCM5102AQPWRQ1`** (RCA Pre-Out DAC) | `SAI2 TX` | `RT1176` Master (`BCK = 3.072 MHz`, internal PLL) | `48.000 kHz` I²S | Locked to `48 kHz` Audio PLL (`SAI2` TX) |
 | **`MOD1` `BM83SM1-00AA`** (BT 5.0 A2DP) | `SAI2 RX` | `BM83` Clock Master (phone BT clock) | `44.1 / 48 kHz` I²S | **Hardware ASRC Pair A** resamples to `48.000 kHz` |
-| **`U15` `TEF6686HN/V205`** (FM + RDS) | `SAI3 RX` | `TEF6686` Clock Master (`11.0592 MHz` Xtal) | `48.000 kHz` I²S | **Hardware ASRC Pair B** resamples to `48.000 kHz` |
+| **`U15` `TEF6686HN/V205`** (FM + RDS) | `SAI3 RX` | `TEF6686` Clock Master (`9.216 MHz` `U15.32 XTAL_IN` CMOS osc) | `48.000 kHz` I²S | **Hardware ASRC Pair B** resamples to `48.000 kHz` |
 
 ### 4.2 `/HW_MUTE` Zero-Pop Hard Breaker Supervisor Netlist
 
 ```text
-VIN_RAW (upstream of Q_IDEAL / LM74800-Q1)
-  ├──[R_PF1: 100kΩ 1%]──┬──> U7 (TLV840MADL30DBVRQ1) VDD / SENSE (threshold = 6.20 V)
-  │                     └──[R_PF2: 49.9kΩ 1%]──> PGND
-  │
-U7 (/RESET open-drain active-low) ──┬──> /HW_MUTE Node <──[47kΩ PD]── GND
-                                    ├──> U1.N12 (PWR_FAIL_IRQ_N) [Falling-edge NMI: log & FRAM flush]
-                                    ├──> U12 (TAS6584QPHDRQ1./STBY) [Hard mute < 5 µs]
-                                    ├──> U13.17 (PCM5102AQPWRQ1.XSMT) [104-sample clickless mute]
-                                    └──<──[4.7kΩ series]── U1.R14 (MCU_UNMUTE, 0V at POR/mute)
+VIN_RAW (upstream of Q1 / LM74800-Q1 ideal diode)
+  └──[D_PF_REV: BAT54HT1G]──[R_PF1: 100kΩ 1%]──┬──> U7.2 (TLV840MADL30DBVRQ1 VDD, trip = 6.22 V)
+                                               ├──[R_PF2: 100kΩ 1%]──> PGND
+                                               └──[D_PF_CLAMP: MMSZ5231B 5.1V || 10 nF]──> PGND
+
+U7.1 (/RESET open-drain active-low) ─┬──> /HW_MUTE Node <──[47kΩ PD]── GND
+                                     ├──> U1.N12 (PWR_FAIL_IRQ_N) [Falling-edge IRQ: log & FRAM flush]
+                                     ├──> U12.60 (TAS6584QPHDRQ1 STBY_N) [Hard mute < 5 µs]
+                                     ├──> U13.17 (PCM5102AQPWRQ1 XSMT) [104-sample clickless mute]
+                                     └──<──[4.7kΩ series]── U1.R14 (MCU_UNMUTE, 0V at POR/mute)
 ```
 
-* **`U1.R13` (`AMP_PD_N`) -> `U12./PD` (`TAS6584QPHDRQ1`):** Pulled down via `47 kΩ` to `GND` (zero pull-up) so the amplifier stays cleanly in Power-Down until `U1` releases `/PD` and runs `TAS6584` DC load diagnostics.
+* **`U1.R13` (`AMP_PD_N`) -> `U12.59` (`TAS6584QPHDRQ1.PD_N`):** Pulled down via `47 kΩ` to `GND` (zero pull-up) so the amplifier stays cleanly in Power-Down until `U1` releases `PD_N` and runs `TAS6584` DC load diagnostics.
 
 ### 4.3 `I2C` Bus & Slave Address Map (`7-Bit`)
 
 | MCU Bus | Balls | Pull-Ups | Bus Speed | Target Devices & 7-Bit Addresses |
 | :--- | :--- | :--- | :--- | :--- |
 | **`LPI2C1`** | `R15` (`SCL`), `R16` (`SDA`) | `2.2 kΩ` to `3V3_DIG` | `1 MHz` Fast+ | `U3` `FM24CL16B-GTR` (`0x50–0x57` across 8 pages) |
-| **`LPI2C2`** | `K2` (`SCL`), `K4` (`SDA`) | `2.2 kΩ` to `3V3_DIG` | `400 kHz` Fast | `U12` `TAS6584QPHDRQ1` (`0x6C`), `U14` `PCM1862DBTR` (`0x4A`, `MD0=GND`), `U15` `TEF6686` (`0x64`) |
+| **`LPI2C2`** | `K2` (`SCL`), `K4` (`SDA`) | `2.2 kΩ` to `3V3_DIG` | `400 kHz` Fast | `U12` `TAS6584QPHDRQ1` (`0x60`, `I2C_ADDR=GND`), `U14A` `PCM1862DBTR` (`0x4A`, `MD0=GND`), `U15` `TEF6686` (`0x64`) |
 | **`LPI2C3`** | `D11` (`SCL`), `E11` (`SDA`) | `2.2 kΩ` to `3V3_DIG` | `400 kHz` Fast | `J_DSI.20/21` (V2 capacitive touch controller: `0x38` FT5x06 / `0x14` or `0x5D` GT911) |
 
 ---
@@ -308,11 +309,11 @@ U7 (/RESET open-drain active-low) ──┬──> /HW_MUTE Node <──[47kΩ P
 | | | `5` | `PRE_OUT_R` | `U13.7 VOUTR` (`PCM5102A-Q1`) via `470 Ω` + `2.2 nF` RC EMI filter (`2.1 Vrms`, capless) |
 | | | `6` | `PRE_OUT_AGND` | Quiet `AGND` reference tied strictly at `U13` `CPGND`/`AGND` star node |
 | **`J_N2K`** | Amphenol LTW `M12A-05PMMP-SF8001` (M12 Micro-C 5p Male) | `1` | `N2K_SHIELD` | Coupled via `10 nF / 2 kV` + `1 MΩ` bleed to `CHASSIS_GND` (DC-isolated from `PGND` and `GND_ISO`) |
-| | | `2` | `N2K_NET_S` (`+12 V`) | `9–16 V` N2K bus power -> reverse-polarity diode `S1M` -> `U5` `TPS7A1633DGNR` (`3V3_N2K`) |
-| | | `3` | `N2K_NET_C` (`GND_ISO`) | Isolated N2K return (`U5.GND`, `U4.5 GND2`; `>= 2.5 mm` creepage moat from main `GND`) |
+| | | `2` | `N2K_NET_S` (`+12 V`) | `9–16 V` N2K bus power -> reverse-polarity diode `S1M` + `SMBJ36A` -> `U5` `TPS7A1650DGNR` (`5V0_N2K`, `ISO1042.8 VCC2`) |
+| | | `3` | `N2K_NET_C` (`GND_ISO`) | Isolated N2K return (`U5.4/9 GND`, `U4.5 GND2`; `>= 2.5 mm` creepage moat from main `GND`) |
 | | | `4` | `N2K_CANH` | `U4.7 CANH` via common-mode choke (`ACT45B-510`) + `PESD2CAN` ESD clamp |
 | | | `5` | `N2K_CANL` | `U4.6 CANL` via common-mode choke (`ACT45B-510`) + `PESD2CAN` ESD clamp |
-| **`J_FM`** | `Amphenol RF 132134` PCB SMA Jack (mates `W_FM` Motorola Pigtail) | `C` | `FM_RF_IN` | Optional `JP_ANT_BIAS` (`4.7 µH` choke from `12V_ANT_PWR`) -> `1 nF 100V C0G` DC-block -> `< 0.5 pF` `ESD101`/`PESD5V0U1BL` -> `75 Ω` L-match -> `U15` `TEF6686.FMIN` |
+| **`J_FM`** | `Amphenol RF 132134` PCB SMA Jack (mates `W_FM` Motorola Pigtail) | `C` | `FM_RF_IN` | Optional `JP_ANT_BIAS` (`4.7 µH` choke from `12V_ANT_PWR`) -> `1 nF 100V C0G` DC-block -> `< 0.5 pF` `PESD5V0U1BL` -> `75 Ω` match -> `U15.6 FM_IN_P` (`U15.5 FM_IN_M` via `33 pF` to `AGND`) |
 | | | `S` | `RF_GND` | Local RF ground island stitched cleanly to enclosure chassis mount |
 | **`J_BT_ANT`** | `Amphenol RF 095-902-587-250` `U.FL` -> IP67 `RP-SMA` (`250 mm`) | `C/S` | `BT_RF_2G4` / `GND` | Direct `50 Ω` `U.FL` (`MHF I`) pigtail off `MOD1` (`BM83SM1-00AA`) |
 

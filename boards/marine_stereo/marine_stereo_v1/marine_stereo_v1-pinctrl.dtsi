@@ -1,0 +1,264 @@
+/*
+ * Copyright 2026 Open Marine Stereo Project
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * Pinmux groups for Open Marine Stereo V1 (MIMXRT1176CVM8A MAPBGA-289).
+ * Uses ALT5 (gpio_mux2..gpio_mux5 -> &gpio2..&gpio5) for GPIOs so NVIC
+ * edge interrupts operate on both CM7 and CM4.
+ */
+
+#include <nxp/imxrt/imxrt11xx/pinctrl/mimxrt1176cvm8a-pinctrl.dtsi>
+
+&pinctrl {
+	pinmux_flexspi1: pinmux_flexspi1 {
+		group0 {
+			pinmux = <&iomuxc_gpio_sd_b2_05_flexspi1_a_dqs>,
+				 <&iomuxc_gpio_sd_b2_06_flexspi1_a_ss0_b>,
+				 <&iomuxc_gpio_sd_b2_07_flexspi1_a_sclk>,
+				 <&iomuxc_gpio_sd_b2_08_flexspi1_a_data00>,
+				 <&iomuxc_gpio_sd_b2_09_flexspi1_a_data01>,
+				 <&iomuxc_gpio_sd_b2_10_flexspi1_a_data02>,
+				 <&iomuxc_gpio_sd_b2_11_flexspi1_a_data03>;
+			bias-pull-down;
+			input-enable;
+		};
+	};
+
+	pinmux_flexcan3: pinmux_flexcan3 {
+		group0 {
+			pinmux = <&iomuxc_lpsr_gpio_lpsr_00_can3_tx>,
+				 <&iomuxc_lpsr_gpio_lpsr_01_can3_rx>;
+			drive-strength = "high";
+			slew-rate = "fast";
+		};
+	};
+
+	pinmux_sai1: pinmux_sai1 {
+		group0 {
+			pinmux = <&iomuxc_gpio_ad_17_sai1_mclk>,
+				 <&iomuxc_gpio_ad_20_sai1_rx_data00>,
+				 <&iomuxc_gpio_ad_21_sai1_tx_data00>,
+				 <&iomuxc_gpio_ad_22_sai1_tx_bclk>,
+				 <&iomuxc_gpio_ad_23_sai1_tx_sync>;
+			drive-strength = "high";
+			slew-rate = "fast";
+			input-enable;
+		};
+	};
+
+	pinmux_sai2: pinmux_sai2 {
+		group0 {
+			pinmux = <&iomuxc_gpio_emc_b2_05_sai2_rx_sync>,
+				 <&iomuxc_gpio_emc_b2_06_sai2_rx_bclk>,
+				 <&iomuxc_gpio_emc_b2_07_sai2_rx_data>,
+				 <&iomuxc_gpio_emc_b2_08_sai2_tx_data>,
+				 <&iomuxc_gpio_emc_b2_09_sai2_tx_bclk>,
+				 <&iomuxc_gpio_emc_b2_10_sai2_tx_sync>;
+			drive-strength = "high";
+			slew-rate = "fast";
+			input-enable;
+		};
+	};
+
+	pinmux_sai3: pinmux_sai3 {
+		group0 {
+			pinmux = <&iomuxc_gpio_emc_b2_11_sai3_rx_sync>,
+				 <&iomuxc_gpio_emc_b2_12_sai3_rx_bclk>,
+				 <&iomuxc_gpio_emc_b2_13_sai3_rx_data>;
+			drive-strength = "high";
+			slew-rate = "fast";
+			input-enable;
+		};
+	};
+
+	pinmux_lpi2c1: pinmux_lpi2c1 {
+		group0 {
+			pinmux = <&iomuxc_gpio_ad_08_lpi2c1_scl>,
+				 <&iomuxc_gpio_ad_09_lpi2c1_sda>;
+			drive-strength = "normal";
+			drive-open-drain;
+			slew-rate = "fast";
+			input-enable;
+		};
+	};
+
+	pinmux_lpi2c2: pinmux_lpi2c2 {
+		group0 {
+			pinmux = <&iomuxc_gpio_emc_b2_00_lpi2c2_scl>,
+				 <&iomuxc_gpio_emc_b2_01_lpi2c2_sda>;
+			drive-strength = "normal";
+			drive-open-drain;
+			slew-rate = "fast";
+			input-enable;
+		};
+	};
+
+	pinmux_lpi2c3: pinmux_lpi2c3 {
+		group0 {
+			pinmux = <&iomuxc_gpio_disp_b1_02_lpi2c3_scl>,
+				 <&iomuxc_gpio_disp_b1_03_lpi2c3_sda>;
+			drive-strength = "normal";
+			drive-open-drain;
+			slew-rate = "fast";
+			input-enable;
+		};
+	};
+
+	pinmux_lpuart1: pinmux_lpuart1 {
+		group0 {
+			pinmux = <&iomuxc_gpio_ad_24_lpuart1_tx>,
+				 <&iomuxc_gpio_ad_25_lpuart1_rx>;
+			drive-strength = "high";
+			slew-rate = "fast";
+			input-enable;
+		};
+	};
+
+	pinmux_lpuart1_sleep: pinmux_lpuart1_sleep {
+		group0 {
+			pinmux = <&iomuxc_gpio_ad_25_gpio_mux3_io24>;
+			drive-strength = "high";
+			bias-pull-up;
+			slew-rate = "fast";
+		};
+
+		group1 {
+			pinmux = <&iomuxc_gpio_ad_24_lpuart1_tx>;
+			drive-strength = "high";
+			slew-rate = "fast";
+		};
+	};
+
+	pinmux_lpuart2: pinmux_lpuart2 {
+		group0 {
+			pinmux = <&iomuxc_gpio_disp_b2_10_lpuart2_tx>,
+				 <&iomuxc_gpio_disp_b2_11_lpuart2_rx>,
+				 <&iomuxc_gpio_disp_b2_12_lpuart2_cts_b>,
+				 <&iomuxc_gpio_disp_b2_13_lpuart2_rts_b>;
+			drive-strength = "high";
+			slew-rate = "fast";
+			input-enable;
+		};
+	};
+
+	pinmux_lpuart2_sleep: pinmux_lpuart2_sleep {
+		group0 {
+			pinmux = <&iomuxc_gpio_disp_b2_11_gpio_mux5_io12>;
+			drive-strength = "high";
+			bias-pull-up;
+			slew-rate = "fast";
+		};
+
+		group1 {
+			pinmux = <&iomuxc_gpio_disp_b2_10_lpuart2_tx>;
+			drive-strength = "high";
+			slew-rate = "fast";
+		};
+	};
+
+	pinmux_lpadc1: pinmux_lpadc1 {
+		group0 {
+			pinmux = <&iomuxc_gpio_ad_06_adc1_ch0a>,
+				 <&iomuxc_gpio_ad_07_adc1_ch0b>,
+				 <&iomuxc_gpio_ad_10_adc1_ch2a>;
+			drive-strength = "high";
+			bias-disable;
+			slew-rate = "fast";
+		};
+	};
+
+	pinmux_enet: pinmux_enet {
+		group0 {
+			pinmux = <&iomuxc_gpio_disp_b2_08_enet_rx_en>,
+				 <&iomuxc_gpio_disp_b2_09_enet_rx_er>,
+				 <&iomuxc_gpio_disp_b2_14_gpio_mux5_io15>,
+				 <&iomuxc_gpio_disp_b2_15_gpio_mux5_io16>;
+			drive-strength = "high";
+			bias-disable;
+			slew-rate = "fast";
+			input-enable;
+		};
+
+		group1 {
+			pinmux = <&iomuxc_gpio_disp_b2_06_enet_rdata00>,
+				 <&iomuxc_gpio_disp_b2_07_enet_rdata01>;
+			drive-strength = "high";
+			bias-pull-down;
+			slew-rate = "fast";
+			input-enable;
+		};
+
+		group2 {
+			pinmux = <&iomuxc_gpio_disp_b2_02_enet_tdata00>,
+				 <&iomuxc_gpio_disp_b2_03_enet_tdata01>,
+				 <&iomuxc_gpio_disp_b2_04_enet_tx_en>;
+			drive-strength = "high";
+			slew-rate = "fast";
+		};
+
+		group3 {
+			pinmux = <&iomuxc_gpio_disp_b2_05_enet_ref_clk>;
+			drive-strength = "high";
+			slew-rate = "fast";
+			input-enable;
+		};
+	};
+
+	pinmux_enet_mdio: pinmux_enet_mdio {
+		group0 {
+			pinmux = <&iomuxc_gpio_ad_32_enet_mdc>,
+				 <&iomuxc_gpio_ad_33_enet_mdio>;
+			drive-strength = "high";
+			slew-rate = "fast";
+			input-enable;
+		};
+	};
+
+	pinmux_flexpwm1_pwm2: pinmux_flexpwm1_pwm2 {
+		group0 {
+			pinmux = <&iomuxc_gpio_ad_04_flexpwm1_pwm2_a>;
+			drive-strength = "high";
+			slew-rate = "fast";
+		};
+	};
+
+	pinmux_ctrl_gpios: pinmux_ctrl_gpios {
+		group0 {
+			pinmux = <&iomuxc_gpio_ad_00_gpio_mux2_io31>,
+				 <&iomuxc_gpio_ad_01_gpio_mux3_io00>,
+				 <&iomuxc_gpio_ad_02_gpio_mux3_io01>,
+				 <&iomuxc_gpio_ad_03_gpio_mux3_io02>,
+				 <&iomuxc_gpio_ad_05_gpio_mux3_io04>,
+				 <&iomuxc_gpio_ad_11_gpio_mux3_io10>,
+				 <&iomuxc_gpio_ad_18_gpio_mux3_io17>,
+				 <&iomuxc_gpio_ad_19_gpio_mux3_io18>,
+				 <&iomuxc_gpio_ad_26_gpio_mux3_io25>,
+				 <&iomuxc_gpio_ad_27_gpio_mux3_io26>,
+				 <&iomuxc_gpio_ad_28_gpio_mux3_io27>,
+				 <&iomuxc_gpio_ad_29_gpio_mux3_io28>,
+				 <&iomuxc_gpio_ad_30_gpio_mux3_io29>,
+				 <&iomuxc_gpio_ad_31_gpio_mux3_io30>;
+			drive-strength = "normal";
+			slew-rate = "slow";
+			input-enable;
+		};
+	};
+
+	pinmux_ui_gpios: pinmux_ui_gpios {
+		group0 {
+			pinmux = <&iomuxc_gpio_ad_12_gpio_mux3_io11>,
+				 <&iomuxc_gpio_ad_13_gpio_mux3_io12>,
+				 <&iomuxc_gpio_ad_14_gpio_mux3_io13>,
+				 <&iomuxc_gpio_ad_15_gpio_mux3_io14>,
+				 <&iomuxc_gpio_ad_34_gpio_mux4_io01>,
+				 <&iomuxc_gpio_ad_35_gpio_mux4_io02>,
+				 <&iomuxc_gpio_disp_b1_00_gpio_mux4_io21>,
+				 <&iomuxc_gpio_disp_b1_01_gpio_mux4_io22>,
+				 <&iomuxc_gpio_disp_b1_04_gpio_mux4_io25>,
+				 <&iomuxc_gpio_disp_b1_05_gpio_mux4_io26>;
+			drive-strength = "normal";
+			slew-rate = "slow";
+			input-enable;
+		};
+	};
+};

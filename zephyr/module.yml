@@ -1,0 +1,8 @@
+# Copyright 2026 Open Marine Stereo Project
+# SPDX-License-Identifier: Apache-2.0
+
+name: marine-stereo
+build:
+  settings:
+    board_root: .
+    dts_root: .

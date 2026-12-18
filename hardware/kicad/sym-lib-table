@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "marine_stereo_lib")(type "KiCad")(uri "${KIPROJMOD}/symbols/marine_stereo_lib.kicad_sym")(options "")(descr "Open Marine Stereo V1 project component and power symbol library"))
+)

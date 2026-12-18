@@ -1,0 +1,51 @@
+/*
+ * Copyright 2026 Open Marine Stereo Project
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * Bench bring-up overlay for NXP MIMXRT1170-EVKB (west build -b mimxrt1170_evk/mimxrt1176/cm7):
+ * Wires Arduino/audio headers on the devkit to external breakout boards
+ * (ISO1042 CAN on FlexCAN3, TAS6584EVM + PCM1862 + TEF6686 on arduino_i2c, BM83 on LPUART2).
+ */
+
+/ {
+	aliases {
+		canbus0 = &flexcan3;
+		i2s-tx0 = &sai1;
+	};
+};
+
+&flexcan3 {
+	status = "okay";
+};
+
+&sai1 {
+	status = "okay";
+};
+
+&lpuart2 {
+	current-speed = <115200>;
+	status = "okay";
+};
+
+&arduino_i2c {
+	status = "okay";
+
+	bench_tas6584: tas6584@60 {
+		compatible = "ti,tas6584";
+		reg = <0x60>;
+		pd-gpios = <&gpio9 1 GPIO_ACTIVE_LOW>;
+		status = "okay";
+	};
+
+	bench_pcm1862: pcm1862@4a {
+		compatible = "ti,pcm1862";
+		reg = <0x4a>;
+		status = "okay";
+	};
+
+	bench_tef6686: tef6686@64 {
+		compatible = "nxp,tef6686";
+		reg = <0x64>;
+		status = "okay";
+	};
+};

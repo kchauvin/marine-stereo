@@ -1,0 +1,33 @@
+# Copyright 2026 Open Marine Stereo Project
+# SPDX-License-Identifier: Apache-2.0
+
+identifier: marine_stereo_v1/mimxrt1176/cm7
+name: Open Marine Stereo V1 (Cortex-M7)
+type: mcu
+arch: arm
+toolchain:
+  - zephyr
+  - gnuarmemb
+ram: 512
+flash: 16384
+supported:
+  - adc
+  - can
+  - counter
+  - display
+  - dma
+  - eeprom
+  - flash
+  - gpio
+  - hwinfo
+  - i2c
+  - i2s
+  - input
+  - mipi_dsi
+  - netif:eth
+  - pwm
+  - serial
+  - usb_device
+  - usbd
+  - watchdog
+vendor: marine-stereo

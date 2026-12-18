@@ -1,0 +1,30 @@
+/*
+ * Copyright 2026 Open Marine Stereo Project
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * Enable V1 DNP 10/100 Mbps RMII Ethernet PHY (TI DP83825IRMQR + RJ45 jack)
+ * once U16, J_ETH, and passive termination/bias parts are populated.
+ */
+
+/ {
+	aliases {
+		eth0 = &enet_mac;
+	};
+};
+
+&enet {
+	status = "okay";
+};
+
+&enet_mac {
+	status = "okay";
+};
+
+&enet_mdio {
+	status = "okay";
+};
+
+&dp83825_phy {
+	status = "okay";
+	int-gpios = <&gpio5 16 GPIO_ACTIVE_LOW>; /* GPIO_DISP_B2_15 */
+};

@@ -1,0 +1,23 @@
+# Copyright 2026 Open Marine Stereo Project
+# SPDX-License-Identifier: Apache-2.0
+
+description: Microchip BM83SM1-00AA Bluetooth 5.0 A2DP/AVRCP audio module over HCI UART + I2S
+
+compatible: "microchip,bm83"
+
+include: uart-device.yaml
+
+properties:
+  reset-gpios:
+    type: phandle-array
+    required: true
+    description: Active-low hardware reset input (MOD1.43 RST_N).
+
+  mfb-gpios:
+    type: phandle-array
+    required: true
+    description: Multi-function power-on / pairing control input (MOD1.26 PWR/MFB).
+
+  status-gpios:
+    type: phandle-array
+    description: Bluetooth connection / audio state indication output (MOD1.49 P0_0).

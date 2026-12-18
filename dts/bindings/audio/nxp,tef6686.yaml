@@ -1,0 +1,13 @@
+# Copyright 2026 Open Marine Stereo Project
+# SPDX-License-Identifier: Apache-2.0
+
+description: NXP TEF6686HN/V205 marine/automotive DSP FM + RDS radio tuner
+
+compatible: "nxp,tef6686"
+
+include: i2c-device.yaml
+
+properties:
+  reset-gpios:
+    type: phandle-array
+    description: Optional DNP reset strap connected to U15.28 GPIO_0 via 0-Ohm jumper.

@@ -1,0 +1,35 @@
+# Open Marine Stereo V1 board configuration
+#
+# Copyright 2026 Open Marine Stereo Project
+# SPDX-License-Identifier: Apache-2.0
+
+if BOARD_MARINE_STEREO_V1
+
+# No external SDRAM on Marine Stereo V1; explicitly keep XMCD/SDRAM disabled
+config EXTERNAL_MEM_CONFIG_DATA
+	default n
+
+config NXP_IMX_EXTERNAL_SDRAM
+	default n
+
+# Cortex-M7 erratum 1013783 catch-all unmapped MPU region
+config ARM_MPU_CM7_UNMAPPED_REGION
+	default y if CPU_CORTEX_M7
+
+if SECOND_CORE_MCUX && CPU_CORTEX_M4
+
+config BUILD_OUTPUT_INFO_HEADER
+	default y
+
+DT_CHOSEN_IMAGE_M4 = nxp,m4-partition
+
+config BUILD_OUTPUT_ADJUST_LMA
+	default "$(dt_chosen_reg_addr_hex,$(DT_CHOSEN_IMAGE_M4)) - \
+	$(dt_node_reg_addr_hex,/soc/ocram@20200000)"
+
+endif
+
+configdefault ETH_DRIVER
+	default y if DT_HAS_NXP_ENET_ENABLED
+
+endif # BOARD_MARINE_STEREO_V1

@@ -1,0 +1,22 @@
+# Copyright 2026 Open Marine Stereo Project
+# SPDX-License-Identifier: Apache-2.0
+
+description: Texas Instruments TAS6584-Q1 4-channel automotive/marine Class-D TDM amplifier
+
+compatible: "ti,tas6584"
+
+include: i2c-device.yaml
+
+properties:
+  pd-gpios:
+    type: phandle-array
+    required: true
+    description: Active-low power-down GPIO (U12.59 PD_N, external 47 kOhm pull-down).
+
+  fault-gpios:
+    type: phandle-array
+    description: Open-drain active-low fault interrupt GPIO (U12.61 FAULT_N).
+
+  warn-gpios:
+    type: phandle-array
+    description: Open-drain active-low clip/thermal warning GPIO (U12.9 GPIO_1).

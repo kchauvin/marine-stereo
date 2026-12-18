@@ -191,8 +191,9 @@ When a boater flips off the stereo's panel DC breaker, the power supply disappea
 | **`5V_SYS`** | `TI LM61460-Q1` (`60 V` Sync Buck) | `7.0 – 38.0 V` | `3.0 A` cont. | `3.3 V` rails, V2 MIPI-DSI backlight boost, USB-C service port |
 | **`12V_REM`** | `TI TPS7B7702-Q1` (Dual LDO) | `7.0 – 38.0 V` | `2x 300 mA` | Ch1: External amp `REM_OUT`; Ch2: Active FM antenna |
 | **`3V3_DIG`** | `TI TPS62903-Q1` (`17 V` Sync Buck) | `5.0 V` | `3.0 A` | `i.MX RT1176` core/IO, QSPI NOR, FRAM, `BM83` BT, `TEF6686` dig |
-| **`3V3_AVDD`** | `TI TPS7A2033` (`7 uVrms` LDO) | `5.0 V` | `300 mA` | `PCM5102A-Q1` DAC, `PCM1862` ADC, `OPA1678`, `TEF6686` RF/audio |
-| **`3V3_N2K`** | `TI TPS7A1633-Q1` (`60 V` uPower LDO) | `9.0 – 16.0 V` (`NET-S`) | `< 20 mA` (`1 LEN`) | Galvanically isolated bus side (`VCC2`) of `ISO1042-Q1` |
+| **`3V3_AVDD`** | `TI TPS7A2033` (`7 uVrms` LDO) | `5.0 V` (`FB1`) | `300 mA` | `PCM5102A-Q1` DAC, `PCM1862` ADC (`3.3 V`), `TEF6686` RF/audio |
+| **`5V_AVDD`** | `10 Ω` RC Post-Filter | `5V_SYS` | `< 50 mA` | `OPA1678-Q1` Aux-In op-amp (`U17`, min supply `4.5 V`, `1.65 V` `VREF` biased) |
+| **`5V0_N2K`** | `TI TPS7A1650-Q1` (`60 V` uPower LDO) | `9.0 – 16.0 V` (`NET-S`) | `< 20 mA` (`1 LEN`) | Galvanically isolated bus side (`VCC2`, `4.5–5.5 V` ROC) of `ISO1042DWVR` |
 
 ---
 
@@ -200,9 +201,9 @@ When a boater flips off the stereo's panel DC breaker, the power supply disappea
 
 ### 6.1 Galvanic Isolation & Failsafe Bus Behavior
 
-* **Transceiver:** **`TI ISO1042-Q1`** (`5000 Vrms` SiO₂ isolation, `±70 V DC` bus fault protection, `±30 V` common-mode range).
+* **Transceiver:** **`TI ISO1042DWVR`** (`5000 Vrms` SiO₂ isolation, `±70 V DC` bus fault protection, `±30 V` common-mode range).
 * **Ground Separation:** `GND_ISO` (`NET-C`) on the 5-pin **M12 Micro-C** drop connector never touches the stereo's `GND_PWR` or aluminum chassis (`> 2.5 mm` PCB creepage/clearance isolation moat under `ISO1042-Q1`). This prevents starter/thruster/amp return currents from flowing through the 22 AWG NMEA 2000 backbone.
-* **Switched-Breaker Bus Safety:** Because `VCC2` is powered by the vessel's N2K backbone (`NET-S` via `TPS7A1633-Q1`) and `VCC1` is powered by the stereo's `3V3_DIG`, whenever the stereo's DC breaker is turned **OFF** (`VCC1 = 0 V`), `ISO1042-Q1` guarantees high-impedance passive recessive outputs on `CANH`/`CANL`—zero interference with chartplotters, autopilots, or instruments while the stereo is switched off.
+* **Switched-Breaker Bus Safety:** Because `VCC2` is powered by the vessel's N2K backbone (`NET-S` via **`TPS7A1650-Q1` `5V0_N2K`**) and `VCC1` is powered by the stereo's `3V3_DIG`, whenever the stereo's DC breaker is turned **OFF** (`VCC1 = 0 V`), `ISO1042-Q1` guarantees high-impedance passive recessive outputs on `CANH`/`CANL`—zero interference with chartplotters, autopilots, or instruments while the stereo is switched off.
 
 ### 6.2 Firmware Stack & MFD Interoperability (Zephyr RTOS)
 
@@ -239,24 +240,25 @@ Protect two internal board-edge connectors on V1 (placed where a V2 front bezel 
 
 | Subsystem | RefDes | Part Number | Role | Package | Est. Unit Cost |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Compute** | `U1` | `MIMXRT1176CVM8A` | Dual-core MCU (1 GHz M7 + 400 MHz M4, ASRC, DSI) | `MAPBGA-289` | \$11.50 |
-| **Memory** | `U2` | `IS25LP128F-JBLE` | 16 MB QSPI NOR Flash (XIP firmware) | `SOIC-8` / `WSON` | \$1.40 |
-| **Config** | `U3` | `FM24CL16B-GTR` | 16-Kbit `I2C` FRAM (corruption-proof settings) | `SOIC-8` | \$1.10 |
-| **N2K CAN** | `U4` | `ISO1042DWVR` | `5 kVrms` galvanically isolated CAN transceiver | `SOIC-8 Wide` | \$2.60 |
-| **N2K LDO** | `U5` | `TPS7A1633DGNR` | `60 V` ultra-low-`Iq` `3.3 V` bus-side LDO | `HVSSOP-8` | \$1.20 |
-| **Protection** | `U6` | `LM74800QDRRRQ1` | Ideal diode + `38 V` surge stopper (`+2x 100V FETs`) | `WSON-12` | \$2.30 |
-| **Anti-Pop** | `U7` | `TLV840MADL30DBVRQ1` | Upstream `VIN` fast power-fail detector (`/HW_MUTE`) | `SOT-23-5` | \$0.55 |
-| **Main Buck** | `U8` | `LM61460AASQRJRRQ1` | `3–36 V` (42 V max) `5.0 V @ 3 A` sync buck | `VQFN-14` | \$2.90 |
-| **Logic Buck** | `U9` | `TPS62903QDRLRQ1` | `3.3 V @ 3 A` synchronous buck | `SOT-583` | \$0.85 |
-| **Analog LDO** | `U10` | `TPS7A2033PDQNR` | Ultra-low-noise `3.3 V` LDO for ADC/DAC/FM | `X2SON-4` | \$0.45 |
-| **`12V` Trigger** | `U11` | `TPS7B7702QPWPRQ1` | Dual `12 V` protected LDO (`REM_OUT` + `ANT_PWR`) | `HTSSOP-16` | \$1.85 |
-| **Class-D Amp** | `U12` | `TAS6584QPHDRQ1` | `4.5–45 V` `4x50W` 2.1 MHz `TDM` Class-D amp | `HTQFP-64` | \$7.80 |
-| **Pre-Out DAC** | `U13` | `PCM5102AQPWRQ1` | `2.1 Vrms` ground-centered capless stereo `I2S` DAC | `TSSOP-20` | \$2.40 |
-| **Aux ADC** | `U14` | `PCM1862DBTR` + `OPA1678Q` | Stereo `24-bit` `I2S` ADC + diff receiver | `TSSOP-30` + `SOIC-8` | \$3.10 |
-| **FM Tuner** | `U15` | `TEF6686HN/V205` | Marine/Auto DSP FM + RDS tuner (`I2S` + `LPI2C2`) | `HVQFN-32` | \$3.90 |
-| **Bluetooth** | `MOD1` | `BM83SM1-00AA` | Pre-certified BT 5.0 `A2DP`/`AVRCP` module (U.FL) | Shielded Module | \$6.80 |
+| **Compute** | `U1` | `MIMXRT1176CVM8A` | Dual-core MCU (1 GHz M7 + 400 MHz M4, ASRC, DSI) | `MAPBGA-289` | \$12.40 |
+| **Memory** | `U2` | `IS25LP128F-JBLE` | 16 MB QSPI NOR Flash (XIP firmware) | `SOIC-8` | \$1.45 |
+| **Config** | `U3` | `FM24CL16B-GTR` | 16-Kbit `I2C` FRAM (corruption-proof settings) | `SOIC-8` | \$1.65 |
+| **N2K CAN** | `U4` | `ISO1042DWVR` | `5 kVrms` galvanically isolated CAN transceiver | `SOIC-8 Wide` | \$2.45 |
+| **N2K LDO** | `U5` | `TPS7A1650DGNR` | `60 V` ultra-low-`Iq` `5.0 V` bus-side LDO (`5V0_N2K`) | `MSOP-8-EP` | \$1.35 |
+| **Protection** | `U6` | `LM74800QDRRRQ1` | Ideal diode + `37.4 V` surge stopper (`+2x 100V FETs`) | `WSON-12` | \$1.65 |
+| **Anti-Pop** | `U7` | `TLV840MADL30DBVRQ1` | Upstream `VIN` fast power-fail detector (`/HW_MUTE`) | `SOT-23-5` | \$0.58 |
+| **Main Buck** | `U8` | `LM61460AASQRJRRQ1` | `3–36 V` (42 V max) `5.0 V @ 3 A` sync buck | `VQFN-14` | \$3.85 |
+| **Logic Buck** | `U9` | `TPS62903QRYTRQ1` | `3.3 V @ 3 A` adjustable sync buck (ext `FB` + `PG`) | `VQFN-9` | \$1.45 |
+| **Analog LDO** | `U10` | `TPS7A2033PDQNR` | Ultra-low-noise `3.3 V` LDO for ADC/DAC/FM | `X2SON-4` | \$0.38 |
+| **`12V` Trigger** | `U11` | `TPS7B7702QPWPRQ1` | Dual `12 V` protected LDO (`REM_OUT` + `ANT_PWR`) | `HTSSOP-16` | \$2.15 |
+| **Class-D Amp** | `U12` | `TAS6584QPHDRQ1` | `4.5–45 V` `4x50W` 2.1 MHz `TDM` Class-D amp | `HTQFP-64` | \$9.80 |
+| **Pre-Out DAC** | `U13` | `PCM5102AQPWRQ1` | `2.1 Vrms` ground-centered capless stereo `I2S` DAC | `TSSOP-20` | \$2.85 |
+| **Aux ADC** | `U14` | `PCM1862DBTR` | Stereo `24-bit` `I2S` ADC (`0x4A`, `3V3_AVDD` + `3V3_DIG`) | `TSSOP-30` | \$2.75 |
+| **Aux Op-Amp** | `U17` | `OPA1678QDGKRQ1` | Pseudo-differential Aux-In buffer (`5V_AVDD`) | `VSSOP-8` | \$0.92 |
+| **FM Tuner** | `U15` | `TEF6686HN/V205` | Marine/Auto DSP FM + RDS tuner (`9.216 MHz` `Y3` osc) | `HVQFN-32` | \$3.25 |
+| **Bluetooth** | `MOD1` | `BM83SM1-00AA` | Pre-certified BT 5.0 `A2DP`/`AVRCP` module (U.FL) | Shielded Module | \$7.95 |
 | **Ethernet** | `U16` | `DP83825IRMQR` *(DNP)* | `10/100` RMII PHY (unpopulated in V1) | `WQFN-24` | \$0.00 *(DNP)* |
-| **Total Core Silicon (V1)** | | | | | **~\$50.70** |
+| **Total Core Silicon (V1)** | | | | | **~\$56.88** |
 
 ---
 
@@ -274,6 +276,9 @@ Protect two internal board-edge connectors on V1 (placed where a V2 front bezel 
     * **Audio Line-In & Pre-Out (`J_AUX_PRE`):** Flanged 6-pin **TE Deutsch `DT04-6P-L012`** (`IP68`) mating to a sealed **4x Gold-Plated RCA breakout harness** (`LINE_IN_L/R + GND_REF`, `PRE_OUT_L/R + GND_REF`).
     * **Bluetooth RF (`J_BT_ANT`):** `250 mm` internal `U.FL` coax pigtail to a bulkhead **IP67 `RP-SMA`** port (`Amphenol RF 095-902-587-250`) with external `2.4 GHz` waterproof stub whip.
     * **Internal V1 Debug & V2 Display Headers:** Internal **USB-C (`J_USB`)**, **SWD (`J_DBG`)**, **`22-pin` `0.5 mm` `MIPI-DSI` (`J_DSI`)**, and **`8-pin` `JST GH` (`J_UI`)** remain inside the gasketed lid during V1 headless operation.
-* **Companion Design Documents:**
+* **Companion Design Documents & Source Assets:**
   * [`pinmux_and_netlist.md`](./pinmux_and_netlist.md) — Complete `MIMXRT1176CVM8A` pinmux, Zephyr `iomuxc` labels, power/boot straps, and full schematic netlist.
+  * [`full_electrical_bom.md`](./full_electrical_bom.md) & [`marine_stereo_v1_pcb_bom.csv`](../hardware/bom/marine_stereo_v1_pcb_bom.csv) — 100% netlist-synced orderable PCBA BOM (`425` populated + `26` DNP parts).
   * [`enclosure_and_connector_bom.md`](./enclosure_and_connector_bom.md) — Mechanical dimensions, bulkhead cutout schedule, Motorola FM pigtail build guide, and complete orderable MPN BOM.
+  * [`hardware/kicad/`](../hardware/kicad/README.md) — 7-sheet KiCad 7 hierarchical schematic project and verified XML/PDF exports.
+  * [`boards/marine_stereo/marine_stereo_v1/`](../boards/marine_stereo/marine_stereo_v1/README.md) — Out-of-tree Zephyr RTOS v4.x HWMv2 board definition, FlexSPI NOR FCB, and V1/V2 overlays.

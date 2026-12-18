@@ -1,0 +1,13 @@
+# Copyright 2026 Open Marine Stereo Project
+# SPDX-License-Identifier: Apache-2.0
+
+description: Texas Instruments PCM1862 stereo 24-bit I2C-controlled I2S ADC
+
+compatible: "ti,pcm1862"
+
+include: i2c-device.yaml
+
+properties:
+  int-gpios:
+    type: phandle-array
+    description: Open-drain active-low interrupt output (U14A.21 GPIO1/INTA).

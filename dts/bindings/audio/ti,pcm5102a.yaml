@@ -1,0 +1,11 @@
+# Copyright 2026 Open Marine Stereo Project
+# SPDX-License-Identifier: Apache-2.0
+
+description: Texas Instruments PCM5102A-Q1 2.1 Vrms ground-centered capless stereo I2S DAC
+
+compatible: "ti,pcm5102a"
+
+properties:
+  xsmt-gpios:
+    type: phandle-array
+    description: Soft-mute input (U13.17 XSMT, driven on shared /HW_MUTE wire).
