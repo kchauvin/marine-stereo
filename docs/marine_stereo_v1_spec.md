@@ -11,16 +11,16 @@ Unlike automotive head units (which require complex 3D GPUs for CarPlay/Android 
 
 | Parameter | V1 Specification Target | Notes / Engineering Rationale |
 | :--- | :--- | :--- |
-| **Form Factor (V1)** | Headless Black Box (`IPX5`/`IPX6`) | Sealed die-cast aluminum enclosure serving as passive heatsink for Class-D stage |
+| **Form Factor (V1)** | Headless Black Box (`IP67` / `IP68`) | `Hammond 1550Z120FBK` flanged die-cast aluminum housing + ePTFE breather vent + passive Class-D thermal bridge |
 | **V2 Upgrade Path** | Local `2-lane MIPI-DSI` + Controls | Unpopulated internal FPC & UI headers on V1 PCB; zero mainboard redesign required |
-| **Primary MCU / SoC** | **NXP i.MX RT1170** (`MIMXRT1176CVM8A`) | 1 GHz Cortex-M7 + 400 MHz Cortex-M4, hardware ASRC, 2D GPU, FlexCAN, MIPI-DSI, RMII |
+| **Primary MCU / SoC** | **Locked: `MIMXRT1176CVM8A`** | 1 GHz Cortex-M7 + 400 MHz Cortex-M4 (`MAPBGA-289`), hardware ASRC, 2D GPU, FlexCAN, MIPI-DSI, RMII |
 | **Operating System** | **Zephyr RTOS** (Apache-2.0) | Dual-core AMP (`M4` real-time N2K/safety + `M7` DSP/audio/UI); open-source GCC/CMake |
 | **Supply Input** | `7.0 V – 36.0 V DC` continuous | Covers sagging 12 V cranking/windlass rails and 24 V LiFePO4/lead-acid equalization (`31–32 V`) |
 | **Surge & Polarity** | Reverse to `-60 V`; Clamp at `38 V` | Active ideal diode + surge stopper protects against 24 V LiFePO4 BMS alternator load dump |
 | **Power Management** | 2-Wire Hard-Switched Breaker Tolerant | No `ACC`/`IGN` wire; no CAN wake; FRAM config storage; `< 1 ms` fast `/HW_MUTE` before sag |
-| **Vessel Control Bus** | Galvanically Isolated **NMEA 2000** | M12 Micro-C, `1 LEN` (`< 20 mA` bus draw), standard Entertainment + Fusion-Link PGNs |
-| **Audio Inputs** | Bluetooth Classic, FM + RDS, 1x RCA In | `BM83` (`A2DP`/`AVRCP`), `TEF6686` FM (`I2S`), pseudo-differential `PCM1862` RCA Line-In |
-| **Speaker Outputs** | `4x50 W` Class-D (`TI TAS6584-Q1`) | **Zone 1** (Ch 1–2) & **Zone 2** (Ch 3–4); 2.1 MHz switching to protect Marine VHF Ch 16 |
+| **Vessel Control Bus** | Galvanically Isolated **NMEA 2000** | `M12` Micro-C (`CAN3`), `1 LEN` (`< 20 mA` bus draw), standard Entertainment + Fusion-Link PGNs |
+| **Audio Inputs** | Bluetooth Classic, FM + RDS, 1x RCA In | `BM83` (`A2DP`/`AVRCP`), `TEF6686` FM (`I2S`, Motorola `DIN 41585` pigtail), pseudo-differential `PCM1862` RCA Line-In |
+| **Speaker Outputs** | `4x50 W` Class-D (`TI TAS6584QPHDRQ1`) | **Zone 1** (Ch 1–2) & **Zone 2** (Ch 3–4); 2.1 MHz switching to protect Marine VHF Ch 16 |
 | **Pre-Amp & Trigger** | 1x Stereo RCA Pre-Out + `12 V REM_OUT` | Capless `2.1 Vrms` ground-centered (`PCM5102A-Q1`, Zone 3 / Sub); short-protected `12 V` trigger |
 | **Ethernet (V1 DNP)** | `10/100BASE-TX` RMII footprint | Unpopulated `DP83825I` PHY + MagJack footprints for future Signal K / MFD HTML5 apps |
 
@@ -36,7 +36,7 @@ flowchart LR
         CMC --> DETECT["TI TLV840-Q1 Upstream Fast Power-Fail Detector"]
         DETECT -->|"/HW_MUTE (Instant Pull-Low)"| AMP
         DETECT -->|"/HW_MUTE (XSMT)"| DAC
-        PROT -->|"PVDD (7-38V Protected)"| AMP["TI TAS6584-Q1 (4x50W Class-D)"]
+        PROT -->|"PVDD (7-38V Protected)"| AMP["TI TAS6584QPHDRQ1 (4x50W Class-D)"]
         PROT -->|"VIN_PROT"| BUCK5["TI LM61460-Q1 (5.0V 3A Buck)"]
         PROT -->|"VIN_PROT"| REMLDO["TI TPS7B7702-Q1 (Dual 12V Protected LDO)"]
         REMLDO -->|"Ch1: 12V REM_OUT"| EXTA["External Amp Remote Trigger"]
@@ -45,37 +45,37 @@ flowchart LR
         BUCK5 --> AVDDLDO["TPS7A2033 (3.3V Ultra-Low-Noise AVDD)"]
     end
 
-    subgraph CORE["Compute Core (NXP i.MX RT1170 Crossover MCU)"]
-        MCU["i.MX RT1176 (1GHz M7 + 400MHz M4 + HW ASRC)"]
-        NOR["16MB QSPI NOR Flash (Read-Only XIP)"] <-->|"FlexSPI"| MCU
-        FRAM["FM24CL16B 16Kb FRAM (Zero-Corrupt Config)"] <-->|"I2C1"| MCU
+    subgraph CORE["Compute Core (NXP i.MX RT1176CVM8A Crossover MCU)"]
+        MCU["MIMXRT1176CVM8A (1GHz M7 + 400MHz M4 + HW ASRC)"]
+        NOR["16MB QSPI NOR Flash (Read-Only XIP)"] <-->|"FlexSPI1"| MCU
+        FRAM["FM24CL16B 16Kb FRAM (Zero-Corrupt Config)"] <-->|"LPI2C1"| MCU
     end
 
     subgraph N2K["Isolated NMEA 2000 Interface"]
         M12["M12 Micro-C Backbone Drop"] -->|"NET-S (9-16V)"| N2KLDO["TPS7A1633-Q1 (3.3V Bus-Side LDO)"]
         M12 <-->|"CANH / CANL"| ISOCAN["TI ISO1042-Q1 (5kVrms Isolated CAN)"]
         N2KLDO --> ISOCAN
-        ISOCAN <-->|"TXD / RXD"| MCU
+        ISOCAN <-->|"CAN3 TXD / RXD"| MCU
     end
 
     subgraph AUDIO_IN["Digital and Analog Audio Sources"]
-        BT["Microchip BM83 (BT 5.0 A2DP / AVRCP)"] -->|"SAI1 RX + UART"| MCU
-        FM["NXP TEF6686 FM Tuner (RDS)"] -->|"SAI2 RX + I2C2"| MCU
+        BT["Microchip BM83 (BT 5.0 A2DP / AVRCP)"] -->|"SAI2 RX + LPUART2"| MCU
+        FM["NXP TEF6686 FM Tuner (RDS)"] -->|"SAI3 RX + LPI2C2"| MCU
         RCAIN["Stereo RCA Line-In"] --> DIFF["OPA1678-Q1 Pseudo-Diff Stage"]
         DIFF --> ADC["TI PCM1862 (24-bit ADC)"]
-        ADC -->|"SAI3 RX"| MCU
+        ADC -->|"SAI1 RX (Sync)"| MCU
     end
 
     subgraph AUDIO_OUT["Audio Output Stages"]
-        MCU -->|"SAI1 TX (TDM4) + I2C2"| AMP
+        MCU -->|"SAI1 TX (TDM4) + LPI2C2"| AMP
         AMP -->|"LC Filter + CM Choke"| SPK["Zone 1 and Zone 2 Speakers"]
-        MCU -->|"SAI4 TX (I2S)"| DAC["TI PCM5102A-Q1 (2.1Vrms Capless DAC)"]
+        MCU -->|"SAI2 TX (I2S)"| DAC["TI PCM5102A-Q1 (2.1Vrms Capless DAC)"]
         DAC --> RCAOUT["Zone 3 or Sub RCA Pre-Outs"]
     end
 
     subgraph EXP["V1 DNP and V2 Local Display Expansion"]
         MCU -.->|"RMII (DNP in V1)"| PHY["DP83825I PHY + RJ45 MagJack (DNP)"]
-        MCU -->|"2-Lane MIPI-DSI + I2C + BL_PWM"| JDSI["J_DSI 22-Pin FPC (V2 Display)"]
+        MCU -->|"2-Lane MIPI-DSI + LPI2C3 + BL_PWM"| JDSI["J_DSI 22-Pin FPC (V2 Display)"]
         MCU <-->|"Quad Enc + 4x GPIOs"| JUI["J_UI 8-Pin Header (V2 Rotary/Keys)"]
     end
 ```
@@ -84,25 +84,25 @@ flowchart LR
 
 ## 3. SoC / Crossover MCU Architecture
 
-### 3.1 Primary Selection: NXP i.MX RT1170 (`MIMXRT1176CVM8A`)
+### 3.1 Locked Selection: NXP i.MX RT1170 (`MIMXRT1176CVM8A`, `MAPBGA-289`)
 
-Because Video Projection (CarPlay/Android Auto) and Wi-Fi streaming are intentionally excluded, an applications processor with external LPDDR4, eMMC, and multi-channel PMICs introduces unnecessary failure modes and multi-second boot delays on a switched breaker. The **NXP i.MX RT1170** hits the sweet spot for an open-source marine stereo:
+Because Video Projection (CarPlay/Android Auto) and Wi-Fi streaming are intentionally excluded, an applications processor with external LPDDR4, eMMC, and multi-channel PMICs introduces unnecessary failure modes and multi-second boot delays on a switched breaker. The **NXP i.MX RT1176 (`MIMXRT1176CVM8A`)** is locked as `U1` (see the full ball-level pinmux in [pinmux_and_netlist.md](pinmux_and_netlist.md)):
 
-* **Built-In Hardware ASRC (Asynchronous Sample Rate Converter):** Every digital audio source has its own clock domain—the Bluetooth module (`BM83`) tracks the phone's Bluetooth link clock, the `TEF6686` FM tuner tracks its crystal/RF carrier, and the local `PCM1862` ADC + `TAS6584-Q1` + `PCM5102A-Q1` run off a local low-jitter audio oscillator (`24.576 MHz` / `12.288 MHz`). The RT1170's dedicated hardware ASRC block seamlessly resamples incoming streams (`44.1 kHz` / `48 kHz`) to a unified `48 kHz` master clock with zero CPU overhead and zero periodic buffer slips or clicks.
+* **Built-In Hardware ASRC (Asynchronous Sample Rate Converter):** Every digital audio source has its own clock domain—the Bluetooth module (`BM83`) tracks the phone's Bluetooth link clock, the `TEF6686` FM tuner tracks its crystal/RF carrier, and the local `PCM1862` ADC + `TAS6584QPHDRQ1` + `PCM5102A-Q1` run off a local `48 kHz` master clock (`SAI1`/`SAI2 TX`). The RT1176's hardware ASRC pairs seamlessly resample incoming `SAI2 RX` (`BM83`) and `SAI3 RX` (`TEF6686`) streams to `48 kHz` with zero CPU overhead and zero periodic buffer slips or clicks, while `SAI1 RX` (`PCM1862`) locks synchronously to `SAI1 TX` with no ASRC needed.
 * **Dual-Core Asymmetric Multiprocessing (AMP) Partitioning in Zephyr RTOS:**
   * **Cortex-M4 (400 MHz):** Dedicated to real-time deterministic bus and hardware supervision:
-    * `FlexCAN1` NMEA 2000 stack (250 kbps CAN 2.0B, ISO 11783 address claiming, Fast-Packet assembly/tx, Fusion-Link PGN translation).
-    * Continuous `I2C` polling of `TAS6584-Q1` thermal warnings, DC offset, short/open speaker diagnostics, and clip flags.
-    * `ADC` monitoring of protected `VBAT` voltage and internal PCB temperature, plus hardware watchdog servicing.
+    * `FlexCAN3` (`CAN3` on `N6`/`R6` LPSR bank) NMEA 2000 stack (250 kbps CAN 2.0B, ISO 11783 address claiming, Fast-Packet assembly/tx, Fusion-Link PGN translation).
+    * Continuous `LPI2C2` polling of `TAS6584QPHDRQ1` thermal warnings, DC offset, short/open speaker diagnostics, and clip flags.
+    * `LPADC1` (`0–1.8 V`) monitoring of protected `VBAT` voltage, `ANT_PWR` load sense, and Class-D PCB NTC temperature, plus hardware watchdog servicing.
   * **Cortex-M7 (1 GHz, 512 KB TCM + 2D PXP/VG-Lite GPU):** Dedicated to audio processing and HMI:
     * 3-zone audio mixing matrix using CMSIS-DSP (independent Zone 1 / Zone 2 / Pre-Out gain, balance, 5-band parametric EQ, selectable `80 Hz`/`100 Hz`/`120 Hz` high-pass/low-pass subwoofer crossover on Pre-Out, and dynamic `VBAT`-aware RMS soft-limiting on 24 V vessels).
-    * Bluetooth `AVRCP 1.6` UART state machine (now-playing title/artist/album, play/pause/skip) and `TEF6686` FM tuning + RDS PS/RT parsing.
-    * **V2 Ready:** Native 2-lane `MIPI-DSI` host controller + 2D vector/pixel GPU (`PXP`/`VGLite`) driving **LVGL** at 60 fps on a 480×272 or 800×480 IPS panel out of internal 2 MB SRAM (zero external SDRAM needed for simple UIs, or optional 16-bit SDRAM footprint on V2).
+    * Bluetooth `AVRCP 1.6` UART state machine (`LPUART2` — now-playing title/artist/album, play/pause/skip) and `TEF6686` FM tuning + RDS PS/RT parsing (`LPI2C2`).
+    * **V2 Ready:** Native 2-lane `MIPI-DSI` host controller + 2D vector/pixel GPU (`PXP`/`VGLite`) driving **LVGL** at 60 fps on a 480×272 or 800×480 IPS panel out of internal 2 MB SRAM (zero external SDRAM needed).
 * **Hard-Switch Immunity & Memory Map:**
-  * **Code Storage:** `16 MB` QSPI NOR Flash (`W25Q128JV` or industrial `IS25LP128F`) mapped read-only for eXecute-In-Place (XIP). Dual-bank **MCUboot** slots allow safe firmware updates over NMEA 2000, USB-C service port, or optional Ethernet without bricking on power cut.
-  * **Persistent Settings:** `FM24CL16B` **16-Kbit I²C FRAM** stores active zone volumes, source selection, FM station presets, EQ profiles, and NMEA 2000 instance IDs. FRAM writes complete instantaneously at bus speed with no page-erase delay and 10¹⁴ endurance—completely immune to mid-write DC breaker shutoff.
+  * **Code Storage:** `16 MB` QSPI NOR Flash (`IS25LP128F-JBLE`) mapped read-only on `FlexSPI1` (`GPIO_SD_B2_05..11`) for eXecute-In-Place (XIP). Dual-bank **MCUboot** slots allow safe firmware updates over NMEA 2000, USB-C service port, or optional Ethernet without bricking on power cut.
+  * **Persistent Settings:** `FM24CL16B` **16-Kbit I²C FRAM** (`LPI2C1`) stores active zone volumes, source selection, FM station presets, EQ profiles, and NMEA 2000 instance IDs. FRAM writes complete instantaneously at bus speed with no page-erase delay and 10¹⁴ endurance—completely immune to mid-write DC breaker shutoff.
 
-### 3.2 Cost-Optimized Alternative: Espressif ESP32-P4 (`ESP32-P4NRW32`)
+### 3.2 Historical Trade Study Alternative (Not Selected for V1): Espressif ESP32-P4 (`ESP32-P4NRW32`)
 
 For hobbyist builders optimizing purely for hand-solderable assembly and lowest BOM cost rather than automotive qualification:
 
@@ -147,12 +147,12 @@ Adding stereo RCA Pre-Outs adds only **two ICs** and requires no dual-rail (`±1
 
 ### 4.3 Audio Inputs
 
-* **FM Radio (`NXP TEF6686`):** Single-chip automotive/marine DSP tuner (`87.5–108 MHz`, RDS/RBDS decoder, multipath noise blanking). Outputs `48 kHz` `I2S` directly to `SAI2` and station metadata (`PS`/`RT`/`PTY` + RSSI) over `I2C2`. Antenna input protected by a low-capacitance (`< 0.5 pF`) ESD/surge diode array (`ESD101`/`PESD5V0U1BL`) + DC-blocking capacitor.
+* **FM Radio (`NXP TEF6686HN/V205`):** Single-chip automotive/marine DSP tuner (`87.5–108 MHz`, RDS/RBDS decoder, multipath noise blanking). Outputs `48 kHz` `I2S` to `SAI3` (`SAI3_RX_DATA`) and receives control/station metadata (`PS`/`RT`/`PTY` + RSSI) over `LPI2C2`. Fed by a sealed Motorola-style (`DIN 41585`) FM antenna pigtail through a `Lapp SKINTOP` cable gland into a low-capacitance (`< 0.5 pF`) ESD/surge diode array (`ESD101`/`PESD5V0U1BL`) and DC-blocking capacitor.
 * **Stereo RCA Line-In (`OPA1678-Q1` + `TI PCM1862`):**
-  * Marine vessels frequently suffer ground offsets between cabin TVs/auxiliary sources and helm electronics. Instead of tying RCA shields directly to `GND`, feed each RCA channel through a **pseudo-differential `OPA1678-Q1` instrumentation-style receiver** (`100 Ω` shield-to-`AGND` reference resistor + `100 nF` RF shunt) into a `TI PCM1862` 24-bit `I2S` ADC (`103 dB` SNR, `I2C` programmable gain `-12 dB` to `+32 dB` to handle both weak `3.5 mm` dongles and `2 Vrms` cabin sources).
-* **Bluetooth Classic Audio (`Microchip BM83SM1` or `Feasycom FSC-BT1058` / `QCC3084`):**
-  * Pre-certified modular RF solution (`FCC`/`CE`/`ISED`/`BT SIG`) supporting `Bluetooth 5.x`, `A2DP 1.3` (`SBC`/`AAC`) over `I2S` (`SAI1`), and `AVRCP 1.6` metadata + transport controls over `UART`.
-  * **RF Requirement:** Uses a module variant with a **U.FL / IPEX connector** routed via `50 Ω` coax to a bulkhead waterproof **RP-SMA 2.4 GHz stub antenna** on the aluminum box so the enclosure never blocks Bluetooth signal below-deck.
+  * Marine vessels frequently suffer ground offsets between cabin TVs/auxiliary sources and helm electronics. Instead of tying RCA shields directly to `GND`, feed each RCA channel through a **pseudo-differential `OPA1678-Q1` instrumentation-style receiver** (`100 Ω` shield-to-`AGND` reference resistor + `100 nF` RF shunt) into a `TI PCM1862` 24-bit `I2S` ADC (`103 dB` SNR, `LPI2C1` programmable gain `-12 dB` to `+32 dB` to handle both weak `3.5 mm` dongles and `2 Vrms` cabin sources).
+* **Bluetooth Classic Audio (`Microchip BM83SM1-00AA`):**
+  * Pre-certified modular RF solution (`FCC`/`CE`/`ISED`/`BT SIG`) supporting `Bluetooth 5.0`, `A2DP 1.3` (`SBC`/`AAC`) over `I2S` (`SAI2`), and `AVRCP 1.6` metadata + transport controls over `LPUART2`.
+  * **RF Requirement:** Uses the onboard **U.FL / IPEX connector** routed via a `250 mm` `50 Ω` coax pigtail (`Amphenol RF 095-902-587-250`) to a bulkhead waterproof **IP67 RP-SMA 2.4 GHz stub antenna** on the aluminum enclosure so the cast housing never attenuates Bluetooth signal below-deck.
 
 ---
 
@@ -181,7 +181,7 @@ flowchart LR
 When a boater flips off the stereo's panel DC breaker, the power supply disappears abruptly with zero warning over CAN or `ACC`:
 * A resistor divider monitors `VIN_RAW` **upstream** of the `LM74800-Q1` ideal-diode blocking MOSFET, feeding a **`TI TLV840-Q1`** (`400 ns` fast voltage supervisor, threshold set to `6.2 V`).
 * The instant the breaker opens, `VIN_RAW` collapses past `6.2 V` in microseconds, while the `LM74800-Q1` ideal diode prevents downstream bulk capacitors (`940 µF` total at `50 V`) from back-feeding into the boat wiring.
-* The downstream `PVDD` and logic rails hold up for **`10–15 ms`**, while `TLV840-Q1` immediately drives `/HW_MUTE` low (`< 5 µs`), engaging hardware mute on **both** `TAS6584-Q1` (`/MUTE` pin) and `PCM5102A-Q1` (`XSMT` pin) cleanly before any supply rail droops—guaranteeing **zero thump or pop** on cabin speakers or external sub amps.
+* The downstream `PVDD` and logic rails hold up for **`10–15 ms`**, while `TLV840-Q1` immediately drives `/HW_MUTE` low (`< 5 µs`), asserting hardware standby on `TAS6584QPHDRQ1` (`/STBY`, alongside MCU-controlled `/PD` with a `47 kΩ` boot pull-down) and hardware soft-mute on `PCM5102A-Q1` (`XSMT`) cleanly before any supply rail droops—guaranteeing **zero thump or pop** on cabin speakers or external sub amps.
 
 ### 5.3 Downstream Power Tree
 
@@ -250,10 +250,10 @@ Protect two internal board-edge connectors on V1 (placed where a V2 front bezel 
 | **Logic Buck** | `U9` | `TPS62903QDRLRQ1` | `3.3 V @ 3 A` synchronous buck | `SOT-583` | \$0.85 |
 | **Analog LDO** | `U10` | `TPS7A2033PDQNR` | Ultra-low-noise `3.3 V` LDO for ADC/DAC/FM | `X2SON-4` | \$0.45 |
 | **`12V` Trigger** | `U11` | `TPS7B7702QPWPRQ1` | Dual `12 V` protected LDO (`REM_OUT` + `ANT_PWR`) | `HTSSOP-16` | \$1.85 |
-| **Class-D Amp** | `U12` | `TAS6584QDKQRQ1` | `4.5–45 V` `4x50W` 2.1 MHz `TDM` Class-D amp | `HSSOP-56` | \$7.80 |
+| **Class-D Amp** | `U12` | `TAS6584QPHDRQ1` | `4.5–45 V` `4x50W` 2.1 MHz `TDM` Class-D amp | `HTQFP-64` | \$7.80 |
 | **Pre-Out DAC** | `U13` | `PCM5102AQPWRQ1` | `2.1 Vrms` ground-centered capless stereo `I2S` DAC | `TSSOP-20` | \$2.40 |
 | **Aux ADC** | `U14` | `PCM1862DBTR` + `OPA1678Q` | Stereo `24-bit` `I2S` ADC + diff receiver | `TSSOP-30` + `SOIC-8` | \$3.10 |
-| **FM Tuner** | `U15` | `TEF6686HN/V205` | Marine/Auto DSP FM + RDS tuner (`I2S` + `I2C`) | `HVQFN-32` | \$3.90 |
+| **FM Tuner** | `U15` | `TEF6686HN/V205` | Marine/Auto DSP FM + RDS tuner (`I2S` + `LPI2C2`) | `HVQFN-32` | \$3.90 |
 | **Bluetooth** | `MOD1` | `BM83SM1-00AA` | Pre-certified BT 5.0 `A2DP`/`AVRCP` module (U.FL) | Shielded Module | \$6.80 |
 | **Ethernet** | `U16` | `DP83825IRMQR` *(DNP)* | `10/100` RMII PHY (unpopulated in V1) | `WQFN-24` | \$0.00 *(DNP)* |
 | **Total Core Silicon (V1)** | | | | | **~\$50.70** |
@@ -262,9 +262,18 @@ Protect two internal board-edge connectors on V1 (placed where a V2 front bezel 
 
 ## 9. Mechanical, Thermal & Marine Environmental Design
 
-* **Enclosure & Thermal Path:** Cast aluminum IPX5/IPX6 housing (`~180 x 120 x 50 mm`). `TAS6584-Q1` uses a top-exposed PowerPAD (`HSSOP-56`)—a `1.5–2.0 mm` high-conductivity silicone thermal gap pad (`>= 5 W/m·K`) couples the package slug directly to an internal boss on the aluminum lid/base, eliminating fans and internal airflow openings.
-* **PCB Stackup & Moisture Protection:** `4-layer` or `6-layer` `FR-4` (`TG170`, `2 oz` outer copper for Class-D output traces & power planes), **ENIG** finish, coated both sides with **`IPC-CC-830` silicone or acrylic conformal coating** (masking off debug headers, `J_DSI`, and connectors).
-* **Connector Strategy (All Sealed):**
-  * **NMEA 2000:** Panel-mount 5-pin **M12 A-coded (Micro-C) Male** bulkhead connector (`IP68`).
-  * **Power + 4x Speakers + `REM_OUT`:** **12-pin Deutsch `DT04-12PA`** (or Amphenol `AT` series) bulkhead receptacle (`IP68`), separating high-current `VBAT`/`GND` (`14 AWG`), 4 speaker pairs (`16 AWG`), and `12 V REM_OUT`.
-  * **Audio / RF Interfaces:** Sealed panel-mount **RCA jacks** (`Line-In L/R`, `Pre-Out L/R`) with tethered silicone dust caps, **Motorola/DIN** (or sealed Fakra) FM antenna pigtail, **RP-SMA** bulkhead connector for external 2.4 GHz Bluetooth antenna, and an internal (or O-ring plugged) **USB-C** port strictly for MCUboot/SWD/Zephyr console debugging.
+* **Enclosure & Thermal Path:** Flanged die-cast aluminum **`Hammond 1550Z120FBK`** housing (`171.2 x 121.2 x 55.4 mm`, **IP66 / IP67 / IP68**, NEMA 4X/6P) fitted with an **`Amphenol LTW VENT-PS1NBK-O8001`** `M12x1.5` ePTFE pressure-equalization breather vent (`IP68`/`IP69K`). `U12` (**`TAS6584QPHDRQ1`**, **`HTQFP-64`**) places its exposed PowerPAD on the top face—a `1.5–2.0 mm` high-conductivity silicone thermal gap pad (`>= 5.0 W/m·K`) couples the package slug directly to the aluminum chassis, eliminating fans and internal airflow openings.
+* **PCB Stackup & Moisture Protection:** `155 x 105 mm` **`4-layer` or `6-layer` `FR-4`** (`TG170`, `2 oz` outer copper for Class-D output traces & power planes), **ENIG** finish, coated both sides with **`IPC-CC-830` silicone or acrylic conformal coating** (masking off internal headers `J_DBG`, `J_USB`, `J_DSI`, `J_UI`, and RF `SMA`/`U.FL` connectors).
+* **End-Plate Bulkhead Connector Strategy (All Sealed):**
+  * **End Plate A (Power & Speakers):**
+    * **Power & `12 V` Control (`J_PWR`):** Flanged 4-pin **TE Deutsch `DTP04-4P-L012`** (`IP68`, `25 A` Size-12 contacts for `VBAT`, `PGND`, `12 V REM_OUT`, and `12 V ANT_PWR`).
+    * **4x Speakers (`J_SPK`):** Flanged 8-pin **TE Deutsch `DT04-08PA-L012`** (`IP68`, `4x` BTL Zone 1 & Zone 2 speaker pairs, `14–16 AWG`).
+  * **End Plate B (NMEA 2000, Audio & RF):**
+    * **NMEA 2000 (`J_N2K`):** Panel-mount 5-pin **M12 A-coded (Micro-C) Male** bulkhead connector (`Amphenol LTW M12A-05PMMP-SF8001`, `IP68`/`IP69K`).
+    * **Motorola FM Antenna Pigtail (`W_FM` + `G_FM` + `J_FM`):** `250–300 mm` continuous **`RG-58C/U`** marine coax terminating externally in an in-line, heat-shrink-sealed **Female Motorola (`DIN 41585`)** receptacle, routed through a **`Lapp SKINTOP ST-M 12x1.5` (`53111200`)** `IP68` compression gland to an internal serviceable **`SMA`** board jack (`J_FM`).
+    * **Audio Line-In & Pre-Out (`J_AUX_PRE`):** Flanged 6-pin **TE Deutsch `DT04-6P-L012`** (`IP68`) mating to a sealed **4x Gold-Plated RCA breakout harness** (`LINE_IN_L/R + GND_REF`, `PRE_OUT_L/R + GND_REF`).
+    * **Bluetooth RF (`J_BT_ANT`):** `250 mm` internal `U.FL` coax pigtail to a bulkhead **IP67 `RP-SMA`** port (`Amphenol RF 095-902-587-250`) with external `2.4 GHz` waterproof stub whip.
+    * **Internal V1 Debug & V2 Display Headers:** Internal **USB-C (`J_USB`)**, **SWD (`J_DBG`)**, **`22-pin` `0.5 mm` `MIPI-DSI` (`J_DSI`)**, and **`8-pin` `JST GH` (`J_UI`)** remain inside the gasketed lid during V1 headless operation.
+* **Companion Design Documents:**
+  * [`pinmux_and_netlist.md`](./pinmux_and_netlist.md) — Complete `MIMXRT1176CVM8A` pinmux, Zephyr `iomuxc` labels, power/boot straps, and full schematic netlist.
+  * [`enclosure_and_connector_bom.md`](./enclosure_and_connector_bom.md) — Mechanical dimensions, bulkhead cutout schedule, Motorola FM pigtail build guide, and complete orderable MPN BOM.
