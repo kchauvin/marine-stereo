@@ -1,0 +1,24 @@
+# KiCad
+*-backups/
+*.bak
+*.bck
+*.kicad_pcb-bak
+*.kicad_sch-bak
+*.lck
+_autosave-*
+fp-info-cache
+sym-lib-table.bak
+
+# Zephyr / CMake / Build
+build/
+twister-out*/
+.west/
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
