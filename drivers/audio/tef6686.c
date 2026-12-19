@@ -24,6 +24,11 @@ LOG_MODULE_REGISTER(tef6686, CONFIG_LOG_DEFAULT_LEVEL);
 struct tef6686_config {
 	struct i2c_dt_spec i2c;
 	struct gpio_dt_spec reset_gpio;
+	uint32_t default_freq_khz;
+	uint32_t fm_min_khz;
+	uint32_t fm_max_khz;
+	uint16_t fm_step_khz;
+	bool rds_enabled;
 };
 
 struct tef6686_data {
@@ -125,7 +130,7 @@ int tef6686_tune_fm_khz(const struct device *dev, uint32_t freq_khz)
 	uint16_t params[2];
 	int ret;
 
-	if (freq_khz < TEF6686_FM_MIN_KHZ || freq_khz > TEF6686_FM_MAX_KHZ) {
+	if (freq_khz < cfg->fm_min_khz || freq_khz > cfg->fm_max_khz) {
 		return -EINVAL;
 	}
 
@@ -187,25 +192,24 @@ int tef6686_get_status(const struct device *dev, struct tef6686_status *st)
 		return ret;
 	}
 
-	/* qual[0]=status, qual[1]=level (0.1 dBuV signed), qual[6]=mod (bit15=stereo) */
-	/* Offset field qual[4] carries tuned frequency in 10 kHz steps in our status helper */
-	if (qual[4] >= (TEF6686_FM_MIN_KHZ / 10U) && qual[4] <= (TEF6686_FM_MAX_KHZ / 10U)) {
+	if (qual[4] >= (cfg->fm_min_khz / 10U) && qual[4] <= (cfg->fm_max_khz / 10U)) {
 		data->last_freq_khz = (uint32_t)qual[4] * 10U;
 	}
 	st->freq_khz = data->last_freq_khz;
 	st->rssi = (uint8_t)MIN(255, MAX(0, (int16_t)qual[1] / 10));
 	st->stereo = (qual[6] & TEF6686_QUAL_STEREO) != 0U;
 
-	/* Drain available RDS groups (Group 0A PS + Group 2A RT) */
-	for (int i = 0; i < 20; i++) {
-		ret = tef_get_cmd(cfg, TEF6686_MOD_FM, TEF6686_FM_GET_RDS_DATA, 1U, rds, 6U);
-		if (ret < 0 || (rds[0] & TEF6686_RDS_DATA_AVAIL) == 0U) {
-			break;
+	if (cfg->rds_enabled) {
+		for (int i = 0; i < 20; i++) {
+			ret = tef_get_cmd(cfg, TEF6686_MOD_FM, TEF6686_FM_GET_RDS_DATA,
+					  1U, rds, 6U);
+			if (ret < 0 || (rds[0] & TEF6686_RDS_DATA_AVAIL) == 0U) {
+				break;
+			}
+			tef_decode_rds_group(data, rds);
 		}
-		tef_decode_rds_group(data, rds);
 	}
 
-	/* Trim trailing spaces from PS */
 	memcpy(st->rds_ps, data->rds_ps, sizeof(st->rds_ps));
 	st->rds_ps[sizeof(st->rds_ps) - 1U] = '\0';
 	for (int i = (int)strlen(st->rds_ps) - 1; i >= 0 && st->rds_ps[i] == ' '; i--) {
@@ -222,7 +226,11 @@ static int tef6686_init(const struct device *dev)
 	const struct tef6686_config *cfg = dev->config;
 	struct tef6686_data *data = dev->data;
 	uint16_t op_status = 0U;
-	uint16_t rds_params[3] = { TEF6686_RDS_MODE_DECODER, 1U, 0U };
+	uint16_t rds_params[3] = {
+		cfg->rds_enabled ? TEF6686_RDS_MODE_DECODER : TEF6686_RDS_MODE_OFF,
+		1U,
+		0U,
+	};
 	int ret;
 
 	if (!i2c_is_ready_dt(&cfg->i2c)) {
@@ -234,7 +242,7 @@ static int tef6686_init(const struct device *dev)
 		(void)gpio_pin_configure_dt(&cfg->reset_gpio, GPIO_OUTPUT_INACTIVE);
 	}
 
-	data->last_freq_khz = 98500U;
+	data->last_freq_khz = cfg->default_freq_khz;
 
 	ret = tef_get_cmd(cfg, TEF6686_MOD_APPL, TEF6686_APPL_GET_OP_STATUS, 1U, &op_status, 1U);
 	if (ret < 0) {
@@ -246,12 +254,12 @@ static int tef6686_init(const struct device *dev)
 	if (op_status == TEF6686_OP_BOOT) {
 		LOG_WRN("TEF6686 in BOOT state; NXP Lithio patch blob required for cold silicon");
 	} else {
-		/* Enable RDS decoder */
 		(void)tef_set_cmd(cfg, TEF6686_MOD_FM, TEF6686_FM_SET_RDS, 1U, rds_params, 3U);
 	}
 
-	LOG_INF("TEF6686HN/V205 ready at I2C 0x%02x (Lithio op_status=%u)",
-		cfg->i2c.addr, op_status);
+	LOG_INF("TEF6686HN/V205 ready at I2C 0x%02x (op=%u band=%u-%u step=%u kHz rds=%d)",
+		cfg->i2c.addr, op_status, cfg->fm_min_khz, cfg->fm_max_khz,
+		cfg->fm_step_khz, cfg->rds_enabled ? 1 : 0);
 	return 0;
 }
 
@@ -260,6 +268,11 @@ static int tef6686_init(const struct device *dev)
 	static const struct tef6686_config tef6686_cfg_##inst = {               \
 		.i2c = I2C_DT_SPEC_INST_GET(inst),                              \
 		.reset_gpio = GPIO_DT_SPEC_INST_GET_OR(inst, reset_gpios, {0}), \
+		.default_freq_khz = DT_INST_PROP(inst, default_freq_khz),       \
+		.fm_min_khz = DT_INST_PROP(inst, fm_min_khz),                   \
+		.fm_max_khz = DT_INST_PROP(inst, fm_max_khz),                   \
+		.fm_step_khz = DT_INST_PROP(inst, fm_step_khz),                 \
+		.rds_enabled = DT_INST_PROP(inst, rds_enabled),                 \
 	};                                                                      \
 	DEVICE_DT_INST_DEFINE(inst, tef6686_init, NULL, &tef6686_data_##inst,   \
 			      &tef6686_cfg_##inst, POST_KERNEL,                 \

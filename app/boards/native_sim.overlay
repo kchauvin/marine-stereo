@@ -97,6 +97,11 @@
 		compatible = "nxp,tef6686";
 		reg = <0x64>;
 		reset-gpios = <&gpio0 11 GPIO_ACTIVE_LOW>;
+		default-freq-khz = <98500>;
+		fm-min-khz = <87500>;
+		fm-max-khz = <108000>;
+		fm-step-khz = <200>;
+		rds-enabled;
 		status = "okay";
 	};
 };
