@@ -344,7 +344,7 @@ def build_bom():
         "100% netlist-synchronized Bill of Materials exported directly from "
         "[`hardware/kicad/outputs/marine_stereo_v1.xml`](../hardware/kicad/outputs/marine_stereo_v1.xml) "
         "by [`hardware/kicad/scripts/generate_bom.py`](../hardware/kicad/scripts/generate_bom.py). "
-        "Every Reference Designator, Value, Footprint, Manufacturer, MPN, and DNP attribute matches the 7-sheet KiCad 7 schematic capture.",
+        "Every Reference Designator, Value, Footprint, Manufacturer, MPN, and DNP attribute matches the 7-sheet KiCad 10 schematic capture.",
         "",
         "- **Orderable CSV Export:** [`hardware/bom/marine_stereo_v1_pcb_bom.csv`](../hardware/bom/marine_stereo_v1_pcb_bom.csv)",
         f"- **Populated V1 Electronic Parts:** `{pop_qty_sum}` placements across `{len(pop_rows)}` unique consolidated line items",

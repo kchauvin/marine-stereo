@@ -1093,7 +1093,7 @@
 	)
 	(wire
 		(pts
-			(xy 224.92 232) (xy 222.38 232)
+			(xy 224.92 232) (xy 223.65 232)
 		)
 		(stroke
 			(width 0)
@@ -1103,7 +1103,7 @@
 	)
 	(wire
 		(pts
-			(xy 259.92 232) (xy 257.38 232)
+			(xy 259.92 232) (xy 258.65 232)
 		)
 		(stroke
 			(width 0)
@@ -1113,7 +1113,7 @@
 	)
 	(wire
 		(pts
-			(xy 60 228.19) (xy 60 225.65)
+			(xy 60 228.19) (xy 60 226.92)
 		)
 		(stroke
 			(width 0)
@@ -1123,7 +1123,7 @@
 	)
 	(wire
 		(pts
-			(xy 105 228.19) (xy 105 225.65)
+			(xy 105 228.19) (xy 105 226.92)
 		)
 		(stroke
 			(width 0)
@@ -1133,7 +1133,7 @@
 	)
 	(wire
 		(pts
-			(xy 294.92 232) (xy 292.38 232)
+			(xy 294.92 232) (xy 293.65 232)
 		)
 		(stroke
 			(width 0)
@@ -1143,7 +1143,7 @@
 	)
 	(wire
 		(pts
-			(xy 60 235.81) (xy 60 238.35)
+			(xy 60 235.81) (xy 60 237.08)
 		)
 		(stroke
 			(width 0)
@@ -1153,7 +1153,7 @@
 	)
 	(wire
 		(pts
-			(xy 155 228.19) (xy 155 225.65)
+			(xy 155 228.19) (xy 155 226.92)
 		)
 		(stroke
 			(width 0)
@@ -1163,7 +1163,7 @@
 	)
 	(wire
 		(pts
-			(xy 329.92 232) (xy 327.38 232)
+			(xy 329.92 232) (xy 328.65 232)
 		)
 		(stroke
 			(width 0)
@@ -1173,7 +1173,7 @@
 	)
 	(wire
 		(pts
-			(xy 105 235.81) (xy 105 238.35)
+			(xy 105 235.81) (xy 105 237.08)
 		)
 		(stroke
 			(width 0)
@@ -1183,7 +1183,7 @@
 	)
 	(wire
 		(pts
-			(xy 175 235.81) (xy 175 238.35)
+			(xy 175 235.81) (xy 175 237.08)
 		)
 		(stroke
 			(width 0)
@@ -1193,7 +1193,7 @@
 	)
 	(wire
 		(pts
-			(xy 175 228.19) (xy 175 225.65)
+			(xy 175 228.19) (xy 175 226.92)
 		)
 		(stroke
 			(width 0)
@@ -1203,7 +1203,7 @@
 	)
 	(wire
 		(pts
-			(xy 155 235.81) (xy 155 238.35)
+			(xy 155 235.81) (xy 155 237.08)
 		)
 		(stroke
 			(width 0)
@@ -1213,7 +1213,7 @@
 	)
 	(symbol
 		(lib_id "marine_stereo_lib:PWR_AGND")
-		(at 105 225.65 180)
+		(at 105 226.92 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -1223,7 +1223,7 @@
 		(dnp no)
 		(uuid "058b725c-5f4f-567c-af3e-e4d73c23d35b")
 		(property "Reference" "#PWR0103"
-			(at 105 223.11 0)
+			(at 105 226.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1234,7 +1234,7 @@
 			)
 		)
 		(property "Value" "AGND"
-			(at 105 230.15 0)
+			(at 105 223.2704 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1244,7 +1244,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 105 225.65 0)
+			(at 105 226.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1255,7 +1255,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 105 225.65 0)
+			(at 105 226.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1266,7 +1266,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 105 225.65 0)
+			(at 105 226.92 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1289,7 +1289,7 @@
 	)
 	(symbol
 		(lib_id "marine_stereo_lib:PWR_GND")
-		(at 155 225.65 180)
+		(at 155 226.92 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -1299,7 +1299,7 @@
 		(dnp no)
 		(uuid "13b0e883-2446-53f6-9d23-a705eb3655ba")
 		(property "Reference" "#PWR0105"
-			(at 155 223.11 0)
+			(at 155 226.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1310,7 +1310,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 155 230.15 0)
+			(at 155 223.2704 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1320,7 +1320,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 155 225.65 0)
+			(at 155 226.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1331,7 +1331,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 155 225.65 0)
+			(at 155 226.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1342,7 +1342,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 155 225.65 0)
+			(at 155 226.92 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1365,7 +1365,7 @@
 	)
 	(symbol
 		(lib_id "marine_stereo_lib:PWR_GND")
-		(at 60 238.35 0)
+		(at 60 237.08 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -1375,7 +1375,7 @@
 		(dnp no)
 		(uuid "2462b699-56e3-5381-a5ef-96747d4e61d0")
 		(property "Reference" "#PWR0102"
-			(at 60 235.81 0)
+			(at 60 237.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1386,7 +1386,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 60 242.85 0)
+			(at 60 240.7296 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1396,7 +1396,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 60 238.35 0)
+			(at 60 237.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1407,7 +1407,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 60 238.35 0)
+			(at 60 237.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1418,7 +1418,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 60 238.35 0)
+			(at 60 237.08 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1553,7 +1553,7 @@
 	)
 	(symbol
 		(lib_id "marine_stereo_lib:PWR_PGND")
-		(at 60 225.65 180)
+		(at 60 226.92 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -1563,7 +1563,7 @@
 		(dnp no)
 		(uuid "3675f48e-e339-57c9-886a-09e08bfdddf3")
 		(property "Reference" "#PWR0101"
-			(at 60 223.11 0)
+			(at 60 226.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1574,7 +1574,7 @@
 			)
 		)
 		(property "Value" "PGND"
-			(at 60 230.15 0)
+			(at 60 223.2704 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1584,7 +1584,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 60 225.65 0)
+			(at 60 226.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1595,7 +1595,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 60 225.65 0)
+			(at 60 226.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1606,7 +1606,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 60 225.65 0)
+			(at 60 226.92 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1738,7 +1738,7 @@
 	)
 	(symbol
 		(lib_id "marine_stereo_lib:PWR_CHASSIS_GND")
-		(at 155 238.35 0)
+		(at 155 237.08 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -1748,7 +1748,7 @@
 		(dnp no)
 		(uuid "3e2fe5db-a294-570e-9d70-5e99a9096a5e")
 		(property "Reference" "#PWR0106"
-			(at 155 235.81 0)
+			(at 155 237.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1759,7 +1759,7 @@
 			)
 		)
 		(property "Value" "CHASSIS_GND"
-			(at 155 242.85 0)
+			(at 155 240.7296 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1769,7 +1769,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 155 238.35 0)
+			(at 155 237.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1780,7 +1780,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 155 238.35 0)
+			(at 155 237.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1791,7 +1791,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 155 238.35 0)
+			(at 155 237.08 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1814,7 +1814,7 @@
 	)
 	(symbol
 		(lib_id "marine_stereo_lib:PWR_CHASSIS_GND")
-		(at 222.38 232 270)
+		(at 223.65 232 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -1824,7 +1824,7 @@
 		(dnp no)
 		(uuid "48c27f3a-af97-568a-a8f5-51b6ede0365c")
 		(property "Reference" "#PWR0109"
-			(at 222.38 229.46 0)
+			(at 223.65 232 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1835,7 +1835,7 @@
 			)
 		)
 		(property "Value" "CHASSIS_GND"
-			(at 222.38 236.5 0)
+			(at 215.3014 232 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1845,7 +1845,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 222.38 232 0)
+			(at 223.65 232 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1856,7 +1856,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 222.38 232 0)
+			(at 223.65 232 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1867,7 +1867,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 222.38 232 0)
+			(at 223.65 232 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2108,7 +2108,7 @@
 	)
 	(symbol
 		(lib_id "marine_stereo_lib:PWR_GND")
-		(at 175 225.65 180)
+		(at 175 226.92 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2118,7 +2118,7 @@
 		(dnp no)
 		(uuid "5e852518-c9bc-596e-8d83-768d6da1fbea")
 		(property "Reference" "#PWR0107"
-			(at 175 223.11 0)
+			(at 175 226.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2129,7 +2129,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 175 230.15 0)
+			(at 175 223.2704 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2139,7 +2139,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 175 225.65 0)
+			(at 175 226.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2150,7 +2150,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 175 225.65 0)
+			(at 175 226.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2161,7 +2161,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 175 225.65 0)
+			(at 175 226.92 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2303,7 +2303,7 @@
 		(dnp no)
 		(uuid "8389d0d0-ceb1-5fdc-93fb-b0d32f0840de")
 		(property "Reference" "C1"
-			(at 158.81 231 0)
+			(at 158.4638 231.1892 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2313,7 +2313,7 @@
 			)
 		)
 		(property "Value" "10nF 2kV"
-			(at 158.81 233 0)
+			(at 161.7214 232.8108 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2405,7 +2405,7 @@
 	)
 	(symbol
 		(lib_id "marine_stereo_lib:PWR_CHASSIS_GND")
-		(at 175 238.35 0)
+		(at 175 237.08 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2415,7 +2415,7 @@
 		(dnp no)
 		(uuid "a23db911-6abf-5770-9bf3-a22a745f1fe7")
 		(property "Reference" "#PWR0108"
-			(at 175 235.81 0)
+			(at 175 237.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2426,7 +2426,7 @@
 			)
 		)
 		(property "Value" "CHASSIS_GND"
-			(at 175 242.85 0)
+			(at 175 240.7296 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2436,7 +2436,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 175 238.35 0)
+			(at 175 237.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2447,7 +2447,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 175 238.35 0)
+			(at 175 237.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2458,7 +2458,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 175 238.35 0)
+			(at 175 237.08 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2705,7 +2705,7 @@
 	)
 	(symbol
 		(lib_id "marine_stereo_lib:PWR_CHASSIS_GND")
-		(at 292.38 232 270)
+		(at 293.65 232 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2715,7 +2715,7 @@
 		(dnp no)
 		(uuid "cf8bf141-bdd6-52e5-827e-503967356675")
 		(property "Reference" "#PWR0111"
-			(at 292.38 229.46 0)
+			(at 293.65 232 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2726,7 +2726,7 @@
 			)
 		)
 		(property "Value" "CHASSIS_GND"
-			(at 292.38 236.5 0)
+			(at 285.3014 232 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2736,7 +2736,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 292.38 232 0)
+			(at 293.65 232 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2747,7 +2747,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 292.38 232 0)
+			(at 293.65 232 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2758,7 +2758,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 292.38 232 0)
+			(at 293.65 232 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2781,7 +2781,7 @@
 	)
 	(symbol
 		(lib_id "marine_stereo_lib:PWR_CHASSIS_GND")
-		(at 327.38 232 270)
+		(at 328.65 232 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2791,7 +2791,7 @@
 		(dnp no)
 		(uuid "e8a5a97d-ba17-542b-8616-933547aee5a7")
 		(property "Reference" "#PWR0112"
-			(at 327.38 229.46 0)
+			(at 328.65 232 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2802,7 +2802,7 @@
 			)
 		)
 		(property "Value" "CHASSIS_GND"
-			(at 327.38 236.5 0)
+			(at 320.3014 232 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2812,7 +2812,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 327.38 232 0)
+			(at 328.65 232 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2823,7 +2823,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 327.38 232 0)
+			(at 328.65 232 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2834,7 +2834,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 327.38 232 0)
+			(at 328.65 232 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2857,7 +2857,7 @@
 	)
 	(symbol
 		(lib_id "marine_stereo_lib:PWR_CHASSIS_GND")
-		(at 257.38 232 270)
+		(at 258.65 232 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2867,7 +2867,7 @@
 		(dnp no)
 		(uuid "ef00c777-d275-5dfd-830a-7b92d2d39fb5")
 		(property "Reference" "#PWR0110"
-			(at 257.38 229.46 0)
+			(at 258.65 232 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2878,7 +2878,7 @@
 			)
 		)
 		(property "Value" "CHASSIS_GND"
-			(at 257.38 236.5 0)
+			(at 250.3014 232 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2888,7 +2888,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 257.38 232 0)
+			(at 258.65 232 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2899,7 +2899,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 257.38 232 0)
+			(at 258.65 232 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2910,7 +2910,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 257.38 232 0)
+			(at 258.65 232 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2933,7 +2933,7 @@
 	)
 	(symbol
 		(lib_id "marine_stereo_lib:PWR_GND")
-		(at 105 238.35 0)
+		(at 105 237.08 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2943,7 +2943,7 @@
 		(dnp no)
 		(uuid "f33dbedf-befe-5540-8195-07d058291400")
 		(property "Reference" "#PWR0104"
-			(at 105 235.81 0)
+			(at 105 237.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2954,7 +2954,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 105 242.85 0)
+			(at 105 240.7296 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2964,7 +2964,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 105 238.35 0)
+			(at 105 237.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2975,7 +2975,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 105 238.35 0)
+			(at 105 237.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2986,7 +2986,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 105 238.35 0)
+			(at 105 237.08 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects

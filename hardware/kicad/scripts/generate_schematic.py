@@ -7,7 +7,14 @@ F1..F2, FB1..FB6) so KiCad reports zero annotation warnings.
 """
 
 import json
+import sys
 from pathlib import Path
+
+# LEGACY: the .kicad_sch files are hand-maintained in KiCad 10 now. Running this
+# would overwrite every manual edit (and write KiCad 7 files).
+if "--overwrite-hand-edits" not in sys.argv:
+    sys.exit("generate_schematic.py is retired: the KiCad 10 sheets are the source of truth. "
+             "Pass --overwrite-hand-edits only if you really mean to regenerate from scratch.")
 from typing import Dict
 
 from kicad7_builder import PROJECT_NAME, SchCanvas, det_uuid

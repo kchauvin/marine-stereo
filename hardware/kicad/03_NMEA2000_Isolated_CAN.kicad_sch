@@ -2334,6 +2334,12 @@
 		)
 		(uuid "c69fe7dd-bfe3-5c3f-a92a-516c6b1a1e14")
 	)
+	(junction
+		(at 332 190.7)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "9c4c7d2f-1b63-4da2-9378-363575f841a3")
+	)
 	(no_connect
 		(at 314.22 178)
 		(uuid "56017e72-fca4-505f-a882-3fe99a51afca")
@@ -2352,7 +2358,7 @@
 	)
 	(wire
 		(pts
-			(xy 365 194.19) (xy 365 191.65)
+			(xy 365 194.19) (xy 365 192.92)
 		)
 		(stroke
 			(width 0)
@@ -2362,7 +2368,7 @@
 	)
 	(wire
 		(pts
-			(xy 179.76 107.46) (xy 174.68 107.46)
+			(xy 179.76 107.46) (xy 178.49 107.46)
 		)
 		(stroke
 			(width 0)
@@ -2372,7 +2378,7 @@
 	)
 	(wire
 		(pts
-			(xy 210.24 104.92) (xy 215.32 104.92)
+			(xy 210.24 104.92) (xy 211.51 104.92)
 		)
 		(stroke
 			(width 0)
@@ -2382,7 +2388,7 @@
 	)
 	(wire
 		(pts
-			(xy 322 91.19) (xy 322 88.65)
+			(xy 322 91.19) (xy 322 89.92)
 		)
 		(stroke
 			(width 0)
@@ -2392,7 +2398,7 @@
 	)
 	(wire
 		(pts
-			(xy 375.78 105) (xy 380.86 105)
+			(xy 375.78 94.84) (xy 377.05 94.84)
 		)
 		(stroke
 			(width 0)
@@ -2402,7 +2408,7 @@
 	)
 	(wire
 		(pts
-			(xy 349.78 175.46) (xy 354.86 175.46)
+			(xy 349.78 175.46) (xy 351.05 175.46)
 		)
 		(stroke
 			(width 0)
@@ -2412,7 +2418,7 @@
 	)
 	(wire
 		(pts
-			(xy 244 105.81) (xy 244 108.35)
+			(xy 244 105.81) (xy 244 107.08)
 		)
 		(stroke
 			(width 0)
@@ -2422,7 +2428,7 @@
 	)
 	(wire
 		(pts
-			(xy 210.24 110) (xy 215.32 110)
+			(xy 210.24 110) (xy 211.51 110)
 		)
 		(stroke
 			(width 0)
@@ -2432,7 +2438,7 @@
 	)
 	(wire
 		(pts
-			(xy 272 194.19) (xy 272 191.65)
+			(xy 272 196.73) (xy 272 195.46)
 		)
 		(stroke
 			(width 0)
@@ -2442,7 +2448,17 @@
 	)
 	(wire
 		(pts
-			(xy 297.24 108) (xy 302.32 108)
+			(xy 332 188.16) (xy 332 190.7)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "35804284-7df9-428a-a4e7-130579095d88")
+	)
+	(wire
+		(pts
+			(xy 297.24 108) (xy 298.51 108)
 		)
 		(stroke
 			(width 0)
@@ -2452,7 +2468,17 @@
 	)
 	(wire
 		(pts
-			(xy 179.76 112.54) (xy 174.68 112.54)
+			(xy 329.46 190.7) (xy 332 190.7)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "39974931-e5c5-4921-8f30-42eb69e6dc7a")
+	)
+	(wire
+		(pts
+			(xy 179.76 112.54) (xy 178.49 112.54)
 		)
 		(stroke
 			(width 0)
@@ -2462,7 +2488,7 @@
 	)
 	(wire
 		(pts
-			(xy 210.24 112.54) (xy 215.32 112.54)
+			(xy 210.24 112.54) (xy 211.51 112.54)
 		)
 		(stroke
 			(width 0)
@@ -2472,7 +2498,7 @@
 	)
 	(wire
 		(pts
-			(xy 297.24 105.46) (xy 302.32 105.46)
+			(xy 297.24 105.46) (xy 298.51 105.46)
 		)
 		(stroke
 			(width 0)
@@ -2482,7 +2508,7 @@
 	)
 	(wire
 		(pts
-			(xy 210.24 107.46) (xy 215.32 107.46)
+			(xy 210.24 107.46) (xy 211.51 107.46)
 		)
 		(stroke
 			(width 0)
@@ -2492,7 +2518,7 @@
 	)
 	(wire
 		(pts
-			(xy 286 194.19) (xy 286 191.65)
+			(xy 286 194.19) (xy 286 192.92)
 		)
 		(stroke
 			(width 0)
@@ -2502,7 +2528,7 @@
 	)
 	(wire
 		(pts
-			(xy 340.22 102.46) (xy 335.14 102.46)
+			(xy 340.22 92.3) (xy 338.95 92.3)
 		)
 		(stroke
 			(width 0)
@@ -2512,7 +2538,7 @@
 	)
 	(wire
 		(pts
-			(xy 266.76 108) (xy 261.68 108)
+			(xy 266.76 108) (xy 265.49 108)
 		)
 		(stroke
 			(width 0)
@@ -2522,7 +2548,7 @@
 	)
 	(wire
 		(pts
-			(xy 376 58.19) (xy 376 55.65)
+			(xy 376 58.19) (xy 376 56.92)
 		)
 		(stroke
 			(width 0)
@@ -2532,7 +2558,7 @@
 	)
 	(wire
 		(pts
-			(xy 179.76 104.92) (xy 174.68 104.92)
+			(xy 179.76 104.92) (xy 178.49 104.92)
 		)
 		(stroke
 			(width 0)
@@ -2542,7 +2568,7 @@
 	)
 	(wire
 		(pts
-			(xy 322 118.81) (xy 322 121.35)
+			(xy 322 118.81) (xy 322 120.08)
 		)
 		(stroke
 			(width 0)
@@ -2552,7 +2578,7 @@
 	)
 	(wire
 		(pts
-			(xy 286 201.81) (xy 286 204.35)
+			(xy 286 201.81) (xy 286 203.08)
 		)
 		(stroke
 			(width 0)
@@ -2562,7 +2588,7 @@
 	)
 	(wire
 		(pts
-			(xy 144 105.81) (xy 144 108.35)
+			(xy 144 105.81) (xy 144 107.08)
 		)
 		(stroke
 			(width 0)
@@ -2572,7 +2598,7 @@
 	)
 	(wire
 		(pts
-			(xy 336 111.19) (xy 336 108.65)
+			(xy 336 111.19) (xy 336 109.92)
 		)
 		(stroke
 			(width 0)
@@ -2582,7 +2608,7 @@
 	)
 	(wire
 		(pts
-			(xy 298 194.19) (xy 298 191.65)
+			(xy 298 194.19) (xy 298 192.92)
 		)
 		(stroke
 			(width 0)
@@ -2592,7 +2618,7 @@
 	)
 	(wire
 		(pts
-			(xy 404.7 110.08) (xy 409.78 110.08)
+			(xy 394.54 112.62) (xy 395.81 112.62)
 		)
 		(stroke
 			(width 0)
@@ -2602,7 +2628,7 @@
 	)
 	(wire
 		(pts
-			(xy 336 118.81) (xy 336 121.35)
+			(xy 336 118.81) (xy 336 120.08)
 		)
 		(stroke
 			(width 0)
@@ -2612,7 +2638,7 @@
 	)
 	(wire
 		(pts
-			(xy 132 98.19) (xy 132 95.65)
+			(xy 132 98.19) (xy 132 96.92)
 		)
 		(stroke
 			(width 0)
@@ -2622,7 +2648,17 @@
 	)
 	(wire
 		(pts
-			(xy 132 105.81) (xy 132 108.35)
+			(xy 329.46 188.16) (xy 329.46 190.7)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a477c097-86e1-4401-9d3e-8d715241dbed")
+	)
+	(wire
+		(pts
+			(xy 132 105.81) (xy 132 107.08)
 		)
 		(stroke
 			(width 0)
@@ -2642,7 +2678,7 @@
 	)
 	(wire
 		(pts
-			(xy 144 98.19) (xy 144 95.65)
+			(xy 144 98.19) (xy 144 96.92)
 		)
 		(stroke
 			(width 0)
@@ -2652,7 +2688,7 @@
 	)
 	(wire
 		(pts
-			(xy 232 105.81) (xy 232 108.35)
+			(xy 232 105.81) (xy 232 107.08)
 		)
 		(stroke
 			(width 0)
@@ -2662,7 +2698,7 @@
 	)
 	(wire
 		(pts
-			(xy 404.7 99.92) (xy 409.78 99.92)
+			(xy 394.54 102.46) (xy 395.81 102.46)
 		)
 		(stroke
 			(width 0)
@@ -2672,7 +2708,7 @@
 	)
 	(wire
 		(pts
-			(xy 390 58.19) (xy 390 55.65)
+			(xy 390 58.19) (xy 390 56.92)
 		)
 		(stroke
 			(width 0)
@@ -2682,7 +2718,7 @@
 	)
 	(wire
 		(pts
-			(xy 340.22 105) (xy 335.14 105)
+			(xy 340.22 94.84) (xy 338.95 94.84)
 		)
 		(stroke
 			(width 0)
@@ -2692,7 +2728,7 @@
 	)
 	(wire
 		(pts
-			(xy 156 98.19) (xy 156 95.65)
+			(xy 156 98.19) (xy 156 96.92)
 		)
 		(stroke
 			(width 0)
@@ -2702,7 +2738,7 @@
 	)
 	(wire
 		(pts
-			(xy 232 98.19) (xy 232 95.65)
+			(xy 232 98.19) (xy 232 96.92)
 		)
 		(stroke
 			(width 0)
@@ -2712,7 +2748,7 @@
 	)
 	(wire
 		(pts
-			(xy 322 98.81) (xy 322 101.35)
+			(xy 322 98.81) (xy 322 111.19)
 		)
 		(stroke
 			(width 0)
@@ -2722,17 +2758,7 @@
 	)
 	(wire
 		(pts
-			(xy 332 188.16) (xy 332 193.24)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c5a4905f-08a2-51df-ab11-ebb0e63889a4")
-	)
-	(wire
-		(pts
-			(xy 314.22 175.46) (xy 309.14 175.46)
+			(xy 314.22 175.46) (xy 312.95 175.46)
 		)
 		(stroke
 			(width 0)
@@ -2742,7 +2768,7 @@
 	)
 	(wire
 		(pts
-			(xy 266.76 105.46) (xy 261.68 105.46)
+			(xy 266.76 105.46) (xy 265.49 105.46)
 		)
 		(stroke
 			(width 0)
@@ -2752,17 +2778,17 @@
 	)
 	(wire
 		(pts
-			(xy 322 111.19) (xy 322 108.65)
+			(xy 332 190.7) (xy 332 193.24)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "cd1b0ca1-f61e-5f80-baa9-58294378b137")
+		(uuid "c7ef1ac3-254c-4641-b169-8a03f15a6f20")
 	)
 	(wire
 		(pts
-			(xy 404.7 102.46) (xy 409.78 102.46)
+			(xy 394.54 105) (xy 395.81 105)
 		)
 		(stroke
 			(width 0)
@@ -2772,7 +2798,7 @@
 	)
 	(wire
 		(pts
-			(xy 298 201.81) (xy 298 204.35)
+			(xy 298 201.81) (xy 298 203.08)
 		)
 		(stroke
 			(width 0)
@@ -2782,7 +2808,7 @@
 	)
 	(wire
 		(pts
-			(xy 272 201.81) (xy 272 204.35)
+			(xy 272 204.35) (xy 272 205.62)
 		)
 		(stroke
 			(width 0)
@@ -2792,7 +2818,7 @@
 	)
 	(wire
 		(pts
-			(xy 255.81 178) (xy 258.35 178)
+			(xy 255.81 178) (xy 257.08 178)
 		)
 		(stroke
 			(width 0)
@@ -2802,7 +2828,7 @@
 	)
 	(wire
 		(pts
-			(xy 248.19 178) (xy 245.65 178)
+			(xy 248.19 178) (xy 246.92 178)
 		)
 		(stroke
 			(width 0)
@@ -2812,7 +2838,7 @@
 	)
 	(wire
 		(pts
-			(xy 390 65.81) (xy 390 68.35)
+			(xy 390 65.81) (xy 390 67.08)
 		)
 		(stroke
 			(width 0)
@@ -2822,7 +2848,7 @@
 	)
 	(wire
 		(pts
-			(xy 244 98.19) (xy 244 95.65)
+			(xy 244 98.19) (xy 244 96.92)
 		)
 		(stroke
 			(width 0)
@@ -2832,17 +2858,7 @@
 	)
 	(wire
 		(pts
-			(xy 329.46 188.16) (xy 329.46 193.24)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e5a63e4d-8ca8-5d36-9245-97a20b3f20eb")
-	)
-	(wire
-		(pts
-			(xy 365 201.81) (xy 365 204.35)
+			(xy 365 201.81) (xy 365 203.08)
 		)
 		(stroke
 			(width 0)
@@ -2852,7 +2868,7 @@
 	)
 	(wire
 		(pts
-			(xy 179.76 110) (xy 174.68 110)
+			(xy 179.76 110) (xy 178.49 110)
 		)
 		(stroke
 			(width 0)
@@ -2862,7 +2878,7 @@
 	)
 	(wire
 		(pts
-			(xy 156 105.81) (xy 156 108.35)
+			(xy 156 105.81) (xy 156 107.08)
 		)
 		(stroke
 			(width 0)
@@ -2872,7 +2888,7 @@
 	)
 	(wire
 		(pts
-			(xy 314.22 172.92) (xy 309.14 172.92)
+			(xy 314.22 172.92) (xy 312.95 172.92)
 		)
 		(stroke
 			(width 0)
@@ -2882,7 +2898,7 @@
 	)
 	(wire
 		(pts
-			(xy 376 65.81) (xy 376 68.35)
+			(xy 376 65.81) (xy 376 67.08)
 		)
 		(stroke
 			(width 0)
@@ -2892,7 +2908,7 @@
 	)
 	(wire
 		(pts
-			(xy 404.7 105) (xy 409.78 105)
+			(xy 394.54 107.54) (xy 395.81 107.54)
 		)
 		(stroke
 			(width 0)
@@ -2902,7 +2918,7 @@
 	)
 	(wire
 		(pts
-			(xy 404.7 107.54) (xy 409.78 107.54)
+			(xy 394.54 110.08) (xy 395.81 110.08)
 		)
 		(stroke
 			(width 0)
@@ -2912,16 +2928,17 @@
 	)
 	(global_label "N2K_CAN_RX"
 		(shape bidirectional)
-		(at 174.68 110 0)
+		(at 178.49 110 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.016 1.016)
 			)
+			(justify right)
 		)
 		(uuid "00493e12-87d4-59a1-9e71-ebb1b5a38789")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 174.68 110 0)
+			(at 178.49 110 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2934,16 +2951,17 @@
 	)
 	(global_label "N2K_CANH_INT"
 		(shape bidirectional)
-		(at 215.32 107.46 0)
+		(at 211.51 107.46 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.016 1.016)
 			)
+			(justify left)
 		)
 		(uuid "07add22d-3448-5314-ad9b-e70c3c8631a5")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 215.32 107.46 0)
+			(at 211.51 107.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2956,16 +2974,17 @@
 	)
 	(global_label "N2K_CANL_INT"
 		(shape bidirectional)
-		(at 215.32 110 0)
+		(at 211.51 110 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.016 1.016)
 			)
+			(justify left)
 		)
 		(uuid "0fbe4730-d57f-56f7-9210-940cedcfbf0e")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 215.32 110 0)
+			(at 211.51 110 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2978,16 +2997,17 @@
 	)
 	(global_label "N2K_SHIELD"
 		(shape bidirectional)
-		(at 376 55.65 90)
+		(at 376 56.92 90)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.016 1.016)
 			)
+			(justify left)
 		)
 		(uuid "1bb4a669-5fe0-5dbb-a6e1-c830875893da")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 376 55.65 0)
+			(at 376 56.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3000,16 +3020,17 @@
 	)
 	(global_label "N2K_TERM_MID"
 		(shape bidirectional)
-		(at 322 101.35 90)
+		(at 322 105 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.016 1.016)
 			)
+			(justify left)
 		)
 		(uuid "264a1f50-6e23-5cb7-8b49-435ae99903bb")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 322 101.35 0)
+			(at 322 105 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3022,16 +3043,17 @@
 	)
 	(global_label "N2K_CANH"
 		(shape bidirectional)
-		(at 302.32 105.46 0)
+		(at 298.51 105.46 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.016 1.016)
 			)
+			(justify left)
 		)
 		(uuid "29a55ccd-49c6-5793-a7ad-51654998268d")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 302.32 105.46 0)
+			(at 298.51 105.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3044,16 +3066,17 @@
 	)
 	(global_label "N2K_CANH"
 		(shape bidirectional)
-		(at 335.14 102.46 0)
+		(at 338.95 92.3 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.016 1.016)
 			)
+			(justify right)
 		)
 		(uuid "46a3c4de-9a44-5e07-a37f-3a6c5234440b")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 335.14 102.46 0)
+			(at 338.95 92.3 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3066,16 +3089,17 @@
 	)
 	(global_label "N2K_CANL"
 		(shape bidirectional)
-		(at 335.14 105 0)
+		(at 338.95 94.84 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.016 1.016)
 			)
+			(justify right)
 		)
 		(uuid "47485c67-78d2-5b4b-b4d7-ee9c00447238")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 335.14 105 0)
+			(at 338.95 94.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3088,16 +3112,17 @@
 	)
 	(global_label "N2K_CANH"
 		(shape bidirectional)
-		(at 322 88.65 90)
+		(at 322 89.92 90)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.016 1.016)
 			)
+			(justify left)
 		)
 		(uuid "4b2868bc-4939-5dc1-9a23-4e17bbfc852b")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 322 88.65 0)
+			(at 322 89.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3110,16 +3135,17 @@
 	)
 	(global_label "N2K_VIN_PROT"
 		(shape bidirectional)
-		(at 309.14 175.46 0)
+		(at 312.95 175.46 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.016 1.016)
 			)
+			(justify right)
 		)
 		(uuid "4dfd254d-d6b8-5b46-8b36-cd7ec2fd4c2b")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 309.14 175.46 0)
+			(at 312.95 175.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3132,16 +3158,17 @@
 	)
 	(global_label "N2K_SHIELD"
 		(shape bidirectional)
-		(at 390 55.65 90)
+		(at 390 56.92 90)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.016 1.016)
 			)
+			(justify left)
 		)
 		(uuid "5520ba0b-1180-565f-af01-bf743b378d7b")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 390 55.65 0)
+			(at 390 56.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3154,16 +3181,17 @@
 	)
 	(global_label "N2K_NET_S"
 		(shape bidirectional)
-		(at 245.65 178 0)
+		(at 246.92 178 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.016 1.016)
 			)
+			(justify right)
 		)
 		(uuid "5d546b35-a6c5-5624-8592-6a8e6ff3ee2f")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 245.65 178 0)
+			(at 246.92 178 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3176,16 +3204,17 @@
 	)
 	(global_label "N2K_SHIELD"
 		(shape bidirectional)
-		(at 409.78 99.92 0)
+		(at 395.81 102.46 90)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.016 1.016)
 			)
+			(justify left)
 		)
 		(uuid "658fe67b-ddd5-56ed-9eb0-7f412af7658f")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 409.78 99.92 0)
+			(at 395.81 102.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3198,16 +3227,17 @@
 	)
 	(global_label "N2K_NET_S"
 		(shape bidirectional)
-		(at 409.78 102.46 0)
+		(at 395.81 105 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.016 1.016)
 			)
+			(justify left)
 		)
 		(uuid "6a94cc34-f6ed-5127-bf09-c45e88c092aa")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 409.78 102.46 0)
+			(at 395.81 105 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3220,38 +3250,17 @@
 	)
 	(global_label "N2K_VIN_PROT"
 		(shape bidirectional)
-		(at 286 191.65 90)
+		(at 286 192.92 90)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.016 1.016)
 			)
+			(justify left)
 		)
 		(uuid "72320044-953f-5435-8092-9bd1293cd25b")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 286 191.65 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
-	(global_label "N2K_TERM_MID"
-		(shape bidirectional)
-		(at 322 108.65 90)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.016 1.016)
-			)
-		)
-		(uuid "73b414dc-5920-56ff-99f2-6c92f6bf2a76")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 322 108.65 0)
+			(at 286 192.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3264,16 +3273,17 @@
 	)
 	(global_label "N2K_CANL"
 		(shape bidirectional)
-		(at 302.32 108 0)
+		(at 298.51 108 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.016 1.016)
 			)
+			(justify left)
 		)
 		(uuid "85be609e-529c-5d1e-9cd6-44df15f8284b")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 302.32 108 0)
+			(at 298.51 108 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3286,16 +3296,17 @@
 	)
 	(global_label "N2K_CANL"
 		(shape bidirectional)
-		(at 409.78 110.08 0)
+		(at 395.81 112.62 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.016 1.016)
 			)
+			(justify left)
 		)
 		(uuid "876b9cd1-86e5-5a1b-9111-0b9568327993")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 409.78 110.08 0)
+			(at 395.81 112.62 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3308,16 +3319,17 @@
 	)
 	(global_label "N2K_CAN_TX"
 		(shape bidirectional)
-		(at 156 108.35 90)
+		(at 156 107.08 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.016 1.016)
 			)
+			(justify right)
 		)
 		(uuid "8b2166f1-e2b0-54ba-ac82-0cf1a03dc46a")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 156 108.35 0)
+			(at 156 107.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3330,16 +3342,17 @@
 	)
 	(global_label "N2K_VIN_PROT"
 		(shape bidirectional)
-		(at 309.14 172.92 0)
+		(at 312.95 172.92 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.016 1.016)
 			)
+			(justify right)
 		)
 		(uuid "9252788b-928b-5837-8b29-886a9ed0f736")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 309.14 172.92 0)
+			(at 312.95 172.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3352,16 +3365,17 @@
 	)
 	(global_label "N2K_TERM_MID"
 		(shape bidirectional)
-		(at 336 108.65 90)
+		(at 336 109.92 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.016 1.016)
 			)
+			(justify left)
 		)
 		(uuid "ab7105cb-aee4-5b94-a688-c34e158c2ff2")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 336 108.65 0)
+			(at 336 109.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3374,16 +3388,17 @@
 	)
 	(global_label "N2K_CANL"
 		(shape bidirectional)
-		(at 322 121.35 90)
+		(at 322 120.08 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.016 1.016)
 			)
+			(justify right)
 		)
 		(uuid "abd5bece-092a-5064-8b30-7984fa8dc745")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 322 121.35 0)
+			(at 322 120.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3396,16 +3411,17 @@
 	)
 	(global_label "N2K_CANH_INT"
 		(shape bidirectional)
-		(at 261.68 105.46 0)
+		(at 265.49 105.46 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.016 1.016)
 			)
+			(justify right)
 		)
 		(uuid "b569fc1e-0dde-5601-a57a-92fb989e61bf")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 261.68 105.46 0)
+			(at 265.49 105.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3418,16 +3434,17 @@
 	)
 	(global_label "N2K_CAN_TX"
 		(shape bidirectional)
-		(at 174.68 107.46 0)
+		(at 178.49 107.46 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.016 1.016)
 			)
+			(justify right)
 		)
 		(uuid "b5a8f254-d621-5fab-8ff1-9ef60221d629")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 174.68 107.46 0)
+			(at 178.49 107.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3440,16 +3457,17 @@
 	)
 	(global_label "N2K_CANL_INT"
 		(shape bidirectional)
-		(at 261.68 108 0)
+		(at 265.49 108 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.016 1.016)
 			)
+			(justify right)
 		)
 		(uuid "b6679234-cd6d-5545-8a12-e5ca144eb02e")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 261.68 108 0)
+			(at 265.49 108 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3462,16 +3480,17 @@
 	)
 	(global_label "N2K_VIN_PROT"
 		(shape bidirectional)
-		(at 272 191.65 90)
+		(at 272 195.46 90)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.016 1.016)
 			)
+			(justify left)
 		)
 		(uuid "bd4f0afd-8e92-58ae-9063-83f316cb2e3a")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 272 191.65 0)
+			(at 272 195.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3484,16 +3503,17 @@
 	)
 	(global_label "N2K_VIN_PROT"
 		(shape bidirectional)
-		(at 298 191.65 90)
+		(at 298 192.92 90)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.016 1.016)
 			)
+			(justify left)
 		)
 		(uuid "f0e10ad3-14f7-59da-b0d6-ddd1e6c671b3")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 298 191.65 0)
+			(at 298 192.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3506,16 +3526,17 @@
 	)
 	(global_label "N2K_VIN_PROT"
 		(shape bidirectional)
-		(at 258.35 178 0)
+		(at 257.08 178 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.016 1.016)
 			)
+			(justify left)
 		)
 		(uuid "f94d5bfb-f504-5488-b8b4-3f8b9b2200e3")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 258.35 178 0)
+			(at 257.08 178 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3528,16 +3549,17 @@
 	)
 	(global_label "N2K_CANH"
 		(shape bidirectional)
-		(at 409.78 107.54 0)
+		(at 395.81 110.08 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.016 1.016)
 			)
+			(justify left)
 		)
 		(uuid "fa47b9e2-b6f3-5795-93a2-82d79710d5c8")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 409.78 107.54 0)
+			(at 395.81 110.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3662,7 +3684,7 @@
 	)
 	(symbol
 		(lib_id "marine_stereo_lib:PWR_5V0_N2K")
-		(at 365 191.65 0)
+		(at 365 192.92 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3672,7 +3694,7 @@
 		(dnp no)
 		(uuid "018f1a42-c94b-5ae4-87d3-52ff41a7db08")
 		(property "Reference" "#PWR0420"
-			(at 365 189.11 0)
+			(at 365 192.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3683,7 +3705,7 @@
 			)
 		)
 		(property "Value" "5V0_N2K"
-			(at 365 187.65 0)
+			(at 365 189.2704 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3693,7 +3715,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 365 191.65 0)
+			(at 365 192.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3704,7 +3726,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 365 191.65 0)
+			(at 365 192.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3715,7 +3737,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 365 191.65 0)
+			(at 365 192.92 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3748,7 +3770,7 @@
 		(dnp no)
 		(uuid "053f548f-591d-5580-9675-ee7067204ddf")
 		(property "Reference" "C85"
-			(at 301.81 197 0)
+			(at 302.0068 197.1892 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3758,7 +3780,7 @@
 			)
 		)
 		(property "Value" "100nF 100V"
-			(at 301.81 199 0)
+			(at 305.8073 198.8108 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3850,7 +3872,7 @@
 	)
 	(symbol
 		(lib_id "marine_stereo_lib:PWR_GND_ISO")
-		(at 286 204.35 0)
+		(at 286 203.08 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3860,7 +3882,7 @@
 		(dnp no)
 		(uuid "064f454b-7dd2-5dee-a47e-57f77837a881")
 		(property "Reference" "#PWR0415"
-			(at 286 201.81 0)
+			(at 286 203.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3871,7 +3893,7 @@
 			)
 		)
 		(property "Value" "GND_ISO"
-			(at 286 208.85 0)
+			(at 286 206.7296 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3881,7 +3903,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 286 204.35 0)
+			(at 286 203.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3892,7 +3914,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 286 204.35 0)
+			(at 286 203.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3903,7 +3925,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 286 204.35 0)
+			(at 286 203.08 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3926,7 +3948,7 @@
 	)
 	(symbol
 		(lib_id "marine_stereo_lib:PWR_GND")
-		(at 174.68 112.54 270)
+		(at 178.49 112.54 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3936,7 +3958,7 @@
 		(dnp no)
 		(uuid "079467df-6166-5d71-adbf-fe19e66285ca")
 		(property "Reference" "#PWR0402"
-			(at 174.68 110 0)
+			(at 178.49 112.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3947,7 +3969,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 174.68 117.04 0)
+			(at 174.0022 112.54 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3957,7 +3979,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 174.68 112.54 0)
+			(at 178.49 112.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3968,7 +3990,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 174.68 112.54 0)
+			(at 178.49 112.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3979,7 +4001,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 174.68 112.54 0)
+			(at 178.49 112.54 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4012,7 +4034,7 @@
 		(dnp no)
 		(uuid "130c781c-e8df-584e-a4e4-aaaeb2dd17b9")
 		(property "Reference" "C81"
-			(at 147.81 101 0)
+			(at 148.0068 101.1892 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4022,7 +4044,7 @@
 			)
 		)
 		(property "Value" "100nF"
-			(at 147.81 103 0)
+			(at 149.0926 102.8108 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4114,7 +4136,7 @@
 	)
 	(symbol
 		(lib_id "marine_stereo_lib:PESD2CAN")
-		(at 358 105 0)
+		(at 358 94.84 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4124,7 +4146,7 @@
 		(dnp no)
 		(uuid "13c47dbc-fbb0-570d-ae51-adb350e65f26")
 		(property "Reference" "D11"
-			(at 358 98.65 0)
+			(at 358 88.49 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4134,7 +4156,7 @@
 			)
 		)
 		(property "Value" "PESD2CAN"
-			(at 358 108.81 0)
+			(at 358 98.65 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4144,7 +4166,7 @@
 			)
 		)
 		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
-			(at 358 105 0)
+			(at 358 94.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4155,7 +4177,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 358 105 0)
+			(at 358 94.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4166,7 +4188,7 @@
 			)
 		)
 		(property "Description" "CAN Bus Dual Bidirectional ESD Protection Diode (24 V)"
-			(at 358 105 0)
+			(at 358 94.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4177,7 +4199,7 @@
 			)
 		)
 		(property "Manufacturer" "Nexperia"
-			(at 358 105 0)
+			(at 358 94.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4188,7 +4210,7 @@
 			)
 		)
 		(property "MPN" "PESD2CAN,215"
-			(at 358 105 0)
+			(at 358 94.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4199,7 +4221,7 @@
 			)
 		)
 		(property "DNP" ""
-			(at 358 105 0)
+			(at 358 94.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4229,7 +4251,7 @@
 	)
 	(symbol
 		(lib_id "marine_stereo_lib:PWR_GND")
-		(at 132 108.35 0)
+		(at 132 107.08 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4239,7 +4261,7 @@
 		(dnp no)
 		(uuid "159aacd0-cac5-5ade-b39e-97b918f54f41")
 		(property "Reference" "#PWR0406"
-			(at 132 105.81 0)
+			(at 132 107.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4250,7 +4272,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 132 112.85 0)
+			(at 132 110.7296 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4260,7 +4282,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 132 108.35 0)
+			(at 132 107.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4271,7 +4293,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 132 108.35 0)
+			(at 132 107.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4282,7 +4304,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 132 108.35 0)
+			(at 132 107.08 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4305,7 +4327,7 @@
 	)
 	(symbol
 		(lib_id "marine_stereo_lib:D_TVS")
-		(at 272 198 0)
+		(at 272 200.54 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4315,7 +4337,7 @@
 		(dnp no)
 		(uuid "1d24ca7f-1f5c-5641-9bfa-337e014e1178")
 		(property "Reference" "D10"
-			(at 272 190.38 0)
+			(at 268.5012 199.7292 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4325,7 +4347,7 @@
 			)
 		)
 		(property "Value" "SMBJ36A"
-			(at 272 205.62 0)
+			(at 266.3295 201.3508 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4335,7 +4357,7 @@
 			)
 		)
 		(property "Footprint" "Diode_SMD:D_SMB"
-			(at 272 198 0)
+			(at 272 200.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4346,7 +4368,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 272 198 0)
+			(at 272 200.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4357,7 +4379,7 @@
 			)
 		)
 		(property "Description" "36 V 600 W NMEA 2000 Bus Surge TVS (D_N2K_TVS)"
-			(at 272 198 0)
+			(at 272 200.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4368,7 +4390,7 @@
 			)
 		)
 		(property "Manufacturer" "Littelfuse"
-			(at 272 198 0)
+			(at 272 200.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4379,7 +4401,7 @@
 			)
 		)
 		(property "MPN" "SMBJ36A"
-			(at 272 198 0)
+			(at 272 200.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4390,7 +4412,7 @@
 			)
 		)
 		(property "DNP" ""
-			(at 272 198 0)
+			(at 272 200.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4417,7 +4439,7 @@
 	)
 	(symbol
 		(lib_id "marine_stereo_lib:PWR_CHASSIS_GND")
-		(at 390 68.35 0)
+		(at 390 67.08 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4427,7 +4449,7 @@
 		(dnp no)
 		(uuid "2f76701f-9f95-599d-9e7c-6b076f88f0b7")
 		(property "Reference" "#PWR0426"
-			(at 390 65.81 0)
+			(at 390 67.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4438,7 +4460,7 @@
 			)
 		)
 		(property "Value" "CHASSIS_GND"
-			(at 390 72.85 0)
+			(at 390 70.7296 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4448,7 +4470,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 390 68.35 0)
+			(at 390 67.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4459,7 +4481,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 390 68.35 0)
+			(at 390 67.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4470,7 +4492,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 390 68.35 0)
+			(at 390 67.08 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4493,7 +4515,7 @@
 	)
 	(symbol
 		(lib_id "marine_stereo_lib:CONN_5P_N2K")
-		(at 392 105 0)
+		(at 381.84 107.54 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4503,7 +4525,7 @@
 		(dnp no)
 		(uuid "417f351c-8194-50e2-b80b-3bc285ee5c1b")
 		(property "Reference" "J4"
-			(at 392 96.11 0)
+			(at 381.84 98.65 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4513,7 +4535,7 @@
 			)
 		)
 		(property "Value" "J_N2K_M12_5p"
-			(at 392 113.89 0)
+			(at 381.84 116.43 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4523,7 +4545,7 @@
 			)
 		)
 		(property "Footprint" "Connector_M12:M12_Amphenol_LTW_M12A-05PMMP-SF8001"
-			(at 392 105 0)
+			(at 381.84 107.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4534,7 +4556,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 392 105 0)
+			(at 381.84 107.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4545,7 +4567,7 @@
 			)
 		)
 		(property "Description" "IP68 M12 A-Coded 5-Pin NMEA 2000 Drop Connector"
-			(at 392 105 0)
+			(at 381.84 107.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4556,7 +4578,7 @@
 			)
 		)
 		(property "Manufacturer" "Amphenol LTW"
-			(at 392 105 0)
+			(at 381.84 107.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4567,7 +4589,7 @@
 			)
 		)
 		(property "MPN" "M12A-05PMMP-SF8001"
-			(at 392 105 0)
+			(at 381.84 107.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4578,7 +4600,7 @@
 			)
 		)
 		(property "DNP" ""
-			(at 392 105 0)
+			(at 381.84 107.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4614,7 +4636,7 @@
 	)
 	(symbol
 		(lib_id "marine_stereo_lib:PWR_GND_ISO")
-		(at 244 108.35 0)
+		(at 244 107.08 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4624,7 +4646,7 @@
 		(dnp no)
 		(uuid "43513b2d-81b1-5d68-abfc-f928cbb8edf2")
 		(property "Reference" "#PWR0413"
-			(at 244 105.81 0)
+			(at 244 107.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4635,7 +4657,7 @@
 			)
 		)
 		(property "Value" "GND_ISO"
-			(at 244 112.85 0)
+			(at 244 110.7296 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4645,7 +4667,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 244 108.35 0)
+			(at 244 107.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4656,7 +4678,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 244 108.35 0)
+			(at 244 107.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4667,7 +4689,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 244 108.35 0)
+			(at 244 107.08 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4690,7 +4712,7 @@
 	)
 	(symbol
 		(lib_id "marine_stereo_lib:PWR_3V3_DIG")
-		(at 144 95.65 0)
+		(at 144 96.92 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4700,7 +4722,7 @@
 		(dnp no)
 		(uuid "45b6d22b-6917-5749-90a8-4fcce113ac5c")
 		(property "Reference" "#PWR0407"
-			(at 144 93.11 0)
+			(at 144 96.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4711,7 +4733,7 @@
 			)
 		)
 		(property "Value" "3V3_DIG"
-			(at 144 91.65 0)
+			(at 144 93.2704 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4721,7 +4743,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 144 95.65 0)
+			(at 144 96.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4732,7 +4754,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 144 95.65 0)
+			(at 144 96.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4743,7 +4765,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 144 95.65 0)
+			(at 144 96.92 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4766,7 +4788,7 @@
 	)
 	(symbol
 		(lib_id "marine_stereo_lib:PWR_GND")
-		(at 144 108.35 0)
+		(at 144 107.08 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4776,7 +4798,7 @@
 		(dnp no)
 		(uuid "4e2db32c-667b-51fb-b10f-022ae8f83f42")
 		(property "Reference" "#PWR0408"
-			(at 144 105.81 0)
+			(at 144 107.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4787,7 +4809,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 144 112.85 0)
+			(at 144 110.7296 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4797,7 +4819,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 144 108.35 0)
+			(at 144 107.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4808,7 +4830,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 144 108.35 0)
+			(at 144 107.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4819,7 +4841,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 144 108.35 0)
+			(at 144 107.08 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4842,7 +4864,7 @@
 	)
 	(symbol
 		(lib_id "marine_stereo_lib:PWR_GND_ISO")
-		(at 336 121.35 0)
+		(at 336 120.08 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4852,7 +4874,7 @@
 		(dnp no)
 		(uuid "4f30e543-ae95-5900-88b5-40bb01ec67d8")
 		(property "Reference" "#PWR0422"
-			(at 336 118.81 0)
+			(at 336 120.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4863,7 +4885,7 @@
 			)
 		)
 		(property "Value" "GND_ISO"
-			(at 336 125.85 0)
+			(at 336 123.7296 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4873,7 +4895,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 336 121.35 0)
+			(at 336 120.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4884,7 +4906,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 336 121.35 0)
+			(at 336 120.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4895,7 +4917,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 336 121.35 0)
+			(at 336 120.08 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4928,7 +4950,7 @@
 		(dnp no)
 		(uuid "53bb762c-f3ef-578c-9c4f-2d88fbfdafa0")
 		(property "Reference" "#PWR0419"
-			(at 332 190.7 0)
+			(at 332 193.24 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4939,7 +4961,7 @@
 			)
 		)
 		(property "Value" "GND_ISO"
-			(at 332 197.74 0)
+			(at 332 196.8896 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4994,7 +5016,7 @@
 	)
 	(symbol
 		(lib_id "marine_stereo_lib:PWR_5V0_N2K")
-		(at 232 95.65 0)
+		(at 232 96.92 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5004,7 +5026,7 @@
 		(dnp no)
 		(uuid "5ea149e9-3ea9-5dc2-83b9-56f77ba16529")
 		(property "Reference" "#PWR0410"
-			(at 232 93.11 0)
+			(at 232 96.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5015,7 +5037,7 @@
 			)
 		)
 		(property "Value" "5V0_N2K"
-			(at 232 91.65 0)
+			(at 232 93.2704 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5025,7 +5047,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 232 95.65 0)
+			(at 232 96.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5036,7 +5058,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 232 95.65 0)
+			(at 232 96.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5047,7 +5069,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 232 95.65 0)
+			(at 232 96.92 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5070,7 +5092,7 @@
 	)
 	(symbol
 		(lib_id "marine_stereo_lib:PWR_GND_ISO")
-		(at 380.86 105 90)
+		(at 377.05 94.84 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5080,7 +5102,7 @@
 		(dnp no)
 		(uuid "6019ecde-2869-501e-9885-6dc9067984fb")
 		(property "Reference" "#PWR0423"
-			(at 380.86 102.46 0)
+			(at 377.05 94.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5091,7 +5113,7 @@
 			)
 		)
 		(property "Value" "GND_ISO"
-			(at 380.86 109.5 0)
+			(at 383.4682 94.84 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5101,7 +5123,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 380.86 105 0)
+			(at 377.05 94.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5112,7 +5134,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 380.86 105 0)
+			(at 377.05 94.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5123,7 +5145,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 380.86 105 0)
+			(at 377.05 94.84 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5156,7 +5178,7 @@
 		(dnp no)
 		(uuid "670e332b-c39b-5aaf-817b-03c7e7637d08")
 		(property "Reference" "U5"
-			(at 332 169.11 0)
+			(at 332 167.4726 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5166,7 +5188,7 @@
 			)
 		)
 		(property "Value" "TPS7A1650DGNR"
-			(at 332 191.97 0)
+			(at 332 169.0942 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5289,7 +5311,7 @@
 		(dnp no)
 		(uuid "73054fd9-3daa-52b8-ad4c-4a5087fd12c2")
 		(property "Reference" "C84"
-			(at 289.81 197 0)
+			(at 290.0068 194.6492 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5299,7 +5321,7 @@
 			)
 		)
 		(property "Value" "1uF 100V"
-			(at 289.81 199 0)
+			(at 292.7214 196.2708 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5401,7 +5423,7 @@
 		(dnp no)
 		(uuid "7722a8b8-8fde-59d7-b14a-351d77535c87")
 		(property "Reference" "C86"
-			(at 368.81 197 0)
+			(at 369.0068 197.1892 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5411,7 +5433,7 @@
 			)
 		)
 		(property "Value" "4.7uF"
-			(at 368.81 199 0)
+			(at 370.0926 198.8108 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5513,7 +5535,7 @@
 		(dnp no)
 		(uuid "789a5a66-a89a-5ba8-82dd-b332e3f7d2c8")
 		(property "Reference" "D9"
-			(at 252 174.8 0)
+			(at 252 173.8226 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5523,7 +5545,7 @@
 			)
 		)
 		(property "Value" "S1M-E3/61T"
-			(at 252 181.2 0)
+			(at 252 175.4442 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5615,7 +5637,7 @@
 	)
 	(symbol
 		(lib_id "marine_stereo_lib:PWR_GND_ISO")
-		(at 215.32 112.54 90)
+		(at 211.51 112.54 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5625,7 +5647,7 @@
 		(dnp no)
 		(uuid "79be4795-488d-51ba-9b23-016d0315a942")
 		(property "Reference" "#PWR0404"
-			(at 215.32 110 0)
+			(at 211.51 112.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5636,7 +5658,7 @@
 			)
 		)
 		(property "Value" "GND_ISO"
-			(at 215.32 117.04 0)
+			(at 217.9282 112.54 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5646,7 +5668,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 215.32 112.54 0)
+			(at 211.51 112.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5657,7 +5679,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 215.32 112.54 0)
+			(at 211.51 112.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5668,7 +5690,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 215.32 112.54 0)
+			(at 211.51 112.54 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5691,7 +5713,7 @@
 	)
 	(symbol
 		(lib_id "marine_stereo_lib:PWR_3V3_DIG")
-		(at 132 95.65 0)
+		(at 132 96.92 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5701,7 +5723,7 @@
 		(dnp no)
 		(uuid "800b1b6d-a6a6-5838-9522-671fbb740a69")
 		(property "Reference" "#PWR0405"
-			(at 132 93.11 0)
+			(at 132 96.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5712,7 +5734,7 @@
 			)
 		)
 		(property "Value" "3V3_DIG"
-			(at 132 91.65 0)
+			(at 132 93.2704 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5722,7 +5744,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 132 95.65 0)
+			(at 132 96.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5733,7 +5755,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 132 95.65 0)
+			(at 132 96.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5744,7 +5766,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 132 95.65 0)
+			(at 132 96.92 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5897,7 +5919,7 @@
 	)
 	(symbol
 		(lib_id "marine_stereo_lib:PWR_5V0_N2K")
-		(at 244 95.65 0)
+		(at 244 96.92 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5907,7 +5929,7 @@
 		(dnp no)
 		(uuid "8b2b56f8-bae0-5cea-b6ff-78fe0b4d0f35")
 		(property "Reference" "#PWR0412"
-			(at 244 93.11 0)
+			(at 244 96.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5918,7 +5940,7 @@
 			)
 		)
 		(property "Value" "5V0_N2K"
-			(at 244 91.65 0)
+			(at 244 93.2704 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5928,7 +5950,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 244 95.65 0)
+			(at 244 96.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5939,7 +5961,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 244 95.65 0)
+			(at 244 96.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5950,7 +5972,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 244 95.65 0)
+			(at 244 96.92 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6085,7 +6107,7 @@
 	)
 	(symbol
 		(lib_id "marine_stereo_lib:PWR_CHASSIS_GND")
-		(at 376 68.35 0)
+		(at 376 67.08 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -6095,7 +6117,7 @@
 		(dnp no)
 		(uuid "93b87c70-a1dc-523d-82fd-105941099dea")
 		(property "Reference" "#PWR0425"
-			(at 376 65.81 0)
+			(at 376 67.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6106,7 +6128,7 @@
 			)
 		)
 		(property "Value" "CHASSIS_GND"
-			(at 376 72.85 0)
+			(at 376 70.7296 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6116,7 +6138,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 376 68.35 0)
+			(at 376 67.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6127,7 +6149,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 376 68.35 0)
+			(at 376 67.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6138,7 +6160,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 376 68.35 0)
+			(at 376 67.08 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6289,7 +6311,7 @@
 		(dnp no)
 		(uuid "97546f3c-a7e5-5224-a355-a24baa3f4b24")
 		(property "Reference" "C88"
-			(at 379.81 61 0)
+			(at 380.0068 61.1892 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6299,7 +6321,7 @@
 			)
 		)
 		(property "Value" "10nF 2kV"
-			(at 379.81 63 0)
+			(at 382.7214 62.8108 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6391,7 +6413,7 @@
 	)
 	(symbol
 		(lib_id "marine_stereo_lib:PWR_GND_ISO")
-		(at 272 204.35 0)
+		(at 272 205.62 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -6401,7 +6423,7 @@
 		(dnp no)
 		(uuid "a70fa82e-5dd2-581d-8de7-274d261a76fd")
 		(property "Reference" "#PWR0414"
-			(at 272 201.81 0)
+			(at 272 205.62 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6412,7 +6434,7 @@
 			)
 		)
 		(property "Value" "GND_ISO"
-			(at 272 208.85 0)
+			(at 272 209.2696 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6422,7 +6444,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 272 204.35 0)
+			(at 272 205.62 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6433,7 +6455,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 272 204.35 0)
+			(at 272 205.62 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6444,7 +6466,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 272 204.35 0)
+			(at 272 205.62 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6579,7 +6601,7 @@
 	)
 	(symbol
 		(lib_id "marine_stereo_lib:PWR_GND_ISO")
-		(at 365 204.35 0)
+		(at 365 203.08 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -6589,7 +6611,7 @@
 		(dnp no)
 		(uuid "b315fea2-1143-5fc2-9333-7b1ccfb34302")
 		(property "Reference" "#PWR0421"
-			(at 365 201.81 0)
+			(at 365 203.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6600,7 +6622,7 @@
 			)
 		)
 		(property "Value" "GND_ISO"
-			(at 365 208.85 0)
+			(at 365 206.7296 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6610,7 +6632,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 365 204.35 0)
+			(at 365 203.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6621,7 +6643,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 365 204.35 0)
+			(at 365 203.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6632,7 +6654,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 365 204.35 0)
+			(at 365 203.08 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6665,7 +6687,7 @@
 		(dnp no)
 		(uuid "be860459-82bf-5219-b030-fdec8daa4480")
 		(property "Reference" "C83"
-			(at 247.81 101 0)
+			(at 248.0068 101.1892 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6675,7 +6697,7 @@
 			)
 		)
 		(property "Value" "100nF"
-			(at 247.81 103 0)
+			(at 249.0926 102.8108 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6777,7 +6799,7 @@
 		(dnp no)
 		(uuid "c800ea0c-df14-579d-a715-51829921d8c2")
 		(property "Reference" "C82"
-			(at 235.81 101 0)
+			(at 236.0068 101.1892 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6787,7 +6809,7 @@
 			)
 		)
 		(property "Value" "4.7uF"
-			(at 235.81 103 0)
+			(at 237.0926 102.8108 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6889,7 +6911,7 @@
 		(dnp yes)
 		(uuid "c9dc5997-39a5-5ead-a67f-9c33957b05f8")
 		(property "Reference" "C87"
-			(at 339.81 114 0)
+			(at 340.0068 114.1892 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6899,7 +6921,7 @@
 			)
 		)
 		(property "Value" "4.7nF"
-			(at 339.81 116 0)
+			(at 341.0926 115.8108 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6991,7 +7013,7 @@
 	)
 	(symbol
 		(lib_id "marine_stereo_lib:PWR_5V0_N2K")
-		(at 354.86 175.46 270)
+		(at 351.05 175.46 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -7001,7 +7023,7 @@
 		(dnp no)
 		(uuid "d543edc7-2e6e-596d-b46b-7e691a715156")
 		(property "Reference" "#PWR0417"
-			(at 354.86 172.92 0)
+			(at 351.05 175.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7012,7 +7034,7 @@
 			)
 		)
 		(property "Value" "5V0_N2K"
-			(at 354.86 171.46 0)
+			(at 357.4682 175.46 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7022,7 +7044,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 354.86 175.46 0)
+			(at 351.05 175.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7033,7 +7055,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 354.86 175.46 0)
+			(at 351.05 175.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7044,7 +7066,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 354.86 175.46 0)
+			(at 351.05 175.46 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7067,7 +7089,7 @@
 	)
 	(symbol
 		(lib_id "marine_stereo_lib:PWR_3V3_DIG")
-		(at 174.68 104.92 90)
+		(at 178.49 104.92 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -7077,7 +7099,7 @@
 		(dnp no)
 		(uuid "d54d0850-5714-5e87-88ee-db5ef9278259")
 		(property "Reference" "#PWR0401"
-			(at 174.68 102.38 0)
+			(at 178.49 104.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7088,7 +7110,7 @@
 			)
 		)
 		(property "Value" "3V3_DIG"
-			(at 174.68 100.92 0)
+			(at 172.0718 104.92 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7098,7 +7120,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 174.68 104.92 0)
+			(at 178.49 104.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7109,7 +7131,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 174.68 104.92 0)
+			(at 178.49 104.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7120,7 +7142,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 174.68 104.92 0)
+			(at 178.49 104.92 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7153,7 +7175,7 @@
 		(dnp no)
 		(uuid "d700e654-8024-5d08-a1e1-62301a6d3a1d")
 		(property "Reference" "C80"
-			(at 135.81 101 0)
+			(at 127.9932 101.1892 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7163,7 +7185,7 @@
 			)
 		)
 		(property "Value" "1uF 16V"
-			(at 135.81 103 0)
+			(at 125.8215 102.8108 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7367,7 +7389,7 @@
 	)
 	(symbol
 		(lib_id "marine_stereo_lib:PWR_GND_ISO")
-		(at 298 204.35 0)
+		(at 298 203.08 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -7377,7 +7399,7 @@
 		(dnp no)
 		(uuid "dd9821b0-758c-5fb0-b47c-3212ccfd81dc")
 		(property "Reference" "#PWR0416"
-			(at 298 201.81 0)
+			(at 298 203.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7388,7 +7410,7 @@
 			)
 		)
 		(property "Value" "GND_ISO"
-			(at 298 208.85 0)
+			(at 298 206.7296 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7398,7 +7420,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 298 204.35 0)
+			(at 298 203.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7409,7 +7431,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 298 204.35 0)
+			(at 298 203.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7420,7 +7442,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 298 204.35 0)
+			(at 298 203.08 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7443,7 +7465,7 @@
 	)
 	(symbol
 		(lib_id "marine_stereo_lib:PWR_GND_ISO")
-		(at 232 108.35 0)
+		(at 232 107.08 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -7453,7 +7475,7 @@
 		(dnp no)
 		(uuid "e6347828-56e2-5c72-9cb9-113ac5731623")
 		(property "Reference" "#PWR0411"
-			(at 232 105.81 0)
+			(at 232 107.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7464,7 +7486,7 @@
 			)
 		)
 		(property "Value" "GND_ISO"
-			(at 232 112.85 0)
+			(at 232 110.7296 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7474,7 +7496,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 232 108.35 0)
+			(at 232 107.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7485,7 +7507,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 232 108.35 0)
+			(at 232 107.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7496,7 +7518,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 232 108.35 0)
+			(at 232 107.08 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7519,83 +7541,7 @@
 	)
 	(symbol
 		(lib_id "marine_stereo_lib:PWR_GND_ISO")
-		(at 329.46 193.24 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "eaa0148b-4ddb-5774-899c-d843e2484a77")
-		(property "Reference" "#PWR0418"
-			(at 329.46 190.7 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND_ISO"
-			(at 329.46 197.74 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.016 1.016)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 329.46 193.24 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 329.46 193.24 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 329.46 193.24 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "ce07f083-9bc2-5473-bb41-1e3bc45fdac0")
-		)
-		(instances
-			(project "marine_stereo_v1"
-				(path "/b0adbb94-8878-5608-9008-8aacd65faa19/df019a2c-4e21-5e56-88d2-41b596734c63"
-					(reference "#PWR0418")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "marine_stereo_lib:PWR_GND_ISO")
-		(at 409.78 105 90)
+		(at 395.81 107.54 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -7605,7 +7551,7 @@
 		(dnp no)
 		(uuid "ed4bbfdf-5401-526e-8651-4890a2ce9a51")
 		(property "Reference" "#PWR0424"
-			(at 409.78 102.46 0)
+			(at 395.81 107.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7616,7 +7562,7 @@
 			)
 		)
 		(property "Value" "GND_ISO"
-			(at 409.78 109.5 0)
+			(at 402.2282 107.54 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7626,7 +7572,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 409.78 105 0)
+			(at 395.81 107.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7637,7 +7583,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 409.78 105 0)
+			(at 395.81 107.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7648,7 +7594,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 409.78 105 0)
+			(at 395.81 107.54 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7671,7 +7617,7 @@
 	)
 	(symbol
 		(lib_id "marine_stereo_lib:PWR_5V0_N2K")
-		(at 215.32 104.92 270)
+		(at 211.51 104.92 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -7681,7 +7627,7 @@
 		(dnp no)
 		(uuid "f7728357-7265-5aa5-beba-59724e9bb7e5")
 		(property "Reference" "#PWR0403"
-			(at 215.32 102.38 0)
+			(at 211.51 104.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7692,7 +7638,7 @@
 			)
 		)
 		(property "Value" "5V0_N2K"
-			(at 215.32 100.92 0)
+			(at 217.9282 104.92 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7702,7 +7648,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 215.32 104.92 0)
+			(at 211.51 104.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7713,7 +7659,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 215.32 104.92 0)
+			(at 211.51 104.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7724,7 +7670,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 215.32 104.92 0)
+			(at 211.51 104.92 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7747,7 +7693,7 @@
 	)
 	(symbol
 		(lib_id "marine_stereo_lib:PWR_3V3_DIG")
-		(at 156 95.65 0)
+		(at 156 96.92 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -7757,7 +7703,7 @@
 		(dnp no)
 		(uuid "f86a0b76-0f9b-599d-bdb0-4dea909d6de0")
 		(property "Reference" "#PWR0409"
-			(at 156 93.11 0)
+			(at 156 96.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7768,7 +7714,7 @@
 			)
 		)
 		(property "Value" "3V3_DIG"
-			(at 156 91.65 0)
+			(at 156 93.2704 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7778,7 +7724,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 156 95.65 0)
+			(at 156 96.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7789,7 +7735,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 156 95.65 0)
+			(at 156 96.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7800,7 +7746,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 156 95.65 0)
+			(at 156 96.92 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects

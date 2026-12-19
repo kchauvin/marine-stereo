@@ -280,5 +280,5 @@ Protect two internal board-edge connectors on V1 (placed where a V2 front bezel 
   * [`pinmux_and_netlist.md`](./pinmux_and_netlist.md) — Complete `MIMXRT1176CVM8A` pinmux, Zephyr `iomuxc` labels, power/boot straps, and full schematic netlist.
   * [`full_electrical_bom.md`](./full_electrical_bom.md) & [`marine_stereo_v1_pcb_bom.csv`](../hardware/bom/marine_stereo_v1_pcb_bom.csv) — 100% netlist-synced orderable PCBA BOM (`425` populated + `26` DNP parts).
   * [`enclosure_and_connector_bom.md`](./enclosure_and_connector_bom.md) — Mechanical dimensions, bulkhead cutout schedule, Motorola FM pigtail build guide, and complete orderable MPN BOM.
-  * [`hardware/kicad/`](../hardware/kicad/README.md) — 7-sheet KiCad 7 hierarchical schematic project and verified XML/PDF exports.
+  * [`hardware/kicad/`](../hardware/kicad/README.md) — 7-sheet KiCad 10 hierarchical schematic project and verified XML/PDF exports.
   * [`boards/marine_stereo/marine_stereo_v1/`](../boards/marine_stereo/marine_stereo_v1/README.md) — Out-of-tree Zephyr RTOS v4.x HWMv2 board definition, FlexSPI NOR FCB, and V1/V2 overlays.

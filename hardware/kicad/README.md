@@ -1,6 +1,9 @@
-# Open Marine Stereo V1 — KiCad 7 Schematic Project
+# Open Marine Stereo V1 — KiCad 10 Schematic Project
 
-Procedural, reproducible KiCad 7 (`7.0.11`) hierarchical schematic capture for the **Open Marine Stereo V1** PCB (`marine_stereo_v1`).
+Hierarchical schematic capture for the **Open Marine Stereo V1** PCB (`marine_stereo_v1`), maintained by hand in **KiCad 10** (`10.0.9`, file format `20260306`).
+
+> [!IMPORTANT]
+> The `.kicad_sch` files are now the source of truth. They were originally produced by `scripts/generate_schematic.py` (KiCad 7), then upgraded to KiCad 10 and cleaned up for legibility. **Do not re-run the generator** — it would overwrite every hand edit. It is kept only as a legacy reference for the original part/pin data. KiCad 7 can no longer open these files.
 
 ## Hierarchy & Sheets (7 Pages)
 
@@ -16,24 +19,28 @@ Procedural, reproducible KiCad 7 (`7.0.11`) hierarchical schematic capture for t
 
 ## Directory Structure
 
-- `marine_stereo_v1.kicad_pro` — KiCad 7 project configuration
+- `marine_stereo_v1.kicad_pro` — KiCad project configuration
 - `sym-lib-table` — Project symbol library table mapping `marine_stereo_lib`
-- `symbols/marine_stereo_lib.kicad_sym` — Custom verified KiCad 7 symbol library (`76` symbols)
+- `symbols/marine_stereo_lib.kicad_sym` — Custom verified symbol library (`76` symbols)
 - `outputs/marine_stereo_v1_schematics.pdf` — Vector multi-page schematic PDF (7 sheets)
 - `outputs/marine_stereo_v1.xml` — KiCad XML netlist (`kicad-cli sch export netlist --format kicadxml`)
+- `tools/declutter_schematics.py` — Netlist-safe layout cleanup (stub lengths, label/power orientation, field placement, small part shifts, same-net pin buses). Uses [kicad-mcp-server](https://github.com/mixelpixx/kicad-mcp-server)'s geometry; always diff the netlist afterwards.
 - `scripts/`:
-  - `kicad7_builder.py` — KiCad 7 S-expression builder (`(version 20230121)`)
-  - `parts_catalog.py` — Verified pinouts, footprints, and orderable MPN metadata
-  - `generate_schematic.py` — Procedural 7-sheet generator (`463` placed/DNP parts, `478` nets)
+  - `kicad7_builder.py` — **Legacy** KiCad 7 S-expression builder (`(version 20230121)`)
+  - `parts_catalog.py` — Verified pinouts, footprints, and orderable MPN metadata (reference)
+  - `generate_schematic.py` — **Legacy, do not run** — original procedural 7-sheet generator (`463` placed/DNP parts, `478` nets)
   - `verify_netlist.py` — Automated XML verifier (`289/289` `U1` balls vs [`docs/pinmux_and_netlist.md`](../../docs/pinmux_and_netlist.md), 1-pin net / 2-pin short checks, NMEA 2000 galvanic isolation moat check)
   - `generate_bom.py` — Netlist-synced BOM exporter generating `../bom/marine_stereo_v1_pcb_bom.csv` and `../../docs/full_electrical_bom.md`
 
-## Regenerate & Verify
+## Export & Verify
+
+Edit the sheets in KiCad 10 (Schematic Editor), then:
 
 ```bash
-python3 hardware/kicad/scripts/generate_schematic.py
 kicad-cli sch export netlist --format kicadxml -o hardware/kicad/outputs/marine_stereo_v1.xml hardware/kicad/marine_stereo_v1.kicad_sch
 kicad-cli sch export pdf -o hardware/kicad/outputs/marine_stereo_v1_schematics.pdf hardware/kicad/marine_stereo_v1.kicad_sch
 python3 hardware/kicad/scripts/verify_netlist.py
 python3 hardware/kicad/scripts/generate_bom.py
 ```
+
+On macOS `kicad-cli` lives at `/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli`.
