@@ -7,9 +7,11 @@
  * quadrature volume encoder (gpio-qdec), and 5 helm UI pushbuttons (J_UI).
  */
 
+#include <zephyr/dt-bindings/display/panel.h>
+
 / {
 	aliases {
-		lcd0 = &lcdifv2;
+		lcd0 = &lcdif;
 		qdec0 = &ui_qdec;
 	};
 
@@ -24,8 +26,13 @@
 	};
 };
 
-&lcdifv2 {
+&lcdif {
 	status = "okay";
+	width = <800>;
+	height = <480>;
+	pixel-format = <PANEL_PIXEL_FORMAT_RGB_565>;
+	data-bus-width = "24-bit";
+	backlight-gpios = <&dsi_touch 0 GPIO_ACTIVE_HIGH>;
 };
 
 &mipi_dsi {
@@ -53,8 +60,6 @@
 };
 
 &ui_keys {
-	pinctrl-0 = <&pinmux_ui_gpios>;
-	pinctrl-names = "default";
 	status = "okay";
 };
 

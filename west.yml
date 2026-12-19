@@ -18,7 +18,7 @@ manifest:
       import:
         name-allowlist:
           - cmsis
-          - cmsis_6
+          - cmsis-dsp
           - hal_nxp
           - mcuboot
           - lvgl

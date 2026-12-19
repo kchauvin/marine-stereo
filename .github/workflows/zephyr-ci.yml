@@ -1,0 +1,99 @@
+name: Zephyr CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+env:
+  ZEPHYR_SDK_VERSION: "0.17.0"
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Checkout marine-stereo
+        uses: actions/checkout@v4
+        with:
+          path: marine-stereo
+
+      - name: Install host build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            ccache device-tree-compiler gcc gperf make ninja-build \
+            python3-venv wget xz-utils
+
+      - name: Cache Zephyr SDK
+        id: cache-sdk
+        uses: actions/cache@v4
+        with:
+          path: ~/zephyr-sdk-${{ env.ZEPHYR_SDK_VERSION }}
+          key: zephyr-sdk-${{ runner.os }}-${{ env.ZEPHYR_SDK_VERSION }}-arm-minimal
+
+      - name: Install Zephyr SDK (minimal + arm-zephyr-eabi)
+        if: steps.cache-sdk.outputs.cache-hit != 'true'
+        run: |
+          SDK_DIR="$HOME/zephyr-sdk-${ZEPHYR_SDK_VERSION}"
+          ARCHIVE="zephyr-sdk-${ZEPHYR_SDK_VERSION}_linux-x86_64_minimal.tar.xz"
+          wget -q "https://github.com/zephyrproject-rtos/sdk-ng/releases/download/v${ZEPHYR_SDK_VERSION}/${ARCHIVE}"
+          tar xf "${ARCHIVE}" -C "$HOME"
+          rm -f "${ARCHIVE}"
+          "${SDK_DIR}/setup.sh" -t arm-zephyr-eabi -c
+
+      - name: Register Zephyr SDK CMake package
+        if: steps.cache-sdk.outputs.cache-hit == 'true'
+        run: |
+          "$HOME/zephyr-sdk-${ZEPHYR_SDK_VERSION}/setup.sh" -c
+
+      - name: Initialize West workspace (Zephyr v4.0.0)
+        run: |
+          python3 -m venv "$HOME/zephyr-venv"
+          "$HOME/zephyr-venv/bin/pip" install --upgrade pip west
+          "$HOME/zephyr-venv/bin/west" init -l marine-stereo
+          "$HOME/zephyr-venv/bin/west" update --narrow -o=--depth=1
+          "$HOME/zephyr-venv/bin/pip" install -r zephyr/scripts/requirements-base.txt
+          "$HOME/zephyr-venv/bin/west" zephyr-export
+
+      - name: Syntax-check host simulator tools
+        run: |
+          "$HOME/zephyr-venv/bin/python3" -m py_compile \
+            marine-stereo/tools/sim/mfd_sim.py \
+            marine-stereo/tools/sim/bm83_sim.py
+          bash -n marine-stereo/tools/sim/setup_vcan.sh
+
+      - name: Pillar 1 - Build & run ztest integration suite (native_sim/native/64)
+        run: |
+          "$HOME/zephyr-venv/bin/west" build -p always -b native_sim/native/64 \
+            -d build-test marine-stereo/tests/stereo_integration
+          ./build-test/zephyr/zephyr.exe
+
+      - name: Pillar 2 - Build native_sim simulator app (can_loopback0 & vcan0)
+        run: |
+          "$HOME/zephyr-venv/bin/west" build -p always -b native_sim/native/64 \
+            -d build-sim marine-stereo/app
+          "$HOME/zephyr-venv/bin/west" build -p always -b native_sim/native/64 \
+            -d build-sim-vcan marine-stereo/app -- \
+            -DEXTRA_DTC_OVERLAY_FILE="$PWD/marine-stereo/app/boards/native_sim_vcan.overlay" \
+            -DEXTRA_CONF_FILE="$PWD/marine-stereo/app/boards/native_sim_vcan.conf"
+
+      - name: Pillar 3 - Cross-compile MIMXRT1176 CM7 (+ Ethernet & V2 DSI overlays)
+        run: |
+          "$HOME/zephyr-venv/bin/west" build -p always -b marine_stereo_v1/mimxrt1176/cm7 \
+            -d build-cm7 marine-stereo/app
+          "$HOME/zephyr-venv/bin/west" build -p always -b marine_stereo_v1/mimxrt1176/cm7 \
+            -d build-cm7-eth marine-stereo/app -- \
+            -DEXTRA_DTC_OVERLAY_FILE="$PWD/marine-stereo/boards/overlays/v1_dnp_ethernet.overlay"
+          "$HOME/zephyr-venv/bin/west" build -p always -b marine_stereo_v1/mimxrt1176/cm7 \
+            -d build-cm7-dsi marine-stereo/app -- \
+            -DEXTRA_DTC_OVERLAY_FILE="$PWD/marine-stereo/boards/overlays/v2_local_dsi_ui.overlay"
+
+      - name: Upload CM7 firmware artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: marine_stereo_v1-cm7-firmware
+          path: |
+            build-cm7/zephyr/zephyr.elf
+            build-cm7/zephyr/zephyr.bin

@@ -9,7 +9,8 @@
  */
 
 #include "marine_stereo_v1-pinctrl.dtsi"
-#include <nxp/imxrt/imxrt11xx/nxp_rt1170.dtsi>
+#include <nxp/nxp_rt1170.dtsi>
+#include <zephyr/dt-bindings/adc/mcux-lpadc.h>
 #include <zephyr/dt-bindings/gpio/gpio.h>
 #include <zephyr/dt-bindings/i2c/i2c.h>
 #include <zephyr/dt-bindings/input/input-event-codes.h>
@@ -110,7 +111,7 @@
 		ui_btn_src: ui_btn_src {
 			gpios = <&gpio3 12 GPIO_ACTIVE_LOW>; /* GPIO_AD_13 */
 			label = "Source Cycle Button";
-			zephyr,code = <INPUT_KEY_NEXTSONG>;
+			zephyr,code = <INPUT_KEY_F1>;
 		};
 
 		ui_btn_zone: ui_btn_zone {
@@ -138,7 +139,7 @@
 	};
 
 	zephyr,user {
-		io-channels = <&lpadc1 0>, <&lpadc1 1>, <&lpadc1 2>;
+		io-channels = <&lpadc0 0>, <&lpadc0 1>, <&lpadc0 2>;
 		io-channel-names = "vbat_mon", "ant_isense", "amp_temp";
 	};
 };
@@ -157,56 +158,39 @@
 	rx-clock-source = <1>;
 	status = "okay";
 
-	ext_flash_ctrl: flash-controller@0 {
+	is25lp128f: is25lp128f@0 {
 		compatible = "nxp,imx-flexspi-nor";
 		reg = <0>;
-		ranges = <0x0 0x30000000 DT_SIZE_M(16)>;
 		size = <DT_SIZE_M(16 * 8)>;
-		spi-max-frequency = <DT_FREQ_M(133)>;
+		spi-max-frequency = <133000000>;
 		jedec-id = [9d 60 18];
-
-		#address-cells = <1>;
-		#size-cells = <1>;
+		erase-block-size = <4096>;
+		write-block-size = <1>;
 		status = "okay";
 
-		is25lp128f: flash@0 {
-			compatible = "soc-nv-flash";
-			reg = <0x0 DT_SIZE_M(16)>;
-			ranges;
-			erase-block-size = <DT_SIZE_K(4)>;
-			write-block-size = <1>;
-
+		partitions {
+			compatible = "fixed-partitions";
 			#address-cells = <1>;
 			#size-cells = <1>;
 
-			partitions {
-				ranges;
-				#address-cells = <1>;
-				#size-cells = <1>;
+			boot_partition: partition@0 {
+				label = "mcuboot";
+				reg = <0x00000000 DT_SIZE_K(128)>;
+			};
 
-				boot_partition: partition@0 {
-					compatible = "zephyr,mapped-partition";
-					reg = <0x00000000 DT_SIZE_K(128)>;
-					label = "mcuboot";
-				};
+			slot0_partition: partition@20000 {
+				label = "image-0";
+				reg = <0x00020000 DT_SIZE_M(7)>;
+			};
 
-				slot0_partition: partition@20000 {
-					compatible = "zephyr,mapped-partition";
-					reg = <0x00020000 DT_SIZE_M(7)>;
-					label = "image-0";
-				};
+			slot1_partition: partition@720000 {
+				label = "image-1";
+				reg = <0x00720000 DT_SIZE_M(7)>;
+			};
 
-				slot1_partition: partition@720000 {
-					compatible = "zephyr,mapped-partition";
-					reg = <0x00720000 DT_SIZE_M(7)>;
-					label = "image-1";
-				};
-
-				storage_partition: partition@e20000 {
-					compatible = "zephyr,mapped-partition";
-					reg = <0x00e20000 (DT_SIZE_M(2) - DT_SIZE_K(128))>;
-					label = "storage";
-				};
+			storage_partition: partition@e20000 {
+				label = "storage";
+				reg = <0x00e20000 (DT_SIZE_M(2) - DT_SIZE_K(128))>;
 			};
 		};
 	};
@@ -304,7 +288,6 @@
 &sai1 {
 	pinctrl-0 = <&pinmux_sai1>;
 	pinctrl-names = "default";
-	mclk-output;
 	podf = <32>;
 	nxp,rx-sync-mode;
 };
@@ -319,19 +302,51 @@
 	pinctrl-names = "default";
 };
 
-&lpadc1 {
+&lpadc0 {
 	pinctrl-0 = <&pinmux_lpadc1>;
 	pinctrl-names = "default";
+	#address-cells = <1>;
+	#size-cells = <0>;
+
+	channel@0 {
+		reg = <0>;
+		zephyr,gain = "ADC_GAIN_1";
+		zephyr,reference = "ADC_REF_EXTERNAL0";
+		zephyr,vref-mv = <1800>;
+		zephyr,acquisition-time = <ADC_ACQ_TIME(ADC_ACQ_TIME_TICKS, 7)>;
+		zephyr,resolution = <12>;
+		zephyr,input-positive = <MCUX_LPADC_CH0A>;
+	};
+
+	channel@1 {
+		reg = <1>;
+		zephyr,gain = "ADC_GAIN_1";
+		zephyr,reference = "ADC_REF_EXTERNAL0";
+		zephyr,vref-mv = <1800>;
+		zephyr,acquisition-time = <ADC_ACQ_TIME(ADC_ACQ_TIME_TICKS, 7)>;
+		zephyr,resolution = <12>;
+		zephyr,input-positive = <MCUX_LPADC_CH0B>;
+	};
+
+	channel@2 {
+		reg = <2>;
+		zephyr,gain = "ADC_GAIN_1";
+		zephyr,reference = "ADC_REF_EXTERNAL0";
+		zephyr,vref-mv = <1800>;
+		zephyr,acquisition-time = <ADC_ACQ_TIME(ADC_ACQ_TIME_TICKS, 7)>;
+		zephyr,resolution = <12>;
+		zephyr,input-positive = <MCUX_LPADC_CH2A>;
+	};
 };
 
 /* V1 DNP 10/100 RMII Ethernet (disabled by default; enable via v1_dnp_ethernet.overlay) */
 &enet {
-	pinctrl-0 = <&pinmux_enet>;
-	pinctrl-names = "default";
 	status = "disabled";
 };
 
 &enet_mac {
+	pinctrl-0 = <&pinmux_enet>;
+	pinctrl-names = "default";
 	phy-handle = <&dp83825_phy>;
 	phy-connection-type = "rmii";
 	zephyr,random-mac-address;
@@ -344,20 +359,21 @@
 	status = "disabled";
 
 	dp83825_phy: phy@0 {
-		compatible = "ethernet-phy";
+		compatible = "ti,dp83825";
 		reg = <0>;
+		ti,interface-type = "rmii";
 		reset-gpios = <&gpio5 15 GPIO_ACTIVE_LOW>; /* GPIO_DISP_B2_14 */
 		status = "disabled";
 	};
 };
 
 /* V2 Local MIPI-DSI & PWM backlight (disabled by default; enable via v2_local_dsi_ui.overlay) */
-zephyr_lcdif: &lcdifv2 {
+zephyr_lcdif: &lcdif {
 	status = "disabled";
 };
 
 zephyr_mipi_dsi: &mipi_dsi {
-	dphy-ref-frequency = <DT_FREQ_M(24)>;
+	dphy-ref-frequency = <24000000>;
 	status = "disabled";
 };
 

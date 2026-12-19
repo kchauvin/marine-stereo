@@ -1,0 +1,22 @@
+/*
+ * Copyright 2026 Open Marine Stereo Project
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * Extra overlay for live Linux SocketCAN (vcan0) + Signal K / mfd_sim.py testing.
+ * Use together with native_sim.overlay and native_sim_vcan.conf.
+ */
+
+/ {
+	chosen {
+		zephyr,canbus = &can0;
+	};
+};
+
+&can_loopback0 {
+	status = "disabled";
+};
+
+&can0 {
+	status = "okay";
+	host-interface = "vcan0";
+};

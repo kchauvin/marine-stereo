@@ -12,10 +12,6 @@ config EXTERNAL_MEM_CONFIG_DATA
 config NXP_IMX_EXTERNAL_SDRAM
 	default n
 
-# Cortex-M7 erratum 1013783 catch-all unmapped MPU region
-config ARM_MPU_CM7_UNMAPPED_REGION
-	default y if CPU_CORTEX_M7
-
 if SECOND_CORE_MCUX && CPU_CORTEX_M4
 
 config BUILD_OUTPUT_INFO_HEADER
@@ -24,12 +20,20 @@ config BUILD_OUTPUT_INFO_HEADER
 DT_CHOSEN_IMAGE_M4 = nxp,m4-partition
 
 config BUILD_OUTPUT_ADJUST_LMA
-	default "$(dt_chosen_reg_addr_hex,$(DT_CHOSEN_IMAGE_M4)) - \
+	default "($(dt_chosen_reg_addr_hex,$(DT_CHOSEN_IMAGE_M4)) + \
+	$(dt_node_reg_addr_hex,/soc/spi@400cc000,1)) - \
 	$(dt_node_reg_addr_hex,/soc/ocram@20200000)"
 
 endif
 
-configdefault ETH_DRIVER
-	default y if DT_HAS_NXP_ENET_ENABLED
+if NETWORKING
+
+config NET_L2_ETHERNET
+	default y if CPU_CORTEX_M7
+
+config ETH_MCUX_PHY_RESET
+	default y
+
+endif # NETWORKING
 
 endif # BOARD_MARINE_STEREO_V1

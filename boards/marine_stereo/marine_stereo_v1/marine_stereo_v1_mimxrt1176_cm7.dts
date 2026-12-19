@@ -7,7 +7,7 @@
 
 /dts-v1/;
 
-#include <nxp/imxrt/imxrt11xx/nxp_rt1170_cm7.dtsi>
+#include <nxp/nxp_rt11xx_cm7.dtsi>
 #include "marine_stereo_v1.dtsi"
 
 / {
@@ -21,7 +21,7 @@
 		zephyr,console = &lpuart1;
 		zephyr,shell-uart = &lpuart1;
 		zephyr,uart-mcumgr = &lpuart1;
-		zephyr,flash-controller = &ext_flash_ctrl;
+		zephyr,flash-controller = &is25lp128f;
 		zephyr,flash = &is25lp128f;
 		zephyr,code-partition = &slot0_partition;
 		zephyr,canbus = &flexcan3;
@@ -83,7 +83,7 @@
 	status = "okay";
 };
 
-&lpadc1 {
+&lpadc0 {
 	status = "okay";
 };
 
@@ -104,7 +104,7 @@
 };
 
 zephyr_udc0: &usb1 {
-	phy-handle = <&usbphy1>;
+	phy_handle = <&usbphy1>;
 	status = "okay";
 };
 
@@ -116,11 +116,6 @@ zephyr_udc0: &usb1 {
 };
 
 &mailbox_a {
-	status = "okay";
-};
-
-&sema4 {
-	domain-id = <0>;
 	status = "okay";
 };
 

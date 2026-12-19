@@ -1,0 +1,4 @@
+# Copyright 2026 Open Marine Stereo Project
+# SPDX-License-Identifier: Apache-2.0
+
+rsource "n2k/Kconfig"

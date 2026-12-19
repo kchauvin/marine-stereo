@@ -26,6 +26,68 @@ Designed for **V1 headless black-box operation** (controlled over NMEA 2000 / Bl
 
 ---
 
+## Emulator-First Firmware Workflow (`native_sim`)
+
+Develop and test drivers, NMEA 2000 Fusion-Link protocol handling (`PGN 126720` / `130820`), FRAM persistence, fault handling, and shell UX locally on Linux without hardware using **Zephyr `v4.0.0`** + **SDK `0.17.0`** on **`native_sim/native/64`**:
+
+### 1. Workspace Bootstrap (outside the git repo)
+
+```bash
+# Parent directory containing this cloned repository (e.g. ~/robmengel)
+python3 -m venv ~/zephyr-venv
+~/zephyr-venv/bin/pip install --upgrade pip west
+~/zephyr-venv/bin/west init -l marine-stereo
+~/zephyr-venv/bin/west update --narrow -o=--depth=1
+~/zephyr-venv/bin/pip install -r zephyr/scripts/requirements-base.txt
+~/zephyr-venv/bin/west zephyr-export
+# Install Zephyr SDK 0.17.0 minimal + arm-zephyr-eabi toolchain and run setup.sh -t arm-zephyr-eabi -c
+```
+
+### 2. Pillar 1 — Automated Integration Tests (`ztest` + `I2C_EMUL` + `can_loopback0`)
+
+```bash
+~/zephyr-venv/bin/west build -p always -b native_sim/native/64 -d /tmp/build-test marine-stereo/tests/stereo_integration
+/tmp/build-test/zephyr/zephyr.exe
+```
+
+Covers NMEA 2000 29-bit CAN ID packing, `PGN 126720` loopback into `TAS6584` / `TEF6686` emulators, FRAM CRC32 persistence/recovery, `/HW_MUTE` + overtemp fault injection, `LPADC` telemetry scaling, `PCM1862` gain, and `BM83` metadata broadcast (`5/5` passing).
+
+### 3. Pillar 2 — Interactive Firmware Simulator (`app/` + Python tools)
+
+```bash
+# Default in-process can_loopback0 simulator (works in containers/VMs without kernel vcan)
+~/zephyr-venv/bin/west build -p always -b native_sim/native/64 -d /tmp/build-sim marine-stereo/app
+/tmp/build-sim/zephyr/zephyr.exe
+# Connect to the printed UART0 PTY (e.g. screen /dev/pts/N) for the `stereo` shell:
+#   stereo status | stereo fm tune 98500 | stereo vol 0 18 | stereo n2k vol 1 12 | stereo save
+# Optional: attach BM83 Bluetooth simulator to the printed UART1 PTY:
+python3 marine-stereo/tools/sim/bm83_sim.py /dev/pts/M
+```
+
+On a Linux host with kernel `vcan` support (for live `can-utils` / Signal K / `signalk-fusion-stereo` testing):
+
+```bash
+./marine-stereo/tools/sim/setup_vcan.sh
+~/zephyr-venv/bin/west build -p always -b native_sim/native/64 -d /tmp/build-sim-vcan marine-stereo/app -- \
+  -DEXTRA_DTC_OVERLAY_FILE="$PWD/marine-stereo/app/boards/native_sim_vcan.overlay" \
+  -DEXTRA_CONF_FILE="$PWD/marine-stereo/app/boards/native_sim_vcan.conf"
+/tmp/build-sim-vcan/zephyr/zephyr.exe &
+python3 marine-stereo/tools/sim/mfd_sim.py vcan0
+```
+
+### 4. Pillar 3 — ARM Cross-Compile (`marine_stereo_v1/mimxrt1176/cm7`)
+
+```bash
+~/zephyr-venv/bin/west build -p always -b marine_stereo_v1/mimxrt1176/cm7 -d /tmp/build-cm7 marine-stereo/app
+# Hardware variant overlays:
+#   -DEXTRA_DTC_OVERLAY_FILE="$PWD/marine-stereo/boards/overlays/v1_dnp_ethernet.overlay"
+#   -DEXTRA_DTC_OVERLAY_FILE="$PWD/marine-stereo/boards/overlays/v2_local_dsi_ui.overlay"
+```
+
+Automated in [`.github/workflows/zephyr-ci.yml`](.github/workflows/zephyr-ci.yml).
+
+---
+
 ## KiCad 7 Schematics & Orderable PCBA BOM
 
 - [**KiCad 7 Project (`hardware/kicad/`)**](hardware/kicad/README.md) — Procedural 7-sheet hierarchical capture ([`marine_stereo_v1.kicad_sch`](hardware/kicad/marine_stereo_v1.kicad_sch)) covering all `289` BGA balls, NMEA 2000 galvanic isolation moat, `4 x 50 W` `SLOA337` output filters, FM/BT/Aux-In, and V2 DSI/Ethernet expansion.

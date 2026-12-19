@@ -7,7 +7,7 @@
  * edge interrupts operate on both CM7 and CM4.
  */
 
-#include <nxp/imxrt/imxrt11xx/pinctrl/mimxrt1176cvm8a-pinctrl.dtsi>
+#include <nxp/nxp_imx/rt/mimxrt1176cvm8a-pinctrl.dtsi>
 
 &pinctrl {
 	pinmux_flexspi1: pinmux_flexspi1 {

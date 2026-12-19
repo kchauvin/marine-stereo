@@ -1,0 +1,146 @@
+/*
+ * Copyright 2026 Open Marine Stereo Project
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * Devicetree overlay matching marine_stereo_v1.dtsi node labels onto native_sim
+ * emulators (I2C_EMUL, GPIO_EMUL, ADC_EMUL, native-posix UART, can_loopback0).
+ */
+
+/ {
+	aliases {
+		eeprom-0 = &fram0;
+	};
+
+	power_control: power-control {
+		compatible = "gpio-keys";
+		status = "okay";
+
+		pwr_fail_irq: pwr_fail_irq {
+			gpios = <&gpio0 1 GPIO_ACTIVE_LOW>;
+			label = "Simulated /HW_MUTE Breaker Fail IRQ";
+		};
+
+		rem_fault_irq: rem_fault_irq {
+			gpios = <&gpio0 2 GPIO_ACTIVE_LOW>;
+			label = "Simulated TPS7B7702 ERR IRQ";
+		};
+	};
+
+	control_outputs {
+		compatible = "gpio-leds";
+		status = "okay";
+
+		mcu_unmute: mcu_unmute {
+			gpios = <&gpio0 3 GPIO_ACTIVE_HIGH>;
+			label = "MCU Unmute Release";
+		};
+
+		rem_out_en: rem_out_en {
+			gpios = <&gpio0 4 GPIO_ACTIVE_HIGH>;
+			label = "External Amp 12V Remote Trigger Enable";
+		};
+
+		ant_pwr_en: ant_pwr_en {
+			gpios = <&gpio0 5 GPIO_ACTIVE_HIGH>;
+			label = "Active FM Antenna 12V Phantom Power Enable";
+		};
+	};
+
+	pcm5102a_dac: pcm5102a_dac {
+		compatible = "ti,pcm5102a";
+		xsmt-gpios = <&gpio0 6 GPIO_ACTIVE_LOW>;
+		status = "okay";
+	};
+
+	zephyr,user {
+		io-channels = <&adc0 0>, <&adc0 1>, <&adc0 2>;
+		io-channel-names = "vbat_mon", "ant_isense", "amp_temp";
+	};
+};
+
+&gpio0 {
+	ngpios = <32>;
+	status = "okay";
+};
+
+&i2c0 {
+	clock-frequency = <I2C_BITRATE_STANDARD>;
+	status = "okay";
+
+	fram0: fram@50 {
+		compatible = "atmel,at24";
+		reg = <0x50>;
+		size = <256>;
+		pagesize = <16>;
+		address-width = <8>;
+		timeout = <1>;
+		status = "okay";
+	};
+
+	tas6584: tas6584@60 {
+		compatible = "ti,tas6584";
+		reg = <0x60>;
+		pd-gpios = <&gpio0 7 GPIO_ACTIVE_LOW>;
+		fault-gpios = <&gpio0 8 GPIO_ACTIVE_LOW>;
+		warn-gpios = <&gpio0 9 GPIO_ACTIVE_LOW>;
+		status = "okay";
+	};
+
+	pcm1862: pcm1862@4a {
+		compatible = "ti,pcm1862";
+		reg = <0x4a>;
+		int-gpios = <&gpio0 10 GPIO_ACTIVE_LOW>;
+		status = "okay";
+	};
+
+	tef6686: tef6686@64 {
+		compatible = "nxp,tef6686";
+		reg = <0x64>;
+		reset-gpios = <&gpio0 11 GPIO_ACTIVE_LOW>;
+		status = "okay";
+	};
+};
+
+&uart1 {
+	status = "okay";
+
+	bm83: bm83 {
+		compatible = "microchip,bm83";
+		reset-gpios = <&gpio0 12 GPIO_ACTIVE_LOW>;
+		mfb-gpios = <&gpio0 13 GPIO_ACTIVE_HIGH>;
+		status-gpios = <&gpio0 14 GPIO_ACTIVE_LOW>;
+		status = "okay";
+	};
+};
+
+&adc0 {
+	#address-cells = <1>;
+	#size-cells = <0>;
+	nchannels = <3>;
+	ref-internal-mv = <1800>;
+	status = "okay";
+
+	channel@0 {
+		reg = <0>;
+		zephyr,gain = "ADC_GAIN_1";
+		zephyr,reference = "ADC_REF_INTERNAL";
+		zephyr,acquisition-time = <ADC_ACQ_TIME_DEFAULT>;
+		zephyr,resolution = <12>;
+	};
+
+	channel@1 {
+		reg = <1>;
+		zephyr,gain = "ADC_GAIN_1";
+		zephyr,reference = "ADC_REF_INTERNAL";
+		zephyr,acquisition-time = <ADC_ACQ_TIME_DEFAULT>;
+		zephyr,resolution = <12>;
+	};
+
+	channel@2 {
+		reg = <2>;
+		zephyr,gain = "ADC_GAIN_1";
+		zephyr,reference = "ADC_REF_INTERNAL";
+		zephyr,acquisition-time = <ADC_ACQ_TIME_DEFAULT>;
+		zephyr,resolution = <12>;
+	};
+};

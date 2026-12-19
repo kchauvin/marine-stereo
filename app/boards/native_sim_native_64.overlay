@@ -1,0 +1,2 @@
+/* Reuse the 32-bit native_sim overlay for native_sim/native/64 host builds. */
+#include "native_sim.overlay"

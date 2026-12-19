@@ -1,0 +1,10 @@
+# Copyright 2026 Open Marine Stereo Project
+# SPDX-License-Identifier: Apache-2.0
+
+config MARINE_STEREO_N2K
+	bool "NMEA 2000 transport and Fusion-Link protocol library"
+	default y
+	depends on CAN
+	help
+	  Enables 29-bit NMEA 2000 CAN framing, fast-packet TX/RX reassembly,
+	  ISO 11783 Address Claim / Product Info, and Fusion-Link PGN 126720/130820.

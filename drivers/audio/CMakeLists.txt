@@ -1,0 +1,16 @@
+# Copyright 2026 Open Marine Stereo Project
+# SPDX-License-Identifier: Apache-2.0
+
+zephyr_library()
+
+zephyr_library_sources_ifdef(CONFIG_MARINE_STEREO_TAS6584 tas6584.c)
+zephyr_library_sources_ifdef(CONFIG_MARINE_STEREO_TAS6584_EMUL emul_tas6584.c)
+
+zephyr_library_sources_ifdef(CONFIG_MARINE_STEREO_TEF6686 tef6686.c)
+zephyr_library_sources_ifdef(CONFIG_MARINE_STEREO_TEF6686_EMUL emul_tef6686.c)
+
+zephyr_library_sources_ifdef(CONFIG_MARINE_STEREO_PCM1862 pcm1862.c)
+zephyr_library_sources_ifdef(CONFIG_MARINE_STEREO_PCM1862_EMUL emul_pcm1862.c)
+
+zephyr_library_sources_ifdef(CONFIG_MARINE_STEREO_PCM5102A pcm5102a.c)
+zephyr_library_sources_ifdef(CONFIG_MARINE_STEREO_BM83 bm83.c)
