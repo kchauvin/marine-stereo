@@ -20,3 +20,36 @@ properties:
   warn-gpios:
     type: phandle-array
     description: Open-drain active-low clip/thermal warning GPIO (U12.9 GPIO_1).
+
+  sample-rate:
+    type: int
+    default: 48000
+    enum:
+      - 44100
+      - 48000
+      - 96000
+    description: Serial audio port sample rate in Hz.
+
+  audio-format:
+    type: string
+    default: "dsp-tdm"
+    enum:
+      - "i2s"
+      - "left-j"
+      - "dsp-tdm"
+    description: Serial audio port input format.
+
+  volume-max-reg:
+    type: int
+    default: 207
+    description: Raw hardware volume register ceiling mapped to Fusion-Link step 24 (0xCF = 0 dB).
+
+  zone0-channels:
+    type: array
+    default: [0, 1]
+    description: Amplifier channel indices (0..3) assigned to Zone 0 (Helm).
+
+  zone1-channels:
+    type: array
+    default: [2, 3]
+    description: Amplifier channel indices (0..3) assigned to Zone 1 (Cabin).

@@ -20,23 +20,39 @@
 
 LOG_MODULE_REGISTER(tas6584, CONFIG_LOG_DEFAULT_LEVEL);
 
+static const uint8_t tas6584_rate_lut[] = {
+	TAS6584_SAP_RATE_44100,
+	TAS6584_SAP_RATE_48000,
+	TAS6584_SAP_RATE_96000,
+};
+
+static const uint8_t tas6584_fmt_lut[] = {
+	TAS6584_SAP_FMT_I2S,
+	TAS6584_SAP_FMT_LEFTJ,
+	TAS6584_SAP_FMT_DSP_TDM,
+};
+
 struct tas6584_config {
 	struct i2c_dt_spec i2c;
 	struct gpio_dt_spec pd_gpio;
 	struct gpio_dt_spec fault_gpio;
 	struct gpio_dt_spec warn_gpio;
+	uint8_t rate_idx;
+	uint8_t fmt_idx;
+	uint8_t vol_max_reg;
+	uint8_t zone_ch[TAS6584_NUM_ZONES][2];
 };
 
-static uint8_t tas6584_scale_volume(uint8_t vol_0_24)
+static uint8_t tas6584_scale_volume(const struct tas6584_config *cfg, uint8_t vol_0_24)
 {
 	if (vol_0_24 == 0U) {
 		return 0x00U;
 	}
 	if (vol_0_24 >= TAS6584_VOLUME_MAX) {
-		return TAS6584_VOL_0DB_REG;
+		return cfg->vol_max_reg;
 	}
-	/* Map 1..24 Fusion-Link steps smoothly up to 0 dB (0xCF) */
-	return (uint8_t)(((uint32_t)vol_0_24 * TAS6584_VOL_0DB_REG) / TAS6584_VOLUME_MAX);
+	/* Map 1..24 Fusion-Link steps smoothly up to DT volume-max-reg ceiling */
+	return (uint8_t)(((uint32_t)vol_0_24 * cfg->vol_max_reg) / TAS6584_VOLUME_MAX);
 }
 
 int tas6584_set_power(const struct device *dev, bool on)
@@ -59,8 +75,6 @@ int tas6584_set_power(const struct device *dev, bool on)
 int tas6584_set_zone_volume(const struct device *dev, uint8_t zone, uint8_t vol_0_24)
 {
 	const struct tas6584_config *cfg = dev->config;
-	uint8_t reg_l;
-	uint8_t reg_r;
 	uint8_t hw_vol;
 	int ret;
 
@@ -71,22 +85,21 @@ int tas6584_set_zone_volume(const struct device *dev, uint8_t zone, uint8_t vol_
 		vol_0_24 = TAS6584_VOLUME_MAX;
 	}
 
-	hw_vol = tas6584_scale_volume(vol_0_24);
-	if (zone == 0U) {
-		/* Zone 0 (Helm): CH1 + CH2 */
-		reg_l = TAS6584_REG_CH1_VOL_CTRL;
-		reg_r = TAS6584_REG_CH2_VOL_CTRL;
-	} else {
-		/* Zone 1 (Cabin): CH3 + CH4 */
-		reg_l = TAS6584_REG_CH3_VOL_CTRL;
-		reg_r = TAS6584_REG_CH4_VOL_CTRL;
-	}
+	hw_vol = tas6584_scale_volume(cfg, vol_0_24);
+	for (int i = 0; i < 2; i++) {
+		uint8_t ch = cfg->zone_ch[zone][i];
 
-	ret = i2c_reg_write_byte_dt(&cfg->i2c, reg_l, hw_vol);
-	if (ret < 0) {
-		return ret;
+		if (ch >= 4U) {
+			return -EINVAL;
+		}
+		ret = i2c_reg_write_byte_dt(&cfg->i2c,
+					    (uint8_t)(TAS6584_REG_CH1_VOL_CTRL + ch),
+					    hw_vol);
+		if (ret < 0) {
+			return ret;
+		}
 	}
-	return i2c_reg_write_byte_dt(&cfg->i2c, reg_r, hw_vol);
+	return 0;
 }
 
 int tas6584_set_mute(const struct device *dev, bool muted)
@@ -157,6 +170,7 @@ int tas6584_get_fault_status(const struct device *dev, uint8_t *fault_mask)
 static int tas6584_init(const struct device *dev)
 {
 	const struct tas6584_config *cfg = dev->config;
+	uint8_t sap_ctrl = tas6584_rate_lut[cfg->rate_idx] | tas6584_fmt_lut[cfg->fmt_idx];
 	int ret;
 
 	if (!i2c_is_ready_dt(&cfg->i2c)) {
@@ -184,9 +198,8 @@ static int tas6584_init(const struct device *dev)
 		return ret;
 	}
 
-	/* Configure Serial Audio Port: 48 kHz DSP/TDM input */
-	ret = i2c_reg_write_byte_dt(&cfg->i2c, TAS6584_REG_SAP_CTRL,
-				    TAS6584_SAP_RATE_48000 | TAS6584_SAP_FMT_DSP_TDM);
+	/* Configure Serial Audio Port from devicetree */
+	ret = i2c_reg_write_byte_dt(&cfg->i2c, TAS6584_REG_SAP_CTRL, sap_ctrl);
 	if (ret < 0) {
 		return ret;
 	}
@@ -202,20 +215,31 @@ static int tas6584_init(const struct device *dev)
 		return ret;
 	}
 
-	LOG_INF("TAS6584-Q1 ready at I2C 0x%02x (48 kHz TDM, all channels muted)",
-		cfg->i2c.addr);
+	LOG_INF("TAS6584-Q1 ready at I2C 0x%02x (sap=0x%02x vmax=0x%02x z0=[%u,%u] z1=[%u,%u])",
+		cfg->i2c.addr, sap_ctrl, cfg->vol_max_reg,
+		cfg->zone_ch[0][0], cfg->zone_ch[0][1],
+		cfg->zone_ch[1][0], cfg->zone_ch[1][1]);
 	return 0;
 }
 
-#define TAS6584_INIT(inst)                                                      \
-	static const struct tas6584_config tas6584_cfg_##inst = {               \
-		.i2c = I2C_DT_SPEC_INST_GET(inst),                              \
-		.pd_gpio = GPIO_DT_SPEC_INST_GET_OR(inst, pd_gpios, {0}),       \
-		.fault_gpio = GPIO_DT_SPEC_INST_GET_OR(inst, fault_gpios, {0}), \
-		.warn_gpio = GPIO_DT_SPEC_INST_GET_OR(inst, warn_gpios, {0}),   \
-	};                                                                      \
-	DEVICE_DT_INST_DEFINE(inst, tas6584_init, NULL, NULL,                   \
-			      &tas6584_cfg_##inst, POST_KERNEL,                 \
+#define TAS6584_INIT(inst)                                                         \
+	static const struct tas6584_config tas6584_cfg_##inst = {                  \
+		.i2c = I2C_DT_SPEC_INST_GET(inst),                                 \
+		.pd_gpio = GPIO_DT_SPEC_INST_GET_OR(inst, pd_gpios, {0}),          \
+		.fault_gpio = GPIO_DT_SPEC_INST_GET_OR(inst, fault_gpios, {0}),    \
+		.warn_gpio = GPIO_DT_SPEC_INST_GET_OR(inst, warn_gpios, {0}),      \
+		.rate_idx = DT_INST_ENUM_IDX(inst, sample_rate),                   \
+		.fmt_idx = DT_INST_ENUM_IDX(inst, audio_format),                   \
+		.vol_max_reg = DT_INST_PROP(inst, volume_max_reg),                 \
+		.zone_ch = {                                                       \
+			{ DT_INST_PROP_BY_IDX(inst, zone0_channels, 0),            \
+			  DT_INST_PROP_BY_IDX(inst, zone0_channels, 1) },          \
+			{ DT_INST_PROP_BY_IDX(inst, zone1_channels, 0),            \
+			  DT_INST_PROP_BY_IDX(inst, zone1_channels, 1) },          \
+		},                                                                 \
+	};                                                                         \
+	DEVICE_DT_INST_DEFINE(inst, tas6584_init, NULL, NULL,                      \
+			      &tas6584_cfg_##inst, POST_KERNEL,                    \
 			      CONFIG_I2C_INIT_PRIORITY, NULL);
 
 DT_INST_FOREACH_STATUS_OKAY(TAS6584_INIT)

@@ -83,6 +83,11 @@
 		pd-gpios = <&gpio0 7 GPIO_ACTIVE_LOW>;
 		fault-gpios = <&gpio0 8 GPIO_ACTIVE_LOW>;
 		warn-gpios = <&gpio0 9 GPIO_ACTIVE_LOW>;
+		sample-rate = <48000>;
+		audio-format = "dsp-tdm";
+		volume-max-reg = <0xcf>;
+		zone0-channels = <0 1>;
+		zone1-channels = <2 3>;
 		status = "okay";
 	};
 
