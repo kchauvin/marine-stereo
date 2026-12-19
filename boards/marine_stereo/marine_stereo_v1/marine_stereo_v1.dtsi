@@ -256,6 +256,12 @@
 		compatible = "ti,pcm1862";
 		reg = <0x4a>;
 		int-gpios = <&gpio3 29 GPIO_ACTIVE_LOW>;   /* GPIO_AD_30 */
+		input-mux = "vin1";
+		audio-format = "i2s";
+		word-length = <24>;
+		pga-smooth;
+		pga-zero-cross;
+		auto-clock-detect;
 		status = "okay";
 	};
 
