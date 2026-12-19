@@ -109,6 +109,9 @@
 		reset-gpios = <&gpio0 12 GPIO_ACTIVE_LOW>;
 		mfb-gpios = <&gpio0 13 GPIO_ACTIVE_HIGH>;
 		status-gpios = <&gpio0 14 GPIO_ACTIVE_LOW>;
+		device-index = <0>;
+		rx-poll-ms = <20>;
+		rx-init-delay-ms = <50>;
 		status = "okay";
 	};
 };

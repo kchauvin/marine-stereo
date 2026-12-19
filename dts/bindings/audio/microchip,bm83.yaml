@@ -21,3 +21,18 @@ properties:
   status-gpios:
     type: phandle-array
     description: Bluetooth connection / audio state indication output (MOD1.49 P0_0).
+
+  device-index:
+    type: int
+    default: 0
+    description: Host-mode target Bluetooth device index used in MMI/AVRCP commands.
+
+  rx-poll-ms:
+    type: int
+    default: 20
+    description: Polling interval in milliseconds when UART interrupt-driven mode is disabled.
+
+  rx-init-delay-ms:
+    type: int
+    default: 50
+    description: Initial RX polling delay in milliseconds after driver initialization.

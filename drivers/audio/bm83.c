@@ -71,6 +71,9 @@ struct bm83_config {
 	struct gpio_dt_spec reset_gpio;
 	struct gpio_dt_spec mfb_gpio;
 	struct gpio_dt_spec status_gpio;
+	uint8_t device_index;
+	uint16_t rx_poll_ms;
+	uint16_t rx_init_delay_ms;
 };
 
 struct bm83_data {
@@ -291,7 +294,7 @@ static void bm83_poll_work_handler(struct k_work *work)
 			bm83_rx_byte(dev, c);
 		}
 	}
-	(void)k_work_schedule(&data->rx_work, K_MSEC(20));
+	(void)k_work_schedule(&data->rx_work, K_MSEC(cfg->rx_poll_ms));
 }
 #endif
 
@@ -334,13 +337,13 @@ int bm83_send_media_cmd(const struct device *dev, enum bm83_media_cmd cmd)
 		return -EINVAL;
 	}
 
-	uint8_t mmi_pkt[3] = { BM83_CMD_MMI_ACTION, 0x00U, mmi_action };
+	uint8_t mmi_pkt[3] = { BM83_CMD_MMI_ACTION, cfg->device_index, mmi_action };
 
 	bm83_send_packet(cfg->uart, mmi_pkt, sizeof(mmi_pkt));
 
 	/* Request updated play status & track metadata via AVRCP vendor-dependent cmds */
-	uint8_t status_pkt[3] = { BM83_CMD_AVC_VENDOR, 0x00U, BM83_AVRCP_GET_PLAY_STATUS };
-	uint8_t attrs_pkt[3] = { BM83_CMD_AVC_VENDOR, 0x00U, BM83_AVRCP_GET_ELEM_ATTRS };
+	uint8_t status_pkt[3] = { BM83_CMD_AVC_VENDOR, cfg->device_index, BM83_AVRCP_GET_PLAY_STATUS };
+	uint8_t attrs_pkt[3] = { BM83_CMD_AVC_VENDOR, cfg->device_index, BM83_AVRCP_GET_ELEM_ATTRS };
 
 	bm83_send_packet(cfg->uart, status_pkt, sizeof(status_pkt));
 	bm83_send_packet(cfg->uart, attrs_pkt, sizeof(attrs_pkt));
@@ -433,12 +436,13 @@ static int bm83_init(const struct device *dev)
 	data->self = dev;
 	k_work_init_delayable(&data->rx_work, bm83_poll_work_handler);
 	if (cfg->uart != NULL && device_is_ready(cfg->uart)) {
-		(void)k_work_schedule(&data->rx_work, K_MSEC(50));
+		(void)k_work_schedule(&data->rx_work, K_MSEC(cfg->rx_init_delay_ms));
 	}
 #endif
 
-	LOG_INF("BM83 Bluetooth audio driver ready on UART %s (IS2083 0xAA binary protocol)",
-		(cfg->uart != NULL) ? cfg->uart->name : "<none>");
+	LOG_INF("BM83 Bluetooth audio driver ready on UART %s (IS2083 0xAA, dev_idx=%u poll=%ums)",
+		(cfg->uart != NULL) ? cfg->uart->name : "<none>",
+		cfg->device_index, cfg->rx_poll_ms);
 	return 0;
 }
 
@@ -449,6 +453,9 @@ static int bm83_init(const struct device *dev)
 		.reset_gpio = GPIO_DT_SPEC_INST_GET_OR(inst, reset_gpios, {0}),   \
 		.mfb_gpio = GPIO_DT_SPEC_INST_GET_OR(inst, mfb_gpios, {0}),       \
 		.status_gpio = GPIO_DT_SPEC_INST_GET_OR(inst, status_gpios, {0}), \
+		.device_index = DT_INST_PROP(inst, device_index),                 \
+		.rx_poll_ms = DT_INST_PROP(inst, rx_poll_ms),                     \
+		.rx_init_delay_ms = DT_INST_PROP(inst, rx_init_delay_ms),         \
 	};                                                                        \
 	DEVICE_DT_INST_DEFINE(inst, bm83_init, NULL, &bm83_data_##inst,           \
 			      &bm83_cfg_##inst, POST_KERNEL,                      \
