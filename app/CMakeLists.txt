@@ -10,4 +10,5 @@ target_sources(app PRIVATE
 	src/stereo_core.c
 	src/hw_monitor.c
 	src/stereo_shell.c
+	src/bringup_shell.c
 )
