@@ -1,0 +1,14 @@
+# Copyright 2026 Open Marine Stereo Project
+# SPDX-License-Identifier: Apache-2.0
+
+tests:
+  marine_stereo.bringup_shell:
+    platform_allow:
+      - native_sim/native/64
+      - native_sim
+    integration_platforms:
+      - native_sim/native/64
+    tags:
+      - shell
+      - bringup
+      - emul
