@@ -88,9 +88,9 @@ Automated in [`.github/workflows/zephyr-ci.yml`](.github/workflows/zephyr-ci.yml
 
 ---
 
-## KiCad 7 Schematics & Orderable PCBA BOM
+## KiCad 10 Schematics & Orderable PCBA BOM
 
-- [**KiCad 7 Project (`hardware/kicad/`)**](hardware/kicad/README.md) — Procedural 7-sheet hierarchical capture ([`marine_stereo_v1.kicad_sch`](hardware/kicad/marine_stereo_v1.kicad_sch)) covering all `289` BGA balls, NMEA 2000 galvanic isolation moat, `4 x 50 W` `SLOA337` output filters, FM/BT/Aux-In, and V2 DSI/Ethernet expansion.
+- [**KiCad 10 Project (`hardware/kicad/`)**](hardware/kicad/README.md) — 7-sheet hierarchical capture ([`marine_stereo_v1.kicad_sch`](hardware/kicad/marine_stereo_v1.kicad_sch)) covering all `289` BGA balls, NMEA 2000 galvanic isolation moat, `4 x 50 W` `SLOA337` output filters, FM/BT/Aux-In, and V2 DSI/Ethernet expansion.
 - **Verified Exports & Checks:**
   - [`hardware/kicad/outputs/marine_stereo_v1_schematics.pdf`](hardware/kicad/outputs/marine_stereo_v1_schematics.pdf) — Vector multi-page schematic PDF (7 sheets)
   - [`hardware/kicad/outputs/marine_stereo_v1.xml`](hardware/kicad/outputs/marine_stereo_v1.xml) — KiCad XML netlist (`0` errors in [`verify_netlist.py`](hardware/kicad/scripts/verify_netlist.py))
