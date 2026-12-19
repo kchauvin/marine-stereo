@@ -1,404 +1,3297 @@
-(kicad_sch (version 20230121) (generator eeschema)
-  (uuid "b0adbb94-8878-5608-9008-8aacd65faa19")
-  (paper "A3")
-  (title_block
-    (title "Open Marine Stereo V1 - System Architecture & Grounding")
-    (date "2026-12-18")
-    (rev "V1 Rev A")
-    (company "Open Marine Stereo Project (Apache-2.0)")
-    (comment 1 "MIMXRT1176CVM8A | TAS6584-Q1 4x50W | NMEA 2000 ISO1042 | Zephyr RTOS")
-  )
-  (lib_symbols
-  (symbol "marine_stereo_lib:C" (pin_numbers hide) (pin_names (offset 0) hide) (in_bom yes) (on_board yes)
-    (property "Reference" "C" (at 0 7.62 0) (effects (font (size 1.27 1.27))))
-    (property "Value" "100nF" (at 0 -7.62 0) (effects (font (size 1.27 1.27))))
-    (property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
-    (property "Datasheet" "~" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
-    (property "Manufacturer" "" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
-    (property "MPN" "" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
-    (property "Description" "" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
-    (property "DNP" "" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
-    (symbol "C_1_0"
-      (polyline (pts (xy -1.778 0.508) (xy 1.778 0.508)) (stroke (width 0.254) (type default)) (fill (type none)))
-      (polyline (pts (xy -1.778 -0.508) (xy 1.778 -0.508)) (stroke (width 0.254) (type default)) (fill (type none)))
-      (polyline (pts (xy 0 2.54) (xy 0 0.508)) (stroke (width 0.254) (type default)) (fill (type none)))
-      (polyline (pts (xy 0 -2.54) (xy 0 -0.508)) (stroke (width 0.254) (type default)) (fill (type none)))
-    )
-    (symbol "C_1_1"
-      (pin passive line (at 0 3.81 270) (length 1.27) (name "1" (effects (font (size 1.016 1.016)))) (number "1" (effects (font (size 1.016 1.016)))))
-      (pin passive line (at 0 -3.81 90) (length 1.27) (name "2" (effects (font (size 1.016 1.016)))) (number "2" (effects (font (size 1.016 1.016)))))
-    )
-  )
-  (symbol "marine_stereo_lib:MountingHole" (pin_names (offset 1.016)) (in_bom yes) (on_board yes)
-    (property "Reference" "H" (at 0 3.81 0) (effects (font (size 1.27 1.27))))
-    (property "Value" "M3" (at 0 -3.81 0) (effects (font (size 1.27 1.27))))
-    (property "Footprint" "MountingHole:MountingHole_3.2mm_M3_Pad_Via" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
-    (property "Datasheet" "~" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
-    (property "Manufacturer" "PCB Fabrication" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
-    (property "MPN" "MH-M3-3.2MM" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
-    (property "Description" "3.2 mm M3 Mounting Pad stitched to CHASSIS_GND (No Component)" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
-    (property "DNP" "" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
-    (symbol "MountingHole_1_0"
-      (rectangle (start -2.54 2.54) (end 2.54 -2.54) (stroke (width 0.254) (type default)) (fill (type none)))
-    )
-    (symbol "MountingHole_1_1"
-      (pin passive line (at -5.08 0 0) (length 2.54) (name "CHASSIS" (effects (font (size 1.016 1.016)))) (number "1" (effects (font (size 1.016 1.016)))))
-    )
-  )
-  (symbol "marine_stereo_lib:PWR_AGND" (power) (pin_numbers hide) (pin_names (offset 0) hide) (in_bom no) (on_board yes)
-    (property "Reference" "#PWR" (at 0 -2.54 0) (effects (font (size 1.27 1.27)) hide))
-    (property "Value" "AGND" (at 0 3.81 0) (effects (font (size 1.27 1.27))))
-    (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
-    (property "Datasheet" "~" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
-    (symbol "PWR_AGND_1_0"
-      (polyline (pts (xy 0 0) (xy 0 -1.27) (xy 1.27 -1.27) (xy 0 -2.54) (xy -1.27 -1.27) (xy 0 -1.27)) (stroke (width 0.254) (type default)) (fill (type outline)))
-    )
-    (symbol "PWR_AGND_1_1"
-      (pin power_in line (at 0 0 270) (length 0) (name "AGND" (effects (font (size 1.016 1.016)))) (number "1" (effects (font (size 1.016 1.016)))))
-    )
-  )
-  (symbol "marine_stereo_lib:PWR_CHASSIS_GND" (power) (pin_numbers hide) (pin_names (offset 0) hide) (in_bom no) (on_board yes)
-    (property "Reference" "#PWR" (at 0 -2.54 0) (effects (font (size 1.27 1.27)) hide))
-    (property "Value" "CHASSIS_GND" (at 0 3.81 0) (effects (font (size 1.27 1.27))))
-    (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
-    (property "Datasheet" "~" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
-    (symbol "PWR_CHASSIS_GND_1_0"
-      (polyline (pts (xy 0 0) (xy 0 -1.27) (xy 1.27 -1.27) (xy 0 -2.54) (xy -1.27 -1.27) (xy 0 -1.27)) (stroke (width 0.254) (type default)) (fill (type outline)))
-    )
-    (symbol "PWR_CHASSIS_GND_1_1"
-      (pin power_in line (at 0 0 270) (length 0) (name "CHASSIS_GND" (effects (font (size 1.016 1.016)))) (number "1" (effects (font (size 1.016 1.016)))))
-    )
-  )
-  (symbol "marine_stereo_lib:PWR_GND" (power) (pin_numbers hide) (pin_names (offset 0) hide) (in_bom no) (on_board yes)
-    (property "Reference" "#PWR" (at 0 -2.54 0) (effects (font (size 1.27 1.27)) hide))
-    (property "Value" "GND" (at 0 3.81 0) (effects (font (size 1.27 1.27))))
-    (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
-    (property "Datasheet" "~" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
-    (symbol "PWR_GND_1_0"
-      (polyline (pts (xy 0 0) (xy 0 -1.27) (xy 1.27 -1.27) (xy 0 -2.54) (xy -1.27 -1.27) (xy 0 -1.27)) (stroke (width 0.254) (type default)) (fill (type outline)))
-    )
-    (symbol "PWR_GND_1_1"
-      (pin power_in line (at 0 0 270) (length 0) (name "GND" (effects (font (size 1.016 1.016)))) (number "1" (effects (font (size 1.016 1.016)))))
-    )
-  )
-  (symbol "marine_stereo_lib:PWR_PGND" (power) (pin_numbers hide) (pin_names (offset 0) hide) (in_bom no) (on_board yes)
-    (property "Reference" "#PWR" (at 0 -2.54 0) (effects (font (size 1.27 1.27)) hide))
-    (property "Value" "PGND" (at 0 3.81 0) (effects (font (size 1.27 1.27))))
-    (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
-    (property "Datasheet" "~" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
-    (symbol "PWR_PGND_1_0"
-      (polyline (pts (xy 0 0) (xy 0 -1.27) (xy 1.27 -1.27) (xy 0 -2.54) (xy -1.27 -1.27) (xy 0 -1.27)) (stroke (width 0.254) (type default)) (fill (type outline)))
-    )
-    (symbol "PWR_PGND_1_1"
-      (pin power_in line (at 0 0 270) (length 0) (name "PGND" (effects (font (size 1.016 1.016)))) (number "1" (effects (font (size 1.016 1.016)))))
-    )
-  )
-  (symbol "marine_stereo_lib:R" (pin_numbers hide) (pin_names (offset 0) hide) (in_bom yes) (on_board yes)
-    (property "Reference" "R" (at 0 7.62 0) (effects (font (size 1.27 1.27))))
-    (property "Value" "10k" (at 0 -7.62 0) (effects (font (size 1.27 1.27))))
-    (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
-    (property "Datasheet" "~" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
-    (property "Manufacturer" "" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
-    (property "MPN" "" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
-    (property "Description" "" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
-    (property "DNP" "" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
-    (symbol "R_1_0"
-      (rectangle (start -1.016 2.54) (end 1.016 -2.54) (stroke (width 0.254) (type default)) (fill (type none)))
-    )
-    (symbol "R_1_1"
-      (pin passive line (at 0 3.81 270) (length 1.27) (name "1" (effects (font (size 1.016 1.016)))) (number "1" (effects (font (size 1.016 1.016)))))
-      (pin passive line (at 0 -3.81 90) (length 1.27) (name "2" (effects (font (size 1.016 1.016)))) (number "2" (effects (font (size 1.016 1.016)))))
-    )
-  )
-  )
-  (text "OPEN MARINE STEREO V1 — HIERARCHICAL SYSTEM ARCHITECTURE (REV A)" (at 20 18 0) (effects (font (size 2.5 2.5) bold) (justify left)) (uuid "05b542df-0a6e-523d-9f6a-2aa5be801362"))
-  (text "MCU: MIMXRT1176CVM8A | AMP: TAS6584-Q1 4x50W | CAN: ISO1042 NMEA 2000 | ZERO SDRAM | QSPI XIP" (at 20 24 0) (effects (font (size 1.4 1.4)) (justify left)) (uuid "2a6bdb97-fb4f-5a73-b396-6cd16e759a66"))
-  (sheet (at 25 36) (size 110 62) (fields_autoplaced)
-    (stroke (width 0.254) (type solid)) (fill (color 245 248 252 0.8))
-    (uuid "aba8b1c7-9f0b-5d0d-9c08-50a88a91d1de")
-    (property "Sheet name" "01 Power & Surge Protection" (at 25 34.5 0) (effects (font (size 1.524 1.524) bold) (justify left bottom)))
-    (property "Sheet file" "01_Power_Protection.kicad_sch" (at 25 99.8 0) (effects (font (size 1.27 1.27)) (justify left top)))
-    (instances (project "marine_stereo_v1" (path "/b0adbb94-8878-5608-9008-8aacd65faa19" (page "2"))))
-  )
-  (text "J1 [J_PWR_INT] | CMC1 + 5.0SMDJ36A | U6 LM74800 + Q1/Q2 | " (at 27 50 0) (effects (font (size 1.15 1.15)) (justify left)) (uuid "8a886263-3d7e-5f6d-b0c3-1c0139c0bedf"))
-  (text "U7 TLV840 /HW_MUTE | U8..U11 Power Rails" (at 27 55 0) (effects (font (size 1.15 1.15)) (justify left)) (uuid "18762dd0-266b-5198-9283-a448bf99e2a1"))
-  (sheet (at 150 36) (size 110 62) (fields_autoplaced)
-    (stroke (width 0.254) (type solid)) (fill (color 245 248 252 0.8))
-    (uuid "1109944d-d266-5f20-94aa-2af9c1994abc")
-    (property "Sheet name" "02 MCU, Memory & Debug" (at 150 34.5 0) (effects (font (size 1.524 1.524) bold) (justify left bottom)))
-    (property "Sheet file" "02_MCU_Memory_Debug.kicad_sch" (at 150 99.8 0) (effects (font (size 1.27 1.27)) (justify left top)))
-    (instances (project "marine_stereo_v1" (path "/b0adbb94-8878-5608-9008-8aacd65faa19" (page "3"))))
-  )
-  (text "U1 MIMXRT1176CVM8A (289 balls) | U2 IS25LP128F QSPI NOR | " (at 152 50 0) (effects (font (size 1.15 1.15)) (justify left)) (uuid "ae5d4293-ca1d-585b-bc40-89272be7ced7"))
-  (text "U3 FM24CL16B FRAM | J6..J9 SWD/USB-C" (at 152 55 0) (effects (font (size 1.15 1.15)) (justify left)) (uuid "8594c872-7aff-5b10-8308-05a92ee37f98"))
-  (sheet (at 275 36) (size 110 62) (fields_autoplaced)
-    (stroke (width 0.254) (type solid)) (fill (color 245 248 252 0.8))
-    (uuid "65a24d0a-065a-516f-bf57-6e7208953b70")
-    (property "Sheet name" "03 NMEA 2000 Isolated CAN" (at 275 34.5 0) (effects (font (size 1.524 1.524) bold) (justify left bottom)))
-    (property "Sheet file" "03_NMEA2000_Isolated_CAN.kicad_sch" (at 275 99.8 0) (effects (font (size 1.27 1.27)) (justify left top)))
-    (instances (project "marine_stereo_v1" (path "/b0adbb94-8878-5608-9008-8aacd65faa19" (page "4"))))
-  )
-  (text "Galvanically Isolated Island (>2.5 mm moat) | U5 TPS7A1650" (at 277 50 0) (effects (font (size 1.15 1.15)) (justify left)) (uuid "afa2e7fb-8719-567e-ad71-70ab6d87ed57"))
-  (text " | U4 ISO1042 | L20 ACT45B | J4 [J_N2K]" (at 277 55 0) (effects (font (size 1.15 1.15)) (justify left)) (uuid "bac80fe3-ea02-5102-91f6-6a5ecbbbc917"))
-  (sheet (at 25 116) (size 110 62) (fields_autoplaced)
-    (stroke (width 0.254) (type solid)) (fill (color 245 248 252 0.8))
-    (uuid "903fcf42-60f5-5d04-97b2-d53892c039f8")
-    (property "Sheet name" "04 Class-D Amp & Pre-Out DAC" (at 25 114.5 0) (effects (font (size 1.524 1.524) bold) (justify left bottom)))
-    (property "Sheet file" "04_ClassD_Amp_PreOut.kicad_sch" (at 25 179.8 0) (effects (font (size 1.27 1.27)) (justify left top)))
-    (instances (project "marine_stereo_v1" (path "/b0adbb94-8878-5608-9008-8aacd65faa19" (page "5"))))
-  )
-  (text "U12 TAS6584QPHDRQ1 4x50W + SLOA337 4th-Order LC (L3..L18) " (at 27 130 0) (effects (font (size 1.15 1.15)) (justify left)) (uuid "979061e3-a516-5dff-b4b9-c3a7c6734c19"))
-  (text "| J2 [J_SPK_INT] | U13 PCM5102A Pre-Out" (at 27 135 0) (effects (font (size 1.15 1.15)) (justify left)) (uuid "37dfb570-b9d1-5ef5-b171-b04fd9cbf42b"))
-  (sheet (at 150 116) (size 110 62) (fields_autoplaced)
-    (stroke (width 0.254) (type solid)) (fill (color 245 248 252 0.8))
-    (uuid "19105d56-d324-556b-9c55-e48885760a32")
-    (property "Sheet name" "05 FM Tuner, BT & Aux-In ADC" (at 150 114.5 0) (effects (font (size 1.524 1.524) bold) (justify left bottom)))
-    (property "Sheet file" "05_Radio_BT_AuxIn.kicad_sch" (at 150 179.8 0) (effects (font (size 1.27 1.27)) (justify left top)))
-    (instances (project "marine_stereo_v1" (path "/b0adbb94-8878-5608-9008-8aacd65faa19" (page "6"))))
-  )
-  (text "J5 [J_FM] + U15 TEF6686 (9.216MHz Y3) | MOD1 BM83SM1 | J3 " (at 152 130 0) (effects (font (size 1.15 1.15)) (justify left)) (uuid "8519a96b-ab1b-54b3-b768-939224ce103a"))
-  (text "[J_AUX_INT] + U17 OPA1678 + U14 PCM1862" (at 152 135 0) (effects (font (size 1.15 1.15)) (justify left)) (uuid "c9400e7c-628e-593a-bdd3-2af6d1c53d2a"))
-  (sheet (at 275 116) (size 110 62) (fields_autoplaced)
-    (stroke (width 0.254) (type solid)) (fill (color 245 248 252 0.8))
-    (uuid "77abf1e9-ccf9-5c6d-8017-5370af583182")
-    (property "Sheet name" "06 DNP Ethernet, V2 DSI & UI" (at 275 114.5 0) (effects (font (size 1.524 1.524) bold) (justify left bottom)))
-    (property "Sheet file" "06_Ethernet_DSI_UI.kicad_sch" (at 275 179.8 0) (effects (font (size 1.27 1.27)) (justify left top)))
-    (instances (project "marine_stereo_v1" (path "/b0adbb94-8878-5608-9008-8aacd65faa19" (page "7"))))
-  )
-  (text "U16 DP83825I + J13 [J_ETH] (V1 DNP) | Populated BT_CFG08.." (at 277 130 0) (effects (font (size 1.15 1.15)) (justify left)) (uuid "d01fa677-ade2-5aec-b70c-8856655776d1"))
-  (text "11 PDs | J10 [J_DSI], J11 [J_DSI_PWR], J12 [J_UI]" (at 277 135 0) (effects (font (size 1.15 1.15)) (justify left)) (uuid "194fabb9-39b9-5fbd-96ae-a3d6729845ef"))
-  (polyline (pts (xy 25 195) (xy 385 195) (xy 385 275) (xy 25 275) (xy 25 195)) (stroke (width 0.254) (type dash)) (fill (type none)) (uuid "2a1cbed2-6799-52cc-b087-3fbe9fb5d92f"))
-  (text "GROUND DOMAIN ARCHITECTURE & CHASSIS MOUNTING HOLES (HAMMOND 1550Z120FBK)" (at 28 202 0) (effects (font (size 1.6 1.6) bold) (justify left)) (uuid "54cfefcd-9333-5f4c-ae2c-e531809406fe"))
-  (text "Star-Tie PGND<->GND & AGND<->GND via 0R 0805 bridges; CHASSIS_GND via 10nF 2kV || 1M; GND_ISO STRICTLY FLOATING" (at 28 207 0) (effects (font (size 1.2 1.2)) (justify left)) (uuid "85e24d41-3404-51a0-b117-17e8c5599bd2"))
-  (symbol (lib_id "marine_stereo_lib:R") (at 60 232 0) (unit 1) (in_bom yes) (on_board yes) (dnp no)
-    (uuid "340f4a56-727b-543a-a5c1-34a31084655a")
-    (property "Reference" "R1" (at 63.81 231 0) (effects (font (size 1.143 1.143))))
-    (property "Value" "0R" (at 63.81 233 0) (effects (font (size 1.143 1.143))))
-    (property "Footprint" "Resistor_SMD:R_0805_2012Metric" (at 60 232 0) (effects (font (size 1.016 1.016)) hide))
-    (property "Datasheet" "~" (at 60 232 0) (effects (font (size 1.016 1.016)) hide))
-    (property "Manufacturer" "Yageo" (at 60 232 0) (effects (font (size 1.016 1.016)) hide))
-    (property "MPN" "RC0805JR-070RL" (at 60 232 0) (effects (font (size 1.016 1.016)) hide))
-    (property "Description" "Star Ground Tie PGND to Digital GND (Single Point)" (at 60 232 0) (effects (font (size 1.016 1.016)) hide))
-    (property "DNP" "" (at 60 232 0) (effects (font (size 1.016 1.016)) hide))
-    (pin "1" (uuid "fbf768d7-5280-508f-801f-6b18fc7c401c"))
-    (pin "2" (uuid "a88eefe5-b846-50a3-8fd1-5b830c44e9e8"))
-    (instances (project "marine_stereo_v1" (path "/b0adbb94-8878-5608-9008-8aacd65faa19" (reference "R1") (unit 1))))
-  )
-  (wire (pts (xy 60 228.19) (xy 60 225.65)) (stroke (width 0) (type default)) (uuid "22d68a5c-a9a7-50fa-9d7c-7c249b614526"))
-  (symbol (lib_id "marine_stereo_lib:PWR_PGND") (at 60 225.65 180) (unit 1) (in_bom no) (on_board yes) (dnp no)
-    (uuid "3675f48e-e339-57c9-886a-09e08bfdddf3")
-    (property "Reference" "#PWR0101" (at 60 223.11 0) (effects (font (size 1.27 1.27)) hide))
-    (property "Value" "PGND" (at 60 230.15 0) (effects (font (size 1.016 1.016))))
-    (property "Footprint" "" (at 60 225.65 0) (effects (font (size 1.27 1.27)) hide))
-    (property "Datasheet" "" (at 60 225.65 0) (effects (font (size 1.27 1.27)) hide))
-    (pin "1" (uuid "b7f8b7ca-26e1-58de-adab-d8deef7c8441"))
-    (instances (project "marine_stereo_v1" (path "/b0adbb94-8878-5608-9008-8aacd65faa19" (reference "#PWR0101") (unit 1))))
-  )
-  (wire (pts (xy 60 235.81) (xy 60 238.35)) (stroke (width 0) (type default)) (uuid "6b508162-ac85-5f83-82ee-299d0f5fa762"))
-  (symbol (lib_id "marine_stereo_lib:PWR_GND") (at 60 238.35 0) (unit 1) (in_bom no) (on_board yes) (dnp no)
-    (uuid "2462b699-56e3-5381-a5ef-96747d4e61d0")
-    (property "Reference" "#PWR0102" (at 60 235.81 0) (effects (font (size 1.27 1.27)) hide))
-    (property "Value" "GND" (at 60 242.85 0) (effects (font (size 1.016 1.016))))
-    (property "Footprint" "" (at 60 238.35 0) (effects (font (size 1.27 1.27)) hide))
-    (property "Datasheet" "" (at 60 238.35 0) (effects (font (size 1.27 1.27)) hide))
-    (pin "1" (uuid "102ccafa-15d5-5de8-b20d-00a6a1fb403d"))
-    (instances (project "marine_stereo_v1" (path "/b0adbb94-8878-5608-9008-8aacd65faa19" (reference "#PWR0102") (unit 1))))
-  )
-  (symbol (lib_id "marine_stereo_lib:R") (at 105 232 0) (unit 1) (in_bom yes) (on_board yes) (dnp no)
-    (uuid "c68a7e6e-2915-50e7-937b-7c9c85d764ab")
-    (property "Reference" "R2" (at 108.81 231 0) (effects (font (size 1.143 1.143))))
-    (property "Value" "0R" (at 108.81 233 0) (effects (font (size 1.143 1.143))))
-    (property "Footprint" "Resistor_SMD:R_0805_2012Metric" (at 105 232 0) (effects (font (size 1.016 1.016)) hide))
-    (property "Datasheet" "~" (at 105 232 0) (effects (font (size 1.016 1.016)) hide))
-    (property "Manufacturer" "Yageo" (at 105 232 0) (effects (font (size 1.016 1.016)) hide))
-    (property "MPN" "RC0805JR-070RL" (at 105 232 0) (effects (font (size 1.016 1.016)) hide))
-    (property "Description" "Star Ground Tie AGND to Digital GND (Single Point)" (at 105 232 0) (effects (font (size 1.016 1.016)) hide))
-    (property "DNP" "" (at 105 232 0) (effects (font (size 1.016 1.016)) hide))
-    (pin "1" (uuid "aef8c56b-9ca6-5c51-9828-01ab8ba1b476"))
-    (pin "2" (uuid "1ed70db3-fc76-5e62-8dfd-2709af7282fc"))
-    (instances (project "marine_stereo_v1" (path "/b0adbb94-8878-5608-9008-8aacd65faa19" (reference "R2") (unit 1))))
-  )
-  (wire (pts (xy 105 228.19) (xy 105 225.65)) (stroke (width 0) (type default)) (uuid "33be63bd-4cae-5add-b1fd-4a51e364b369"))
-  (symbol (lib_id "marine_stereo_lib:PWR_AGND") (at 105 225.65 180) (unit 1) (in_bom no) (on_board yes) (dnp no)
-    (uuid "058b725c-5f4f-567c-af3e-e4d73c23d35b")
-    (property "Reference" "#PWR0103" (at 105 223.11 0) (effects (font (size 1.27 1.27)) hide))
-    (property "Value" "AGND" (at 105 230.15 0) (effects (font (size 1.016 1.016))))
-    (property "Footprint" "" (at 105 225.65 0) (effects (font (size 1.27 1.27)) hide))
-    (property "Datasheet" "" (at 105 225.65 0) (effects (font (size 1.27 1.27)) hide))
-    (pin "1" (uuid "0756ad9b-2095-5e23-a933-7b4acf9dc219"))
-    (instances (project "marine_stereo_v1" (path "/b0adbb94-8878-5608-9008-8aacd65faa19" (reference "#PWR0103") (unit 1))))
-  )
-  (wire (pts (xy 105 235.81) (xy 105 238.35)) (stroke (width 0) (type default)) (uuid "b8392fba-c58f-5917-960e-a952baeb617a"))
-  (symbol (lib_id "marine_stereo_lib:PWR_GND") (at 105 238.35 0) (unit 1) (in_bom no) (on_board yes) (dnp no)
-    (uuid "f33dbedf-befe-5540-8195-07d058291400")
-    (property "Reference" "#PWR0104" (at 105 235.81 0) (effects (font (size 1.27 1.27)) hide))
-    (property "Value" "GND" (at 105 242.85 0) (effects (font (size 1.016 1.016))))
-    (property "Footprint" "" (at 105 238.35 0) (effects (font (size 1.27 1.27)) hide))
-    (property "Datasheet" "" (at 105 238.35 0) (effects (font (size 1.27 1.27)) hide))
-    (pin "1" (uuid "7d843eec-b273-5100-be72-b9d691de19af"))
-    (instances (project "marine_stereo_v1" (path "/b0adbb94-8878-5608-9008-8aacd65faa19" (reference "#PWR0104") (unit 1))))
-  )
-  (symbol (lib_id "marine_stereo_lib:C") (at 155 232 0) (unit 1) (in_bom yes) (on_board yes) (dnp no)
-    (uuid "8389d0d0-ceb1-5fdc-93fb-b0d32f0840de")
-    (property "Reference" "C1" (at 158.81 231 0) (effects (font (size 1.143 1.143))))
-    (property "Value" "10nF 2kV" (at 158.81 233 0) (effects (font (size 1.143 1.143))))
-    (property "Footprint" "Capacitor_SMD:C_1206_3216Metric" (at 155 232 0) (effects (font (size 1.016 1.016)) hide))
-    (property "Datasheet" "~" (at 155 232 0) (effects (font (size 1.016 1.016)) hide))
-    (property "Manufacturer" "KEMET" (at 155 232 0) (effects (font (size 1.016 1.016)) hide))
-    (property "MPN" "C1206C103KGRAC7800" (at 155 232 0) (effects (font (size 1.016 1.016)) hide))
-    (property "Description" "10 nF 2 kV X7R Shield-to-Chassis Isolation Cap" (at 155 232 0) (effects (font (size 1.016 1.016)) hide))
-    (property "DNP" "" (at 155 232 0) (effects (font (size 1.016 1.016)) hide))
-    (pin "1" (uuid "31f79cf1-ece5-5d33-85a0-901ca1432184"))
-    (pin "2" (uuid "482e2df0-26ca-5556-84aa-dea351329508"))
-    (instances (project "marine_stereo_v1" (path "/b0adbb94-8878-5608-9008-8aacd65faa19" (reference "C1") (unit 1))))
-  )
-  (wire (pts (xy 155 228.19) (xy 155 225.65)) (stroke (width 0) (type default)) (uuid "7b5e4be4-6389-5ba6-bc38-fc4321f284af"))
-  (symbol (lib_id "marine_stereo_lib:PWR_GND") (at 155 225.65 180) (unit 1) (in_bom no) (on_board yes) (dnp no)
-    (uuid "13b0e883-2446-53f6-9d23-a705eb3655ba")
-    (property "Reference" "#PWR0105" (at 155 223.11 0) (effects (font (size 1.27 1.27)) hide))
-    (property "Value" "GND" (at 155 230.15 0) (effects (font (size 1.016 1.016))))
-    (property "Footprint" "" (at 155 225.65 0) (effects (font (size 1.27 1.27)) hide))
-    (property "Datasheet" "" (at 155 225.65 0) (effects (font (size 1.27 1.27)) hide))
-    (pin "1" (uuid "df82ec43-c467-5a8e-83f3-6213fb5e35f7"))
-    (instances (project "marine_stereo_v1" (path "/b0adbb94-8878-5608-9008-8aacd65faa19" (reference "#PWR0105") (unit 1))))
-  )
-  (wire (pts (xy 155 235.81) (xy 155 238.35)) (stroke (width 0) (type default)) (uuid "f01784ab-ba96-5f6e-8ab0-024bb26839fa"))
-  (symbol (lib_id "marine_stereo_lib:PWR_CHASSIS_GND") (at 155 238.35 0) (unit 1) (in_bom no) (on_board yes) (dnp no)
-    (uuid "3e2fe5db-a294-570e-9d70-5e99a9096a5e")
-    (property "Reference" "#PWR0106" (at 155 235.81 0) (effects (font (size 1.27 1.27)) hide))
-    (property "Value" "CHASSIS_GND" (at 155 242.85 0) (effects (font (size 1.016 1.016))))
-    (property "Footprint" "" (at 155 238.35 0) (effects (font (size 1.27 1.27)) hide))
-    (property "Datasheet" "" (at 155 238.35 0) (effects (font (size 1.27 1.27)) hide))
-    (pin "1" (uuid "1957cc6d-42d2-5474-a7ea-9962d591c00f"))
-    (instances (project "marine_stereo_v1" (path "/b0adbb94-8878-5608-9008-8aacd65faa19" (reference "#PWR0106") (unit 1))))
-  )
-  (symbol (lib_id "marine_stereo_lib:R") (at 175 232 0) (unit 1) (in_bom yes) (on_board yes) (dnp no)
-    (uuid "af1b1b5c-e40a-5b4f-9d9f-f15e57c5b477")
-    (property "Reference" "R3" (at 178.81 231 0) (effects (font (size 1.143 1.143))))
-    (property "Value" "1M0" (at 178.81 233 0) (effects (font (size 1.143 1.143))))
-    (property "Footprint" "Resistor_SMD:R_1206_3216Metric" (at 175 232 0) (effects (font (size 1.016 1.016)) hide))
-    (property "Datasheet" "~" (at 175 232 0) (effects (font (size 1.016 1.016)) hide))
-    (property "Manufacturer" "Yageo" (at 175 232 0) (effects (font (size 1.016 1.016)) hide))
-    (property "MPN" "RC1206FR-071ML" (at 175 232 0) (effects (font (size 1.016 1.016)) hide))
-    (property "Description" "Chassis ESD Static Bleed Resistor" (at 175 232 0) (effects (font (size 1.016 1.016)) hide))
-    (property "DNP" "" (at 175 232 0) (effects (font (size 1.016 1.016)) hide))
-    (pin "1" (uuid "b19c402a-f6b7-5b3a-a07f-2f5c2430815f"))
-    (pin "2" (uuid "60a6a96c-cdb7-53d6-83fc-82e25a5872e1"))
-    (instances (project "marine_stereo_v1" (path "/b0adbb94-8878-5608-9008-8aacd65faa19" (reference "R3") (unit 1))))
-  )
-  (wire (pts (xy 175 228.19) (xy 175 225.65)) (stroke (width 0) (type default)) (uuid "e3497348-fb1b-5cef-b9a6-3df534e6d996"))
-  (symbol (lib_id "marine_stereo_lib:PWR_GND") (at 175 225.65 180) (unit 1) (in_bom no) (on_board yes) (dnp no)
-    (uuid "5e852518-c9bc-596e-8d83-768d6da1fbea")
-    (property "Reference" "#PWR0107" (at 175 223.11 0) (effects (font (size 1.27 1.27)) hide))
-    (property "Value" "GND" (at 175 230.15 0) (effects (font (size 1.016 1.016))))
-    (property "Footprint" "" (at 175 225.65 0) (effects (font (size 1.27 1.27)) hide))
-    (property "Datasheet" "" (at 175 225.65 0) (effects (font (size 1.27 1.27)) hide))
-    (pin "1" (uuid "10ac1d28-b98b-5ccb-a356-5a902007e176"))
-    (instances (project "marine_stereo_v1" (path "/b0adbb94-8878-5608-9008-8aacd65faa19" (reference "#PWR0107") (unit 1))))
-  )
-  (wire (pts (xy 175 235.81) (xy 175 238.35)) (stroke (width 0) (type default)) (uuid "d177edf2-101e-5f42-a946-2eaef64e048f"))
-  (symbol (lib_id "marine_stereo_lib:PWR_CHASSIS_GND") (at 175 238.35 0) (unit 1) (in_bom no) (on_board yes) (dnp no)
-    (uuid "a23db911-6abf-5770-9bf3-a22a745f1fe7")
-    (property "Reference" "#PWR0108" (at 175 235.81 0) (effects (font (size 1.27 1.27)) hide))
-    (property "Value" "CHASSIS_GND" (at 175 242.85 0) (effects (font (size 1.016 1.016))))
-    (property "Footprint" "" (at 175 238.35 0) (effects (font (size 1.27 1.27)) hide))
-    (property "Datasheet" "" (at 175 238.35 0) (effects (font (size 1.27 1.27)) hide))
-    (pin "1" (uuid "aa228fdb-df34-5981-8b6c-0010000cbd2f"))
-    (instances (project "marine_stereo_v1" (path "/b0adbb94-8878-5608-9008-8aacd65faa19" (reference "#PWR0108") (unit 1))))
-  )
-  (symbol (lib_id "marine_stereo_lib:MountingHole") (at 230 232 0) (unit 1) (in_bom yes) (on_board yes) (dnp no)
-    (uuid "78c978a0-9aff-5d98-ad34-cb155afd3216")
-    (property "Reference" "H1" (at 230 228.19 0) (effects (font (size 1.143 1.143))))
-    (property "Value" "M3_MOUNT_1" (at 230 235.81 0) (effects (font (size 1.143 1.143))))
-    (property "Footprint" "MountingHole:MountingHole_3.2mm_M3_Pad_Via" (at 230 232 0) (effects (font (size 1.016 1.016)) hide))
-    (property "Datasheet" "~" (at 230 232 0) (effects (font (size 1.016 1.016)) hide))
-    (property "Manufacturer" "PCB Fabrication" (at 230 232 0) (effects (font (size 1.016 1.016)) hide))
-    (property "MPN" "MH-M3-3.2MM" (at 230 232 0) (effects (font (size 1.016 1.016)) hide))
-    (property "Description" "3.2 mm M3 Mounting Pad stitched to CHASSIS_GND (No Component)" (at 230 232 0) (effects (font (size 1.016 1.016)) hide))
-    (property "DNP" "" (at 230 232 0) (effects (font (size 1.016 1.016)) hide))
-    (pin "1" (uuid "592195c5-198c-5883-858b-482647cf286a"))
-    (instances (project "marine_stereo_v1" (path "/b0adbb94-8878-5608-9008-8aacd65faa19" (reference "H1") (unit 1))))
-  )
-  (wire (pts (xy 224.92 232) (xy 222.38 232)) (stroke (width 0) (type default)) (uuid "14d9cf8c-1ad7-5a34-b9f5-6d15049af0e4"))
-  (symbol (lib_id "marine_stereo_lib:PWR_CHASSIS_GND") (at 222.38 232 270) (unit 1) (in_bom no) (on_board yes) (dnp no)
-    (uuid "48c27f3a-af97-568a-a8f5-51b6ede0365c")
-    (property "Reference" "#PWR0109" (at 222.38 229.46 0) (effects (font (size 1.27 1.27)) hide))
-    (property "Value" "CHASSIS_GND" (at 222.38 236.5 0) (effects (font (size 1.016 1.016))))
-    (property "Footprint" "" (at 222.38 232 0) (effects (font (size 1.27 1.27)) hide))
-    (property "Datasheet" "" (at 222.38 232 0) (effects (font (size 1.27 1.27)) hide))
-    (pin "1" (uuid "432a7d45-e750-5f7b-ba83-c3a2d544c2b4"))
-    (instances (project "marine_stereo_v1" (path "/b0adbb94-8878-5608-9008-8aacd65faa19" (reference "#PWR0109") (unit 1))))
-  )
-  (symbol (lib_id "marine_stereo_lib:MountingHole") (at 265 232 0) (unit 1) (in_bom yes) (on_board yes) (dnp no)
-    (uuid "3bf4eb81-9e94-5f96-817a-6c69193fbb3d")
-    (property "Reference" "H2" (at 265 228.19 0) (effects (font (size 1.143 1.143))))
-    (property "Value" "M3_MOUNT_2" (at 265 235.81 0) (effects (font (size 1.143 1.143))))
-    (property "Footprint" "MountingHole:MountingHole_3.2mm_M3_Pad_Via" (at 265 232 0) (effects (font (size 1.016 1.016)) hide))
-    (property "Datasheet" "~" (at 265 232 0) (effects (font (size 1.016 1.016)) hide))
-    (property "Manufacturer" "PCB Fabrication" (at 265 232 0) (effects (font (size 1.016 1.016)) hide))
-    (property "MPN" "MH-M3-3.2MM" (at 265 232 0) (effects (font (size 1.016 1.016)) hide))
-    (property "Description" "3.2 mm M3 Mounting Pad stitched to CHASSIS_GND (No Component)" (at 265 232 0) (effects (font (size 1.016 1.016)) hide))
-    (property "DNP" "" (at 265 232 0) (effects (font (size 1.016 1.016)) hide))
-    (pin "1" (uuid "07019b06-9732-56c2-b52a-fcc377d8edf8"))
-    (instances (project "marine_stereo_v1" (path "/b0adbb94-8878-5608-9008-8aacd65faa19" (reference "H2") (unit 1))))
-  )
-  (wire (pts (xy 259.92 232) (xy 257.38 232)) (stroke (width 0) (type default)) (uuid "21ac3a0e-a32b-59fb-8ed8-7a59f013454a"))
-  (symbol (lib_id "marine_stereo_lib:PWR_CHASSIS_GND") (at 257.38 232 270) (unit 1) (in_bom no) (on_board yes) (dnp no)
-    (uuid "ef00c777-d275-5dfd-830a-7b92d2d39fb5")
-    (property "Reference" "#PWR0110" (at 257.38 229.46 0) (effects (font (size 1.27 1.27)) hide))
-    (property "Value" "CHASSIS_GND" (at 257.38 236.5 0) (effects (font (size 1.016 1.016))))
-    (property "Footprint" "" (at 257.38 232 0) (effects (font (size 1.27 1.27)) hide))
-    (property "Datasheet" "" (at 257.38 232 0) (effects (font (size 1.27 1.27)) hide))
-    (pin "1" (uuid "6b7d2af1-5550-5cec-bacf-39ec00818840"))
-    (instances (project "marine_stereo_v1" (path "/b0adbb94-8878-5608-9008-8aacd65faa19" (reference "#PWR0110") (unit 1))))
-  )
-  (symbol (lib_id "marine_stereo_lib:MountingHole") (at 300 232 0) (unit 1) (in_bom yes) (on_board yes) (dnp no)
-    (uuid "54631129-0df9-5625-8c20-9d8ceb8e5945")
-    (property "Reference" "H3" (at 300 228.19 0) (effects (font (size 1.143 1.143))))
-    (property "Value" "M3_MOUNT_3" (at 300 235.81 0) (effects (font (size 1.143 1.143))))
-    (property "Footprint" "MountingHole:MountingHole_3.2mm_M3_Pad_Via" (at 300 232 0) (effects (font (size 1.016 1.016)) hide))
-    (property "Datasheet" "~" (at 300 232 0) (effects (font (size 1.016 1.016)) hide))
-    (property "Manufacturer" "PCB Fabrication" (at 300 232 0) (effects (font (size 1.016 1.016)) hide))
-    (property "MPN" "MH-M3-3.2MM" (at 300 232 0) (effects (font (size 1.016 1.016)) hide))
-    (property "Description" "3.2 mm M3 Mounting Pad stitched to CHASSIS_GND (No Component)" (at 300 232 0) (effects (font (size 1.016 1.016)) hide))
-    (property "DNP" "" (at 300 232 0) (effects (font (size 1.016 1.016)) hide))
-    (pin "1" (uuid "ce215be2-9006-5f1a-a315-65f95a539ee6"))
-    (instances (project "marine_stereo_v1" (path "/b0adbb94-8878-5608-9008-8aacd65faa19" (reference "H3") (unit 1))))
-  )
-  (wire (pts (xy 294.92 232) (xy 292.38 232)) (stroke (width 0) (type default)) (uuid "3c7170a9-0a3a-5df6-aff7-c3677c3df9e3"))
-  (symbol (lib_id "marine_stereo_lib:PWR_CHASSIS_GND") (at 292.38 232 270) (unit 1) (in_bom no) (on_board yes) (dnp no)
-    (uuid "cf8bf141-bdd6-52e5-827e-503967356675")
-    (property "Reference" "#PWR0111" (at 292.38 229.46 0) (effects (font (size 1.27 1.27)) hide))
-    (property "Value" "CHASSIS_GND" (at 292.38 236.5 0) (effects (font (size 1.016 1.016))))
-    (property "Footprint" "" (at 292.38 232 0) (effects (font (size 1.27 1.27)) hide))
-    (property "Datasheet" "" (at 292.38 232 0) (effects (font (size 1.27 1.27)) hide))
-    (pin "1" (uuid "7cc35eb1-1cc5-5ac5-a232-13d837320a6b"))
-    (instances (project "marine_stereo_v1" (path "/b0adbb94-8878-5608-9008-8aacd65faa19" (reference "#PWR0111") (unit 1))))
-  )
-  (symbol (lib_id "marine_stereo_lib:MountingHole") (at 335 232 0) (unit 1) (in_bom yes) (on_board yes) (dnp no)
-    (uuid "537755bd-0963-5b83-9b20-cdbe31230c43")
-    (property "Reference" "H4" (at 335 228.19 0) (effects (font (size 1.143 1.143))))
-    (property "Value" "M3_MOUNT_4" (at 335 235.81 0) (effects (font (size 1.143 1.143))))
-    (property "Footprint" "MountingHole:MountingHole_3.2mm_M3_Pad_Via" (at 335 232 0) (effects (font (size 1.016 1.016)) hide))
-    (property "Datasheet" "~" (at 335 232 0) (effects (font (size 1.016 1.016)) hide))
-    (property "Manufacturer" "PCB Fabrication" (at 335 232 0) (effects (font (size 1.016 1.016)) hide))
-    (property "MPN" "MH-M3-3.2MM" (at 335 232 0) (effects (font (size 1.016 1.016)) hide))
-    (property "Description" "3.2 mm M3 Mounting Pad stitched to CHASSIS_GND (No Component)" (at 335 232 0) (effects (font (size 1.016 1.016)) hide))
-    (property "DNP" "" (at 335 232 0) (effects (font (size 1.016 1.016)) hide))
-    (pin "1" (uuid "12083481-7d5b-5046-98c5-8163508bf34b"))
-    (instances (project "marine_stereo_v1" (path "/b0adbb94-8878-5608-9008-8aacd65faa19" (reference "H4") (unit 1))))
-  )
-  (wire (pts (xy 329.92 232) (xy 327.38 232)) (stroke (width 0) (type default)) (uuid "7f85073e-6160-5e8f-a9b9-46f4d169156a"))
-  (symbol (lib_id "marine_stereo_lib:PWR_CHASSIS_GND") (at 327.38 232 270) (unit 1) (in_bom no) (on_board yes) (dnp no)
-    (uuid "e8a5a97d-ba17-542b-8616-933547aee5a7")
-    (property "Reference" "#PWR0112" (at 327.38 229.46 0) (effects (font (size 1.27 1.27)) hide))
-    (property "Value" "CHASSIS_GND" (at 327.38 236.5 0) (effects (font (size 1.016 1.016))))
-    (property "Footprint" "" (at 327.38 232 0) (effects (font (size 1.27 1.27)) hide))
-    (property "Datasheet" "" (at 327.38 232 0) (effects (font (size 1.27 1.27)) hide))
-    (pin "1" (uuid "823760f7-47bf-5d44-9d3f-d589be1b790e"))
-    (instances (project "marine_stereo_v1" (path "/b0adbb94-8878-5608-9008-8aacd65faa19" (reference "#PWR0112") (unit 1))))
-  )
-  (sheet_instances
-    (path "/" (page "1"))
-  )
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "b0adbb94-8878-5608-9008-8aacd65faa19")
+	(paper "A3")
+	(title_block
+		(title "Open Marine Stereo V1 - System Architecture & Grounding")
+		(date "2026-12-18")
+		(rev "V1 Rev A")
+		(company "Open Marine Stereo Project (Apache-2.0)")
+		(comment 1 "MIMXRT1176CVM8A | TAS6584-Q1 4x50W | NMEA 2000 ISO1042 | Zephyr RTOS")
+	)
+	(lib_symbols
+		(symbol "marine_stereo_lib:C"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "C"
+				(at 0 7.62 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "100nF"
+				(at 0 -7.62 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Manufacturer" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "MPN" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "DNP" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "C_1_0"
+				(polyline
+					(pts
+						(xy -1.778 0.508) (xy 1.778 0.508)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.778 -0.508) (xy 1.778 -0.508)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 2.54) (xy 0 0.508)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 -2.54) (xy 0 -0.508)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "C_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 1.27)
+					(name "1"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 1.27)
+					(name "2"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "marine_stereo_lib:MountingHole"
+			(pin_names
+				(offset 1.016)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "H"
+				(at 0 3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "M3"
+				(at 0 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" "MountingHole:MountingHole_3.2mm_M3_Pad_Via"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "3.2 mm M3 Mounting Pad stitched to CHASSIS_GND (No Component)"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Manufacturer" "PCB Fabrication"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "MPN" "MH-M3-3.2MM"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "DNP" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "MountingHole_1_0"
+				(rectangle
+					(start -2.54 2.54)
+					(end 2.54 -2.54)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "MountingHole_1_1"
+				(pin passive line
+					(at -5.08 0 0)
+					(length 2.54)
+					(name "CHASSIS"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "marine_stereo_lib:PWR_AGND"
+			(power global)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom no)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "#PWR"
+				(at 0 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "AGND"
+				(at 0 3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "PWR_AGND_1_0"
+				(polyline
+					(pts
+						(xy 0 0) (xy 0 -1.27) (xy 1.27 -1.27) (xy 0 -2.54) (xy -1.27 -1.27) (xy 0 -1.27)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+			)
+			(symbol "PWR_AGND_1_1"
+				(pin power_in line
+					(at 0 0 270)
+					(length 0)
+					(name "AGND"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "marine_stereo_lib:PWR_CHASSIS_GND"
+			(power global)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom no)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "#PWR"
+				(at 0 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "CHASSIS_GND"
+				(at 0 3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "PWR_CHASSIS_GND_1_0"
+				(polyline
+					(pts
+						(xy 0 0) (xy 0 -1.27) (xy 1.27 -1.27) (xy 0 -2.54) (xy -1.27 -1.27) (xy 0 -1.27)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+			)
+			(symbol "PWR_CHASSIS_GND_1_1"
+				(pin power_in line
+					(at 0 0 270)
+					(length 0)
+					(name "CHASSIS_GND"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "marine_stereo_lib:PWR_GND"
+			(power global)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom no)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "#PWR"
+				(at 0 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "GND"
+				(at 0 3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "PWR_GND_1_0"
+				(polyline
+					(pts
+						(xy 0 0) (xy 0 -1.27) (xy 1.27 -1.27) (xy 0 -2.54) (xy -1.27 -1.27) (xy 0 -1.27)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+			)
+			(symbol "PWR_GND_1_1"
+				(pin power_in line
+					(at 0 0 270)
+					(length 0)
+					(name "GND"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "marine_stereo_lib:PWR_PGND"
+			(power global)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom no)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "#PWR"
+				(at 0 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "PGND"
+				(at 0 3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "PWR_PGND_1_0"
+				(polyline
+					(pts
+						(xy 0 0) (xy 0 -1.27) (xy 1.27 -1.27) (xy 0 -2.54) (xy -1.27 -1.27) (xy 0 -1.27)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+			)
+			(symbol "PWR_PGND_1_1"
+				(pin power_in line
+					(at 0 0 270)
+					(length 0)
+					(name "PGND"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "marine_stereo_lib:R"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "R"
+				(at 0 7.62 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "10k"
+				(at 0 -7.62 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Manufacturer" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "MPN" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "DNP" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "R_1_0"
+				(rectangle
+					(start -1.016 2.54)
+					(end 1.016 -2.54)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "R_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 1.27)
+					(name "1"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 1.27)
+					(name "2"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.016 1.016)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+	)
+	(polyline
+		(pts
+			(xy 25 195) (xy 385 195) (xy 385 275) (xy 25 275) (xy 25 195)
+		)
+		(stroke
+			(width 0.254)
+			(type dash)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "2a1cbed2-6799-52cc-b087-3fbe9fb5d92f")
+	)
+	(text "OPEN MARINE STEREO V1 — HIERARCHICAL SYSTEM ARCHITECTURE (REV A)"
+		(exclude_from_sim no)
+		(at 20 18 0)
+		(effects
+			(font
+				(size 2.5 2.5)
+				(bold yes)
+			)
+			(justify left)
+		)
+		(uuid "05b542df-0a6e-523d-9f6a-2aa5be801362")
+	)
+	(text "U7 TLV840 /HW_MUTE | U8..U11 Power Rails"
+		(exclude_from_sim no)
+		(at 27 55 0)
+		(effects
+			(font
+				(size 1.15 1.15)
+			)
+			(justify left)
+		)
+		(uuid "18762dd0-266b-5198-9283-a448bf99e2a1")
+	)
+	(text "11 PDs | J10 [J_DSI], J11 [J_DSI_PWR], J12 [J_UI]"
+		(exclude_from_sim no)
+		(at 277 135 0)
+		(effects
+			(font
+				(size 1.15 1.15)
+			)
+			(justify left)
+		)
+		(uuid "194fabb9-39b9-5fbd-96ae-a3d6729845ef")
+	)
+	(text "MCU: MIMXRT1176CVM8A | AMP: TAS6584-Q1 4x50W | CAN: ISO1042 NMEA 2000 | ZERO SDRAM | QSPI XIP"
+		(exclude_from_sim no)
+		(at 20 24 0)
+		(effects
+			(font
+				(size 1.4 1.4)
+			)
+			(justify left)
+		)
+		(uuid "2a6bdb97-fb4f-5a73-b396-6cd16e759a66")
+	)
+	(text "| J2 [J_SPK_INT] | U13 PCM5102A Pre-Out"
+		(exclude_from_sim no)
+		(at 27 135 0)
+		(effects
+			(font
+				(size 1.15 1.15)
+			)
+			(justify left)
+		)
+		(uuid "37dfb570-b9d1-5ef5-b171-b04fd9cbf42b")
+	)
+	(text "GROUND DOMAIN ARCHITECTURE & CHASSIS MOUNTING HOLES (HAMMOND 1550Z120FBK)"
+		(exclude_from_sim no)
+		(at 28 202 0)
+		(effects
+			(font
+				(size 1.6 1.6)
+				(bold yes)
+			)
+			(justify left)
+		)
+		(uuid "54cfefcd-9333-5f4c-ae2c-e531809406fe")
+	)
+	(text "J5 [J_FM] + U15 TEF6686 (9.216MHz Y3) | MOD1 BM83SM1 | J3 "
+		(exclude_from_sim no)
+		(at 152 130 0)
+		(effects
+			(font
+				(size 1.15 1.15)
+			)
+			(justify left)
+		)
+		(uuid "8519a96b-ab1b-54b3-b768-939224ce103a")
+	)
+	(text "U3 FM24CL16B FRAM | J6..J9 SWD/USB-C"
+		(exclude_from_sim no)
+		(at 152 55 0)
+		(effects
+			(font
+				(size 1.15 1.15)
+			)
+			(justify left)
+		)
+		(uuid "8594c872-7aff-5b10-8308-05a92ee37f98")
+	)
+	(text "Star-Tie PGND<->GND & AGND<->GND via 0R 0805 bridges; CHASSIS_GND via 10nF 2kV || 1M; GND_ISO STRICTLY FLOATING"
+		(exclude_from_sim no)
+		(at 28 207 0)
+		(effects
+			(font
+				(size 1.2 1.2)
+			)
+			(justify left)
+		)
+		(uuid "85e24d41-3404-51a0-b117-17e8c5599bd2")
+	)
+	(text "J1 [J_PWR_INT] | CMC1 + 5.0SMDJ36A | U6 LM74800 + Q1/Q2 | "
+		(exclude_from_sim no)
+		(at 27 50 0)
+		(effects
+			(font
+				(size 1.15 1.15)
+			)
+			(justify left)
+		)
+		(uuid "8a886263-3d7e-5f6d-b0c3-1c0139c0bedf")
+	)
+	(text "U12 TAS6584QPHDRQ1 4x50W + SLOA337 4th-Order LC (L3..L18) "
+		(exclude_from_sim no)
+		(at 27 130 0)
+		(effects
+			(font
+				(size 1.15 1.15)
+			)
+			(justify left)
+		)
+		(uuid "979061e3-a516-5dff-b4b9-c3a7c6734c19")
+	)
+	(text "U1 MIMXRT1176CVM8A (289 balls) | U2 IS25LP128F QSPI NOR | "
+		(exclude_from_sim no)
+		(at 152 50 0)
+		(effects
+			(font
+				(size 1.15 1.15)
+			)
+			(justify left)
+		)
+		(uuid "ae5d4293-ca1d-585b-bc40-89272be7ced7")
+	)
+	(text "Galvanically Isolated Island (>2.5 mm moat) | U5 TPS7A1650"
+		(exclude_from_sim no)
+		(at 277 50 0)
+		(effects
+			(font
+				(size 1.15 1.15)
+			)
+			(justify left)
+		)
+		(uuid "afa2e7fb-8719-567e-ad71-70ab6d87ed57")
+	)
+	(text " | U4 ISO1042 | L20 ACT45B | J4 [J_N2K]"
+		(exclude_from_sim no)
+		(at 277 55 0)
+		(effects
+			(font
+				(size 1.15 1.15)
+			)
+			(justify left)
+		)
+		(uuid "bac80fe3-ea02-5102-91f6-6a5ecbbbc917")
+	)
+	(text "[J_AUX_INT] + U17 OPA1678 + U14 PCM1862"
+		(exclude_from_sim no)
+		(at 152 135 0)
+		(effects
+			(font
+				(size 1.15 1.15)
+			)
+			(justify left)
+		)
+		(uuid "c9400e7c-628e-593a-bdd3-2af6d1c53d2a")
+	)
+	(text "U16 DP83825I + J13 [J_ETH] (V1 DNP) | Populated BT_CFG08.."
+		(exclude_from_sim no)
+		(at 277 130 0)
+		(effects
+			(font
+				(size 1.15 1.15)
+			)
+			(justify left)
+		)
+		(uuid "d01fa677-ade2-5aec-b70c-8856655776d1")
+	)
+	(wire
+		(pts
+			(xy 224.92 232) (xy 222.38 232)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "14d9cf8c-1ad7-5a34-b9f5-6d15049af0e4")
+	)
+	(wire
+		(pts
+			(xy 259.92 232) (xy 257.38 232)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "21ac3a0e-a32b-59fb-8ed8-7a59f013454a")
+	)
+	(wire
+		(pts
+			(xy 60 228.19) (xy 60 225.65)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "22d68a5c-a9a7-50fa-9d7c-7c249b614526")
+	)
+	(wire
+		(pts
+			(xy 105 228.19) (xy 105 225.65)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "33be63bd-4cae-5add-b1fd-4a51e364b369")
+	)
+	(wire
+		(pts
+			(xy 294.92 232) (xy 292.38 232)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3c7170a9-0a3a-5df6-aff7-c3677c3df9e3")
+	)
+	(wire
+		(pts
+			(xy 60 235.81) (xy 60 238.35)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6b508162-ac85-5f83-82ee-299d0f5fa762")
+	)
+	(wire
+		(pts
+			(xy 155 228.19) (xy 155 225.65)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7b5e4be4-6389-5ba6-bc38-fc4321f284af")
+	)
+	(wire
+		(pts
+			(xy 329.92 232) (xy 327.38 232)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7f85073e-6160-5e8f-a9b9-46f4d169156a")
+	)
+	(wire
+		(pts
+			(xy 105 235.81) (xy 105 238.35)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b8392fba-c58f-5917-960e-a952baeb617a")
+	)
+	(wire
+		(pts
+			(xy 175 235.81) (xy 175 238.35)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d177edf2-101e-5f42-a946-2eaef64e048f")
+	)
+	(wire
+		(pts
+			(xy 175 228.19) (xy 175 225.65)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e3497348-fb1b-5cef-b9a6-3df534e6d996")
+	)
+	(wire
+		(pts
+			(xy 155 235.81) (xy 155 238.35)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f01784ab-ba96-5f6e-8ab0-024bb26839fa")
+	)
+	(symbol
+		(lib_id "marine_stereo_lib:PWR_AGND")
+		(at 105 225.65 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "058b725c-5f4f-567c-af3e-e4d73c23d35b")
+		(property "Reference" "#PWR0103"
+			(at 105 223.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "AGND"
+			(at 105 230.15 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 105 225.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 105 225.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 105 225.65 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "0756ad9b-2095-5e23-a933-7b4acf9dc219")
+		)
+		(instances
+			(project "marine_stereo_v1"
+				(path "/b0adbb94-8878-5608-9008-8aacd65faa19"
+					(reference "#PWR0103")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "marine_stereo_lib:PWR_GND")
+		(at 155 225.65 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "13b0e883-2446-53f6-9d23-a705eb3655ba")
+		(property "Reference" "#PWR0105"
+			(at 155 223.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 155 230.15 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 155 225.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 155 225.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 155 225.65 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "df82ec43-c467-5a8e-83f3-6213fb5e35f7")
+		)
+		(instances
+			(project "marine_stereo_v1"
+				(path "/b0adbb94-8878-5608-9008-8aacd65faa19"
+					(reference "#PWR0105")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "marine_stereo_lib:PWR_GND")
+		(at 60 238.35 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "2462b699-56e3-5381-a5ef-96747d4e61d0")
+		(property "Reference" "#PWR0102"
+			(at 60 235.81 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 60 242.85 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 60 238.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 60 238.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 60 238.35 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "102ccafa-15d5-5de8-b20d-00a6a1fb403d")
+		)
+		(instances
+			(project "marine_stereo_v1"
+				(path "/b0adbb94-8878-5608-9008-8aacd65faa19"
+					(reference "#PWR0102")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "marine_stereo_lib:R")
+		(at 60 232 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "340f4a56-727b-543a-a5c1-34a31084655a")
+		(property "Reference" "R1"
+			(at 63.81 231 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.143 1.143)
+				)
+			)
+		)
+		(property "Value" "0R"
+			(at 63.81 233 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.143 1.143)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+			(at 60 232 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 60 232 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(property "Description" "Star Ground Tie PGND to Digital GND (Single Point)"
+			(at 60 232 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 60 232 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(property "MPN" "RC0805JR-070RL"
+			(at 60 232 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(property "DNP" ""
+			(at 60 232 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "fbf768d7-5280-508f-801f-6b18fc7c401c")
+		)
+		(pin "2"
+			(uuid "a88eefe5-b846-50a3-8fd1-5b830c44e9e8")
+		)
+		(instances
+			(project "marine_stereo_v1"
+				(path "/b0adbb94-8878-5608-9008-8aacd65faa19"
+					(reference "R1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "marine_stereo_lib:PWR_PGND")
+		(at 60 225.65 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "3675f48e-e339-57c9-886a-09e08bfdddf3")
+		(property "Reference" "#PWR0101"
+			(at 60 223.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PGND"
+			(at 60 230.15 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 60 225.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 60 225.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 60 225.65 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "b7f8b7ca-26e1-58de-adab-d8deef7c8441")
+		)
+		(instances
+			(project "marine_stereo_v1"
+				(path "/b0adbb94-8878-5608-9008-8aacd65faa19"
+					(reference "#PWR0101")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "marine_stereo_lib:MountingHole")
+		(at 265 232 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "3bf4eb81-9e94-5f96-817a-6c69193fbb3d")
+		(property "Reference" "H2"
+			(at 265 228.19 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.143 1.143)
+				)
+			)
+		)
+		(property "Value" "M3_MOUNT_2"
+			(at 265 235.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.143 1.143)
+				)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3_Pad_Via"
+			(at 265 232 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 265 232 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(property "Description" "3.2 mm M3 Mounting Pad stitched to CHASSIS_GND (No Component)"
+			(at 265 232 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(property "Manufacturer" "PCB Fabrication"
+			(at 265 232 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(property "MPN" "MH-M3-3.2MM"
+			(at 265 232 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(property "DNP" ""
+			(at 265 232 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "07019b06-9732-56c2-b52a-fcc377d8edf8")
+		)
+		(instances
+			(project "marine_stereo_v1"
+				(path "/b0adbb94-8878-5608-9008-8aacd65faa19"
+					(reference "H2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "marine_stereo_lib:PWR_CHASSIS_GND")
+		(at 155 238.35 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "3e2fe5db-a294-570e-9d70-5e99a9096a5e")
+		(property "Reference" "#PWR0106"
+			(at 155 235.81 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "CHASSIS_GND"
+			(at 155 242.85 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 155 238.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 155 238.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 155 238.35 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "1957cc6d-42d2-5474-a7ea-9962d591c00f")
+		)
+		(instances
+			(project "marine_stereo_v1"
+				(path "/b0adbb94-8878-5608-9008-8aacd65faa19"
+					(reference "#PWR0106")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "marine_stereo_lib:PWR_CHASSIS_GND")
+		(at 222.38 232 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "48c27f3a-af97-568a-a8f5-51b6ede0365c")
+		(property "Reference" "#PWR0109"
+			(at 222.38 229.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "CHASSIS_GND"
+			(at 222.38 236.5 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 222.38 232 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 222.38 232 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 222.38 232 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "432a7d45-e750-5f7b-ba83-c3a2d544c2b4")
+		)
+		(instances
+			(project "marine_stereo_v1"
+				(path "/b0adbb94-8878-5608-9008-8aacd65faa19"
+					(reference "#PWR0109")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "marine_stereo_lib:MountingHole")
+		(at 335 232 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "537755bd-0963-5b83-9b20-cdbe31230c43")
+		(property "Reference" "H4"
+			(at 335 228.19 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.143 1.143)
+				)
+			)
+		)
+		(property "Value" "M3_MOUNT_4"
+			(at 335 235.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.143 1.143)
+				)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3_Pad_Via"
+			(at 335 232 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 335 232 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(property "Description" "3.2 mm M3 Mounting Pad stitched to CHASSIS_GND (No Component)"
+			(at 335 232 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(property "Manufacturer" "PCB Fabrication"
+			(at 335 232 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(property "MPN" "MH-M3-3.2MM"
+			(at 335 232 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(property "DNP" ""
+			(at 335 232 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "12083481-7d5b-5046-98c5-8163508bf34b")
+		)
+		(instances
+			(project "marine_stereo_v1"
+				(path "/b0adbb94-8878-5608-9008-8aacd65faa19"
+					(reference "H4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "marine_stereo_lib:MountingHole")
+		(at 300 232 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "54631129-0df9-5625-8c20-9d8ceb8e5945")
+		(property "Reference" "H3"
+			(at 300 228.19 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.143 1.143)
+				)
+			)
+		)
+		(property "Value" "M3_MOUNT_3"
+			(at 300 235.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.143 1.143)
+				)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3_Pad_Via"
+			(at 300 232 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 300 232 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(property "Description" "3.2 mm M3 Mounting Pad stitched to CHASSIS_GND (No Component)"
+			(at 300 232 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(property "Manufacturer" "PCB Fabrication"
+			(at 300 232 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(property "MPN" "MH-M3-3.2MM"
+			(at 300 232 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(property "DNP" ""
+			(at 300 232 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "ce215be2-9006-5f1a-a315-65f95a539ee6")
+		)
+		(instances
+			(project "marine_stereo_v1"
+				(path "/b0adbb94-8878-5608-9008-8aacd65faa19"
+					(reference "H3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "marine_stereo_lib:PWR_GND")
+		(at 175 225.65 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "5e852518-c9bc-596e-8d83-768d6da1fbea")
+		(property "Reference" "#PWR0107"
+			(at 175 223.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 175 230.15 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 175 225.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 175 225.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 175 225.65 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "10ac1d28-b98b-5ccb-a356-5a902007e176")
+		)
+		(instances
+			(project "marine_stereo_v1"
+				(path "/b0adbb94-8878-5608-9008-8aacd65faa19"
+					(reference "#PWR0107")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "marine_stereo_lib:MountingHole")
+		(at 230 232 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "78c978a0-9aff-5d98-ad34-cb155afd3216")
+		(property "Reference" "H1"
+			(at 230 228.19 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.143 1.143)
+				)
+			)
+		)
+		(property "Value" "M3_MOUNT_1"
+			(at 230 235.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.143 1.143)
+				)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3_Pad_Via"
+			(at 230 232 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 230 232 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(property "Description" "3.2 mm M3 Mounting Pad stitched to CHASSIS_GND (No Component)"
+			(at 230 232 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(property "Manufacturer" "PCB Fabrication"
+			(at 230 232 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(property "MPN" "MH-M3-3.2MM"
+			(at 230 232 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(property "DNP" ""
+			(at 230 232 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "592195c5-198c-5883-858b-482647cf286a")
+		)
+		(instances
+			(project "marine_stereo_v1"
+				(path "/b0adbb94-8878-5608-9008-8aacd65faa19"
+					(reference "H1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "marine_stereo_lib:C")
+		(at 155 232 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "8389d0d0-ceb1-5fdc-93fb-b0d32f0840de")
+		(property "Reference" "C1"
+			(at 158.81 231 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.143 1.143)
+				)
+			)
+		)
+		(property "Value" "10nF 2kV"
+			(at 158.81 233 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.143 1.143)
+				)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
+			(at 155 232 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 155 232 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(property "Description" "10 nF 2 kV X7R Shield-to-Chassis Isolation Cap"
+			(at 155 232 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(property "Manufacturer" "KEMET"
+			(at 155 232 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(property "MPN" "C1206C103KGRAC7800"
+			(at 155 232 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(property "DNP" ""
+			(at 155 232 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "31f79cf1-ece5-5d33-85a0-901ca1432184")
+		)
+		(pin "2"
+			(uuid "482e2df0-26ca-5556-84aa-dea351329508")
+		)
+		(instances
+			(project "marine_stereo_v1"
+				(path "/b0adbb94-8878-5608-9008-8aacd65faa19"
+					(reference "C1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "marine_stereo_lib:PWR_CHASSIS_GND")
+		(at 175 238.35 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "a23db911-6abf-5770-9bf3-a22a745f1fe7")
+		(property "Reference" "#PWR0108"
+			(at 175 235.81 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "CHASSIS_GND"
+			(at 175 242.85 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 175 238.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 175 238.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 175 238.35 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "aa228fdb-df34-5981-8b6c-0010000cbd2f")
+		)
+		(instances
+			(project "marine_stereo_v1"
+				(path "/b0adbb94-8878-5608-9008-8aacd65faa19"
+					(reference "#PWR0108")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "marine_stereo_lib:R")
+		(at 175 232 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "af1b1b5c-e40a-5b4f-9d9f-f15e57c5b477")
+		(property "Reference" "R3"
+			(at 178.81 231 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.143 1.143)
+				)
+			)
+		)
+		(property "Value" "1M0"
+			(at 178.81 233 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.143 1.143)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
+			(at 175 232 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 175 232 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(property "Description" "Chassis ESD Static Bleed Resistor"
+			(at 175 232 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 175 232 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(property "MPN" "RC1206FR-071ML"
+			(at 175 232 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(property "DNP" ""
+			(at 175 232 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "b19c402a-f6b7-5b3a-a07f-2f5c2430815f")
+		)
+		(pin "2"
+			(uuid "60a6a96c-cdb7-53d6-83fc-82e25a5872e1")
+		)
+		(instances
+			(project "marine_stereo_v1"
+				(path "/b0adbb94-8878-5608-9008-8aacd65faa19"
+					(reference "R3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "marine_stereo_lib:R")
+		(at 105 232 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "c68a7e6e-2915-50e7-937b-7c9c85d764ab")
+		(property "Reference" "R2"
+			(at 108.81 231 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.143 1.143)
+				)
+			)
+		)
+		(property "Value" "0R"
+			(at 108.81 233 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.143 1.143)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+			(at 105 232 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 105 232 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(property "Description" "Star Ground Tie AGND to Digital GND (Single Point)"
+			(at 105 232 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 105 232 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(property "MPN" "RC0805JR-070RL"
+			(at 105 232 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(property "DNP" ""
+			(at 105 232 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "aef8c56b-9ca6-5c51-9828-01ab8ba1b476")
+		)
+		(pin "2"
+			(uuid "1ed70db3-fc76-5e62-8dfd-2709af7282fc")
+		)
+		(instances
+			(project "marine_stereo_v1"
+				(path "/b0adbb94-8878-5608-9008-8aacd65faa19"
+					(reference "R2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "marine_stereo_lib:PWR_CHASSIS_GND")
+		(at 292.38 232 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "cf8bf141-bdd6-52e5-827e-503967356675")
+		(property "Reference" "#PWR0111"
+			(at 292.38 229.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "CHASSIS_GND"
+			(at 292.38 236.5 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 292.38 232 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 292.38 232 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 292.38 232 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "7cc35eb1-1cc5-5ac5-a232-13d837320a6b")
+		)
+		(instances
+			(project "marine_stereo_v1"
+				(path "/b0adbb94-8878-5608-9008-8aacd65faa19"
+					(reference "#PWR0111")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "marine_stereo_lib:PWR_CHASSIS_GND")
+		(at 327.38 232 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "e8a5a97d-ba17-542b-8616-933547aee5a7")
+		(property "Reference" "#PWR0112"
+			(at 327.38 229.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "CHASSIS_GND"
+			(at 327.38 236.5 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 327.38 232 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 327.38 232 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 327.38 232 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "823760f7-47bf-5d44-9d3f-d589be1b790e")
+		)
+		(instances
+			(project "marine_stereo_v1"
+				(path "/b0adbb94-8878-5608-9008-8aacd65faa19"
+					(reference "#PWR0112")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "marine_stereo_lib:PWR_CHASSIS_GND")
+		(at 257.38 232 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "ef00c777-d275-5dfd-830a-7b92d2d39fb5")
+		(property "Reference" "#PWR0110"
+			(at 257.38 229.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "CHASSIS_GND"
+			(at 257.38 236.5 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 257.38 232 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 257.38 232 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 257.38 232 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "6b7d2af1-5550-5cec-bacf-39ec00818840")
+		)
+		(instances
+			(project "marine_stereo_v1"
+				(path "/b0adbb94-8878-5608-9008-8aacd65faa19"
+					(reference "#PWR0110")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "marine_stereo_lib:PWR_GND")
+		(at 105 238.35 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "f33dbedf-befe-5540-8195-07d058291400")
+		(property "Reference" "#PWR0104"
+			(at 105 235.81 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 105 242.85 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 105 238.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 105 238.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 105 238.35 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "7d843eec-b273-5100-be72-b9d691de19af")
+		)
+		(instances
+			(project "marine_stereo_v1"
+				(path "/b0adbb94-8878-5608-9008-8aacd65faa19"
+					(reference "#PWR0104")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(sheet
+		(at 150 36)
+		(size 110 62)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.254)
+			(type solid)
+		)
+		(fill
+			(color 245 248 252 0.8)
+		)
+		(uuid "1109944d-d266-5f20-94aa-2af9c1994abc")
+		(property "Sheetname" "02 MCU, Memory & Debug"
+			(at 150 34.5 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "02_MCU_Memory_Debug.kicad_sch"
+			(at 150 99.8 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "marine_stereo_v1"
+				(path "/b0adbb94-8878-5608-9008-8aacd65faa19"
+					(page "3")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 150 116)
+		(size 110 62)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.254)
+			(type solid)
+		)
+		(fill
+			(color 245 248 252 0.8)
+		)
+		(uuid "19105d56-d324-556b-9c55-e48885760a32")
+		(property "Sheetname" "05 FM Tuner, BT & Aux-In ADC"
+			(at 150 114.5 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "05_Radio_BT_AuxIn.kicad_sch"
+			(at 150 179.8 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "marine_stereo_v1"
+				(path "/b0adbb94-8878-5608-9008-8aacd65faa19"
+					(page "6")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 275 36)
+		(size 110 62)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.254)
+			(type solid)
+		)
+		(fill
+			(color 245 248 252 0.8)
+		)
+		(uuid "65a24d0a-065a-516f-bf57-6e7208953b70")
+		(property "Sheetname" "03 NMEA 2000 Isolated CAN"
+			(at 275 34.5 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "03_NMEA2000_Isolated_CAN.kicad_sch"
+			(at 275 99.8 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "marine_stereo_v1"
+				(path "/b0adbb94-8878-5608-9008-8aacd65faa19"
+					(page "4")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 275 116)
+		(size 110 62)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.254)
+			(type solid)
+		)
+		(fill
+			(color 245 248 252 0.8)
+		)
+		(uuid "77abf1e9-ccf9-5c6d-8017-5370af583182")
+		(property "Sheetname" "06 DNP Ethernet, V2 DSI & UI"
+			(at 275 114.5 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "06_Ethernet_DSI_UI.kicad_sch"
+			(at 275 179.8 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "marine_stereo_v1"
+				(path "/b0adbb94-8878-5608-9008-8aacd65faa19"
+					(page "7")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 25 116)
+		(size 110 62)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.254)
+			(type solid)
+		)
+		(fill
+			(color 245 248 252 0.8)
+		)
+		(uuid "903fcf42-60f5-5d04-97b2-d53892c039f8")
+		(property "Sheetname" "04 Class-D Amp & Pre-Out DAC"
+			(at 25 114.5 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "04_ClassD_Amp_PreOut.kicad_sch"
+			(at 25 179.8 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "marine_stereo_v1"
+				(path "/b0adbb94-8878-5608-9008-8aacd65faa19"
+					(page "5")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 25 36)
+		(size 110 62)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.254)
+			(type solid)
+		)
+		(fill
+			(color 245 248 252 0.8)
+		)
+		(uuid "aba8b1c7-9f0b-5d0d-9c08-50a88a91d1de")
+		(property "Sheetname" "01 Power & Surge Protection"
+			(at 25 34.5 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "01_Power_Protection.kicad_sch"
+			(at 25 99.8 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "marine_stereo_v1"
+				(path "/b0adbb94-8878-5608-9008-8aacd65faa19"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
 )
