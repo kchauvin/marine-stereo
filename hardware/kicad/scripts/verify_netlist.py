@@ -122,7 +122,7 @@ def check_all() -> int:
 
     # 5. Galvanic Isolation Moat Verification (NMEA 2000 Isolated Side)
     iso_nets = {"GND_ISO", "5V0_N2K", "N2K_NET_S", "N2K_VIN_PROT", "N2K_CANH_INT", "N2K_CANL_INT", "N2K_CANH", "N2K_CANL", "N2K_TERM_MID"}
-    main_nets = {"GND", "PGND", "AGND", "CHASSIS_GND", "PVDD", "VIN_RAW", "5V_SYS", "3V3_DIG", "3V3_AVDD", "5V_AVDD", "1V8_ADC_FILT", "12V_REM_OUT", "12V_ANT_PWR"}
+    main_nets = {"GND", "PGND", "PGND_RAW", "AGND", "CHASSIS_GND", "PVDD", "VIN_RAW", "5V_SYS", "3V3_DIG", "3V3_AVDD", "5V_AVDD", "1V8_ADC_FILT", "12V_REM_OUT", "12V_ANT_PWR"}
 
     # Check graph reachability ignoring U4 crossing boundary (U4.1..4 vs U4.5..8)
     iso_comps = {"U5", "D8", "D9", "L20", "D10", "J4"}  # N2K D8=S1M, D9=SMBJ36A, L20=CMC_CAN, D10=PESD2CAN, J4=M12
@@ -162,13 +162,13 @@ def check_all() -> int:
         for r, p, _ in nodes:
             pin_map[r].append(p)
         for r, ps in pin_map.items():
-            if len(ps) > 1 and r[0] in ("R", "C", "L", "D", "F") and not r.startswith("FB") and r not in ("D15", "D16", "D17", "D18", "Y1", "CMC1"):
+            if len(ps) > 1 and r[0] in ("R", "C", "L", "D", "F") and not r.startswith("FB") and r not in ("D15", "D16", "D17", "D18", "Y1"):
                 errors.append(f"Shorted multi-pin passive/diode {r} on net '{nname}' (pins {ps})")
             elif len(ps) > 1 and r.startswith("FB"):
                 errors.append(f"Shorted ferrite bead {r} on net '{nname}' (pins {ps})")
 
     expected_distinct_rails = [
-        "GND", "PGND", "AGND", "CHASSIS_GND", "GND_ISO",
+        "GND", "PGND", "PGND_RAW", "AGND", "CHASSIS_GND", "GND_ISO",
         "VIN_RAW", "PVDD", "5V_SYS", "3V3_DIG", "3V3_AVDD", "5V_AVDD",
         "1V8_ANA", "VDD_SOC_CAP", "1V8_ADC_FILT", "5V0_N2K",
         "12V_REM_OUT", "12V_ANT_PWR", "/HW_MUTE", "MCU_UNMUTE",
@@ -177,6 +177,70 @@ def check_all() -> int:
         xml_rail = rail.replace("/", "{slash}")
         if rail not in nets and xml_rail not in nets:
             errors.append(f"Expected distinct rail '{rail}' missing or merged into another net name")
+
+    # 7. Regression checks for Critical schematic design review fixes (#1, #2, #4, #5, #6, #7)
+    if comps.get("U15", {}).get("footprint") != "Package_DFN_QFN:QFN-32-1EP_5x5mm_P0.5mm_EP3.6x3.6mm":
+        errors.append(f"U15 footprint mismatch: {comps.get('U15', {}).get('footprint')}")
+    if comps.get("Y3", {}).get("mpn") != "7M-9.216MEEQ-T":
+        errors.append(f"Y3 MPN mismatch: {comps.get('Y3', {}).get('mpn')}")
+    if ref_pins.get("Y3", {}).get("1") != "TEF_XTAL_IN" or ref_pins.get("Y3", {}).get("3") != "3V3_AVDD":
+        errors.append(f"Y3 crystal pinout mismatch: {ref_pins.get('Y3', {})}")
+    if not ref_pins.get("MOD1", {}).get("25", "").startswith("unconnected-"):
+        errors.append(f"MOD1.25 (VDD_IO) must be unconnected, got '{ref_pins.get('MOD1', {}).get('25')}'")
+    expected_cmc1 = {"1": "VIN_RAW", "12": "VIN_FILT", "6": "PGND_RAW", "7": "PGND"}
+    if ref_pins.get("CMC1", {}) != expected_cmc1:
+        errors.append(f"CMC1 pin mapping mismatch: expected {expected_cmc1}, got {ref_pins.get('CMC1', {})}")
+    if comps.get("U17", {}).get("footprint") != "Package_SO:VSSOP-8_3x3mm_P0.65mm":
+        errors.append(f"U17 footprint mismatch: {comps.get('U17', {}).get('footprint')}")
+    if comps.get("J1", {}).get("mpn") != "172065-0304":
+        errors.append(f"J1 MPN mismatch: {comps.get('J1', {}).get('mpn')}")
+
+    # 8. Regression checks for High schematic design review fixes (#9, #10, #11)
+    # #9: Dual-comparator relative-droop + 6.69 V floor supervisor & lowered LM74800 UVLO
+    if comps.get("U7", {}).get("mpn") != "LM393LVQDGKRQ1":
+        errors.append(f"U7 MPN mismatch (#9): {comps.get('U7', {}).get('mpn')}")
+    if comps.get("D2", {}).get("mpn") != "BAS21HT1G":
+        errors.append(f"D2 MPN mismatch (#9): {comps.get('D2', {}).get('mpn')}")
+    if comps.get("R7", {}).get("value") != "24k9":
+        errors.append(f"R7 value mismatch (#9): expected '24k9', got '{comps.get('R7', {}).get('value')}'")
+    if "D3" in comps:
+        errors.append("D3 zener clamp should be removed (#9)")
+    u7_pins = ref_pins.get("U7", {})
+    if u7_pins.get("1") not in ("/HW_MUTE", "{slash}HW_MUTE") or u7_pins.get("7") not in ("/HW_MUTE", "{slash}HW_MUTE"):
+        errors.append(f"U7 open-drain outputs (1, 7) must drive /HW_MUTE (#9): {u7_pins}")
+    if u7_pins.get("3") != "PF_FAST" or u7_pins.get("5") != "PF_FAST" or u7_pins.get("2") != "PF_ENV" or u7_pins.get("6") != "PF_REF":
+        errors.append(f"U7 comparator input nets mismatch (#9): {u7_pins}")
+
+    # #10: U14.6 VREF isolated from op-amp bias + AC-coupling caps before R130/R131 -> ADC_VINL1/R1
+    vref_nodes = {(r, p) for r, p, _ in nets.get("ADC_VREF_MID", [])}
+    expected_vref = {("U14", "6"), ("C178", "1"), ("C179", "1")}
+    if vref_nodes != expected_vref:
+        errors.append(f"ADC_VREF_MID must only decouple U14.6 (#10): expected {expected_vref}, got {vref_nodes}")
+    for cref, out_net, rref, r_net in [
+        ("C205", "OPA_OUT_L", "R130", "ADC_VINL1"),
+        ("C206", "OPA_OUT_R", "R131", "ADC_VINR1"),
+    ]:
+        if comps.get(cref, {}).get("mpn") != "UWP1H2R2MCL1GB":
+            errors.append(f"{cref} MPN mismatch (#10): {comps.get(cref, {}).get('mpn')}")
+        if ref_pins.get(cref, {}).get("1") != out_net or ref_pins.get(rref, {}).get("2") != r_net:
+            errors.append(f"{cref}/{rref} AC-coupling path mismatch (#10): {ref_pins.get(cref)} / {ref_pins.get(rref)}")
+        if ref_pins.get(cref, {}).get("2") != ref_pins.get(rref, {}).get("1"):
+            errors.append(f"{cref}.2 must connect to {rref}.1 (#10): {ref_pins.get(cref)} / {ref_pins.get(rref)}")
+
+    # #11: OPA1678 0.5x gain (20k/10k), dedicated OPA_VBIAS (16k2/10k off 5V_AVDD), symmetric BP caps
+    for rref in ("R122", "R123", "R126", "R127"):
+        if comps.get(rref, {}).get("value") != "20k":
+            errors.append(f"{rref} value mismatch (#11): expected '20k', got '{comps.get(rref, {}).get('value')}'")
+    for rref in ("R124", "R125"):
+        if ref_pins.get(rref, {}).get("2") != "OPA_VBIAS":
+            errors.append(f"{rref}.2 must connect to OPA_VBIAS (#11), got '{ref_pins.get(rref, {}).get('2')}'")
+    if comps.get("R171", {}).get("value") != "16k2" or comps.get("R172", {}).get("value") != "10k":
+        errors.append(f"OPA_VBIAS divider R171/R172 mismatch (#11): {comps.get('R171', {}).get('value')} / {comps.get('R172', {}).get('value')}")
+    if ref_pins.get("R171", {}).get("1") != "5V_AVDD" or ref_pins.get("R171", {}).get("2") != "OPA_VBIAS":
+        errors.append(f"R171 net mismatch (#11): {ref_pins.get('R171')}")
+    for cref in ("C167", "C168", "C201", "C202"):
+        if comps.get(cref, {}).get("mpn") != "UWP1H2R2MCL1GB":
+            errors.append(f"{cref} MPN mismatch (#11): {comps.get(cref, {}).get('mpn')}")
 
     print(f"[INFO] Total components (incl. DNP): {sum(1 for r in comps if not r.startswith('#'))}")
     print(f"[INFO] Populated components (non-DNP): {sum(1 for r in comps if not r.startswith('#') and comps[r]['dnp'] != 'DNP')}")
@@ -191,8 +255,10 @@ def check_all() -> int:
     print("\n=== ALL VERIFICATION CHECKS PASSED (0 ERRORS) ===")
     print(" - 7 Hierarchical Sheets Resolved & Validated")
     print(" - 289/289 MIMXRT1176CVM8A Balls Verified")
-    print(" - 0 Unintended 1-Pin Nets / 0 Shorted 2-Pin Parts / 19 Distinct Power & Mute Rails")
+    print(" - 0 Unintended 1-Pin Nets / 0 Shorted 2-Pin Parts / 20 Distinct Power & Mute Rails")
     print(" - NMEA 2000 Galvanic Isolation Moat Proven Disjoint Across All Non-U4 Components")
+    print(" - Critical Review Fixes #1, #2, #4, #5, #6, #7 Verified")
+    print(" - High Review Fixes #9, #10, #11 Verified")
     return 0
 
 

@@ -33,7 +33,7 @@ flowchart LR
     subgraph PWR["Power Front-End (7-36V Switched Breaker)"]
         VBAT["7-36V DC Breaker Input"] --> CMC["Common-Mode Choke and Pi Filter"]
         CMC --> PROT["TI LM74800-Q1 Ideal Diode and 38V Surge Stopper"]
-        CMC --> DETECT["TI TLV840-Q1 Upstream Fast Power-Fail Detector"]
+        CMC --> DETECT["TI LM393LV-Q1 Droop and 6.7V Floor Detector"]
         DETECT -->|"/HW_MUTE (Instant Pull-Low)"| AMP
         DETECT -->|"/HW_MUTE (XSMT)"| DAC
         PROT -->|"PVDD (7-38V Protected)"| AMP["TI TAS6584QPHDRQ1 (4x50W Class-D)"]
@@ -149,7 +149,7 @@ Adding stereo RCA Pre-Outs adds only **two ICs** and requires no dual-rail (`±1
 
 * **FM Radio (`NXP TEF6686HN/V205`):** Single-chip automotive/marine DSP tuner (`87.5–108 MHz`, RDS/RBDS decoder, multipath noise blanking). Outputs `48 kHz` `I2S` to `SAI3` (`SAI3_RX_DATA`) and receives control/station metadata (`PS`/`RT`/`PTY` + RSSI) over `LPI2C2`. Fed by a sealed Motorola-style (`DIN 41585`) FM antenna pigtail through a `Lapp SKINTOP` cable gland into a low-capacitance (`< 0.5 pF`) ESD/surge diode array (`ESD101`/`PESD5V0U1BL`) and DC-blocking capacitor.
 * **Stereo RCA Line-In (`OPA1678-Q1` + `TI PCM1862`):**
-  * Marine vessels frequently suffer ground offsets between cabin TVs/auxiliary sources and helm electronics. Instead of tying RCA shields directly to `GND`, feed each RCA channel through a **pseudo-differential `OPA1678-Q1` instrumentation-style receiver** (`100 Ω` shield-to-`AGND` reference resistor + `100 nF` RF shunt) into a `TI PCM1862` 24-bit `I2S` ADC (`103 dB` SNR, `LPI2C1` programmable gain `-12 dB` to `+32 dB` to handle both weak `3.5 mm` dongles and `2 Vrms` cabin sources).
+  * Marine vessels frequently suffer ground offsets between cabin TVs/auxiliary sources and helm electronics. Instead of tying RCA shields directly to `GND`, feed both hot and shield legs symmetrically through `2.2 µF` bi-polar audio electrolytics (`UWP1H2R2MCL1GB`) into a **`0.5×` (`-6 dB`, `20 kΩ / 10 kΩ`) pseudo-differential `OPA1678-Q1` receiver** (`100 Ω || 100 nF` shield-to-`AGND` reference) biased from a dedicated `1.91 V` `5V_AVDD` divider (`OPA_VBIAS`, decoupled from `U14.6 VREF`), keeping `V_CM` (`0.97–2.85 V` at `2 Vrms`) and output swing cleanly within `OPA1678` limits. Outputs AC-couple via `2.2 µF` bi-polar caps into the `TI PCM1862` 24-bit `I2S` ADC (`103 dB` SNR, `LPI2C2` programmable gain `-12 dB` to `+32 dB`; default **`+6 dB`** restores `0 dBFS` unity at `2.1 Vrms`).
 * **Bluetooth Classic Audio (`Microchip BM83SM1-00AA`):**
   * Pre-certified modular RF solution (`FCC`/`CE`/`ISED`/`BT SIG`) supporting `Bluetooth 5.0`, `A2DP 1.3` (`SBC`/`AAC`) over `I2S` (`SAI2`), and `AVRCP 1.6` metadata + transport controls over `LPUART2`.
   * **RF Requirement:** Uses the onboard **U.FL / IPEX connector** routed via a `250 mm` `50 Ω` coax pigtail (`Amphenol RF 095-902-587-250`) to a bulkhead waterproof **IP67 RP-SMA 2.4 GHz stub antenna** on the aluminum enclosure so the cast housing never attenuates Bluetooth signal below-deck.
@@ -164,7 +164,7 @@ Adding stereo RCA Pre-Outs adds only **two ICs** and requires no dual-rail (`±1
 flowchart LR
     BREAKER["Boat DC Breaker (7-36V)"] --> FUSE["15A Blade / Resettable Breaker"]
     FUSE --> CMC["Common-Mode Choke and TVS"]
-    CMC --> SENSE["Upstream Divider to TLV840-Q1"]
+    CMC --> SENSE["Dual-Comparator Droop/Floor (LM393LV-Q1)"]
     CMC --> Q1["Back-to-Back 100V N-FETs"]
     Q1 <-->|"Gate Drive and OV Clamp"| LM74["TI LM74800-Q1 Controller"]
     Q1 --> BULK["2x 470uF 50V Low-ESR Bulk Caps"]
@@ -179,9 +179,10 @@ flowchart LR
 ### 5.2 Zero-Pop Hard Breaker Shutdown Circuit
 
 When a boater flips off the stereo's panel DC breaker, the power supply disappears abruptly with zero warning over CAN or `ACC`:
-* A resistor divider monitors `VIN_RAW` **upstream** of the `LM74800-Q1` ideal-diode blocking MOSFET, feeding a **`TI TLV840-Q1`** (`400 ns` fast voltage supervisor, threshold set to `6.2 V`).
-* The instant the breaker opens, `VIN_RAW` collapses past `6.2 V` in microseconds, while the `LM74800-Q1` ideal diode prevents downstream bulk capacitors (`940 µF` total at `50 V`) from back-feeding into the boat wiring.
-* The downstream `PVDD` and logic rails hold up for **`10–15 ms`**, while `TLV840-Q1` immediately drives `/HW_MUTE` low (`< 5 µs`), asserting hardware standby on `TAS6584QPHDRQ1` (`/STBY`, alongside MCU-controlled `/PD` with a `47 kΩ` boot pull-down) and hardware soft-mute on `PCM5102A-Q1` (`XSMT`) cleanly before any supply rail droops—guaranteeing **zero thump or pop** on cabin speakers or external sub amps.
+* A `250 V` reverse-blocking diode (`BAS21HT1G`) feeds two resistor dividers into **`U7` (`TI LM393LVQDGKRQ1`, `600 ns` open-drain dual rail-to-rail comparator)** powered from `5V_SYS`:
+  * **Channel 1 (Automatic 12 V / 24 V Fast Relative-Droop):** Compares fast sense `PF_FAST` (`100 kΩ / 10 kΩ`, `τ = 91 µs`) against a `0.84×` RC-lagged envelope `PF_ENV` (`121 kΩ / 10 kΩ || 10 µF`, `τ = 92 ms`). On breaker turn-off—even on a dedicated breaker where `VIN_RAW` tracks `PVDD` downward—a `~16%` fast sag (`~11.4 V` on 12 V, `~22.7 V` on 24 V) trips `/HW_MUTE` low in `600 ns` before clipping.
+  * **Channel 2 (Absolute `6.69 V` Brownout Floor):** Compares `PF_FAST` against a fixed `0.554 V` reference (`PF_REF` from `3V3_DIG` via `49.9 kΩ / 10 kΩ`), latching `/HW_MUTE` low below `6.69 V`—more than `1.0 V` above `LM74800-Q1`'s lowered **`5.67 V` falling UVLO** (`R7 = 24.9 kΩ`), eliminating the UVLO/mute race.
+* Once `/HW_MUTE` pulls low, `TAS6584QPHDRQ1` (`STBY_N`) immediately halts Class-D switching while `PCM5102A-Q1` (`XSMT`) executes its `104`-sample (`2.17 ms`) clickless soft-mute; cutting Class-D load early preserves `> 45–200 ms` hold-up in the `940 µF` bulk caps for mute completion and FRAM state flush. Firmware also monitors `ADC_VBAT_MON` (`PVDD`) as a secondary `16%` fast-droop / `6.8 V` brownout mute backup.
 
 ### 5.3 Downstream Power Tree
 
@@ -192,7 +193,7 @@ When a boater flips off the stereo's panel DC breaker, the power supply disappea
 | **`12V_REM`** | `TI TPS7B7702-Q1` (Dual LDO) | `7.0 – 38.0 V` | `2x 300 mA` | Ch1: External amp `REM_OUT`; Ch2: Active FM antenna |
 | **`3V3_DIG`** | `TI TPS62903-Q1` (`17 V` Sync Buck) | `5.0 V` | `3.0 A` | `i.MX RT1176` core/IO, QSPI NOR, FRAM, `BM83` BT, `TEF6686` dig |
 | **`3V3_AVDD`** | `TI TPS7A2033` (`7 uVrms` LDO) | `5.0 V` (`FB1`) | `300 mA` | `PCM5102A-Q1` DAC, `PCM1862` ADC (`3.3 V`), `TEF6686` RF/audio |
-| **`5V_AVDD`** | `10 Ω` RC Post-Filter | `5V_SYS` | `< 50 mA` | `OPA1678-Q1` Aux-In op-amp (`U17`, min supply `4.5 V`, `1.65 V` `VREF` biased) |
+| **`5V_AVDD`** | `10 Ω` RC Post-Filter | `5V_SYS` | `< 50 mA` | `OPA1678-Q1` Aux-In op-amp (`U17`, `0.5×` diff stage, dedicated `1.91 V` `OPA_VBIAS` divider) |
 | **`5V0_N2K`** | `TI TPS7A1650-Q1` (`60 V` uPower LDO) | `9.0 – 16.0 V` (`NET-S`) | `< 20 mA` (`1 LEN`) | Galvanically isolated bus side (`VCC2`, `4.5–5.5 V` ROC) of `ISO1042DWVR` |
 
 ---
@@ -246,7 +247,7 @@ Protect two internal board-edge connectors on V1 (placed where a V2 front bezel 
 | **N2K CAN** | `U4` | `ISO1042DWVR` | `5 kVrms` galvanically isolated CAN transceiver | `SOIC-8 Wide` | \$2.45 |
 | **N2K LDO** | `U5` | `TPS7A1650DGNR` | `60 V` ultra-low-`Iq` `5.0 V` bus-side LDO (`5V0_N2K`) | `MSOP-8-EP` | \$1.35 |
 | **Protection** | `U6` | `LM74800QDRRRQ1` | Ideal diode + `37.4 V` surge stopper (`+2x 100V FETs`) | `WSON-12` | \$1.65 |
-| **Anti-Pop** | `U7` | `TLV840MADL30DBVRQ1` | Upstream `VIN` fast power-fail detector (`/HW_MUTE`) | `SOT-23-5` | \$0.58 |
+| **Anti-Pop** | `U7` | `LM393LVQDGKRQ1` | Dual `600 ns` relative-droop + `6.69 V` floor supervisor (`/HW_MUTE`) | `VSSOP-8` | \$0.48 |
 | **Main Buck** | `U8` | `LM61460AASQRJRRQ1` | `3–36 V` (42 V max) `5.0 V @ 3 A` sync buck | `VQFN-14` | \$3.85 |
 | **Logic Buck** | `U9` | `TPS62903QRYTRQ1` | `3.3 V @ 3 A` adjustable sync buck (ext `FB` + `PG`) | `VQFN-9` | \$1.45 |
 | **Analog LDO** | `U10` | `TPS7A2033PDQNR` | Ultra-low-noise `3.3 V` LDO for ADC/DAC/FM | `X2SON-4` | \$0.38 |
@@ -255,7 +256,7 @@ Protect two internal board-edge connectors on V1 (placed where a V2 front bezel 
 | **Pre-Out DAC** | `U13` | `PCM5102AQPWRQ1` | `2.1 Vrms` ground-centered capless stereo `I2S` DAC | `TSSOP-20` | \$2.85 |
 | **Aux ADC** | `U14` | `PCM1862DBTR` | Stereo `24-bit` `I2S` ADC (`0x4A`, `3V3_AVDD` + `3V3_DIG`) | `TSSOP-30` | \$2.75 |
 | **Aux Op-Amp** | `U17` | `OPA1678QDGKRQ1` | Pseudo-differential Aux-In buffer (`5V_AVDD`) | `VSSOP-8` | \$0.92 |
-| **FM Tuner** | `U15` | `TEF6686HN/V205` | Marine/Auto DSP FM + RDS tuner (`9.216 MHz` `Y3` osc) | `HVQFN-32` | \$3.25 |
+| **FM Tuner** | `U15` | `TEF6686HN/V205` | Marine/Auto DSP FM + RDS tuner (`9.216 MHz` `Y3` crystal) | `HVQFN-32` (`5x5`) | \$3.25 |
 | **Bluetooth** | `MOD1` | `BM83SM1-00AA` | Pre-certified BT 5.0 `A2DP`/`AVRCP` module (U.FL) | Shielded Module | \$7.95 |
 | **Ethernet** | `U16` | `DP83825IRMQR` *(DNP)* | `10/100` RMII PHY (unpopulated in V1) | `WQFN-24` | \$0.00 *(DNP)* |
 | **Total Core Silicon (V1)** | | | | | **~\$56.88** |
