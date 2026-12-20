@@ -597,11 +597,11 @@ def build_symbol_library(rt1176_sym_path: str) -> Dict[str, SymbolDef]:
     # 6. CMCs, ESD Arrays, Crystals, Oscillators
     add(
         make_ic_symbol(
-            "CMC_PWR", "L", "7448262013",
-            "Inductor_THT:L_CommonMode_Wuerth_WE-CMB-XXL",
-            "Wurth Elektronik", "7448262013", "20 A 1.3 mH High-Current Common-Mode Power Line Choke (WE-CMB XXL)",
-            left_pins=[("1", "1", "passive"), ("6", "6", "passive")],
-            right_pins=[("12", "12", "passive"), ("7", "7", "passive")],
+            "CMC_PWR", "L", "PH9455.105NL",
+            "Inductor_THT:L_CommonMode_PulseElectronics_PH9455x105NL_1",
+            "Pulse Electronics", "PH9455.105NL", "1.0 mH 22 A 2.1 mOhm Compact Vertical Common-Mode Power Line Choke (30x19 mm; RTV retention)",
+            left_pins=[("1", "1", "passive"), ("2", "2", "passive")],
+            right_pins=[("4", "4", "passive"), ("3", "3", "passive")],
         )
     )
     add(
@@ -689,7 +689,7 @@ def build_symbol_library(rt1176_sym_path: str) -> Dict[str, SymbolDef]:
          ["Z1_L+", "Z1_L-", "Z1_R+", "Z1_R-", "Z2_L+", "Z2_L-", "Z2_R+", "Z2_R-"])
     conn("CONN_6P_XH", "JST-XH_6p", "Connector_JST:JST_XH_B6B-XH-A_1x06_P2.50mm_Vertical",
          "JST", "B6B-XH-A(LF)(SN)", "Internal 6-Pin RCA Aux Line-In & Pre-Out Header", 6,
-         ["AUX_IN_L", "AUX_IN_R", "AUX_IN_SHIELD", "PRE_OUT_L", "PRE_OUT_R", "PRE_OUT_AGND"])
+         ["AUX_IN_L", "AUX_IN_R", "AUX_IN_SHIELD", "PRE_OUT_L", "PRE_OUT_R", "PRE_OUT_RET"])
     conn("CONN_5P_N2K", "M12_MicroC_5p", "Connector_M12:M12_Amphenol_LTW_M12A-05PMMP-SF8001",
          "Amphenol LTW", "M12A-05PMMP-SF8001", "IP68 M12 A-Coded 5-Pin NMEA 2000 Drop Connector", 5,
          ["SHIELD", "NET_S(+12V)", "NET_C(GND_ISO)", "CAN_H", "CAN_L"])

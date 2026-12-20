@@ -1442,7 +1442,7 @@
 				)
 			)
 		)
-		(property "Value" "7448262013"
+		(property "Value" "PH9455.105NL"
 			(at 0 -3.81 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1452,7 +1452,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Inductor_THT:L_CommonMode_Wuerth_WE-CMB-XXL"
+		(property "Footprint" "Inductor_THT:L_CommonMode_PulseElectronics_PH9455x105NL_1"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1474,7 +1474,7 @@
 				)
 			)
 		)
-		(property "Description" "20 A 1.3 mH High-Current Common-Mode Power Line Choke (WE-CMB XXL)"
+		(property "Description" "1.0 mH 22 A 2.1 mOhm Compact Vertical Common-Mode Power Line Choke (30x19 mm; RTV retention)"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1485,7 +1485,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Wurth Elektronik"
+		(property "Manufacturer" "Pulse Electronics"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1496,7 +1496,7 @@
 				)
 			)
 		)
-		(property "MPN" "7448262013"
+		(property "MPN" "PH9455.105NL"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1575,14 +1575,14 @@
 			(pin passive line
 				(at -15.24 0 0)
 				(length 2.54)
-				(name "6"
+				(name "2"
 					(effects
 						(font
 							(size 1.016 1.016)
 						)
 					)
 				)
-				(number "6"
+				(number "2"
 					(effects
 						(font
 							(size 1.016 1.016)
@@ -1593,14 +1593,14 @@
 			(pin passive line
 				(at 15.24 0 180)
 				(length 2.54)
-				(name "7"
+				(name "3"
 					(effects
 						(font
 							(size 1.016 1.016)
 						)
 					)
 				)
-				(number "7"
+				(number "3"
 					(effects
 						(font
 							(size 1.016 1.016)
@@ -1611,14 +1611,14 @@
 			(pin passive line
 				(at 15.24 2.54 180)
 				(length 2.54)
-				(name "12"
+				(name "4"
 					(effects
 						(font
 							(size 1.016 1.016)
 						)
 					)
 				)
-				(number "12"
+				(number "4"
 					(effects
 						(font
 							(size 1.016 1.016)
