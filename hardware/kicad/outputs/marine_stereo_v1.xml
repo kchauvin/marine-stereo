@@ -2,7 +2,7 @@
 <export version="E">
   <design>
     <source>/Users/rob/Documents/GitHub/marine-stereo/hardware/kicad/marine_stereo_v1.kicad_sch</source>
-    <date>2026-12-20T09:21:54</date>
+    <date>2026-12-20T13:52:25</date>
     <tool>Eeschema 10.0.9</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -1434,20 +1434,20 @@
       </units>
     </comp>
     <comp ref="CMC1">
-      <value>7448262013</value>
-      <footprint>Inductor_THT:L_CommonMode_Wuerth_WE-CMB-XXL</footprint>
-      <description>20 A 1.3 mH High-Current Common-Mode Power Line Choke (WE-CMB XXL)</description>
+      <value>PH9455.105NL</value>
+      <footprint>Inductor_THT:L_CommonMode_PulseElectronics_PH9455x105NL_1</footprint>
+      <description>1.0 mH 22 A 2.1 mOhm Compact Vertical Common-Mode Power Line Choke (30x19 mm; secure with RTV adhesive)</description>
       <fields>
-        <field name="Manufacturer">Wurth Elektronik</field>
-        <field name="MPN">7448262013</field>
+        <field name="Manufacturer">Pulse Electronics</field>
+        <field name="MPN">PH9455.105NL</field>
         <field name="DNP"/>
-        <field name="Footprint">Inductor_THT:L_CommonMode_Wuerth_WE-CMB-XXL</field>
+        <field name="Footprint">Inductor_THT:L_CommonMode_PulseElectronics_PH9455x105NL_1</field>
         <field name="Datasheet"/>
-        <field name="Description">20 A 1.3 mH High-Current Common-Mode Power Line Choke (WE-CMB XXL)</field>
+        <field name="Description">1.0 mH 22 A 2.1 mOhm Compact Vertical Common-Mode Power Line Choke (30x19 mm; secure with RTV adhesive)</field>
       </fields>
-      <libsource lib="marine_stereo_lib" part="CMC_PWR" description="20 A 1.3 mH High-Current Common-Mode Power Line Choke (WE-CMB XXL)"/>
-      <property name="Manufacturer" value="Wurth Elektronik"/>
-      <property name="MPN" value="7448262013"/>
+      <libsource lib="marine_stereo_lib" part="CMC_PWR" description="1.0 mH 22 A 2.1 mOhm Compact Vertical Common-Mode Power Line Choke (30x19 mm; RTV retention)"/>
+      <property name="Manufacturer" value="Pulse Electronics"/>
+      <property name="MPN" value="PH9455.105NL"/>
       <property name="DNP" value=""/>
       <property name="Sheetname" value="01 Power &amp; Surge Protection"/>
       <property name="Sheetfile" value="01_Power_Protection.kicad_sch"/>
@@ -1457,9 +1457,9 @@
         <unit name="A">
           <pins>
             <pin num="1"/>
-            <pin num="6"/>
-            <pin num="12"/>
-            <pin num="7"/>
+            <pin num="2"/>
+            <pin num="4"/>
+            <pin num="3"/>
           </pins>
         </unit>
       </units>
@@ -1937,20 +1937,20 @@
       </units>
     </comp>
     <comp ref="R10">
-      <value>121k</value>
+      <value>133k</value>
       <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
-      <description>121 kOhm 1% 0.1 W 0603 Thick Film Resistor (Droop Envelope Top)</description>
+      <description>133 kOhm 1% 0.1 W 0603 Thick Film Resistor (PF_ENV ~23% Fast-Droop Envelope, tau=93ms)</description>
       <fields>
         <field name="Manufacturer">Yageo</field>
-        <field name="MPN">RC0603FR-07121KL</field>
+        <field name="MPN">RC0603FR-07133KL</field>
         <field name="DNP"/>
         <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
         <field name="Datasheet"/>
-        <field name="Description">121 kOhm 1% 0.1 W 0603 Thick Film Resistor (Droop Envelope Top)</field>
+        <field name="Description">133 kOhm 1% 0.1 W 0603 Thick Film Resistor (PF_ENV ~23% Fast-Droop Envelope, tau=93ms)</field>
       </fields>
       <libsource lib="marine_stereo_lib" part="R" description=""/>
       <property name="Manufacturer" value="Yageo"/>
-      <property name="MPN" value="RC0603FR-07121KL"/>
+      <property name="MPN" value="RC0603FR-07133KL"/>
       <property name="DNP" value=""/>
       <property name="Sheetname" value="01 Power &amp; Surge Protection"/>
       <property name="Sheetfile" value="01_Power_Protection.kicad_sch"/>
@@ -2778,20 +2778,20 @@
       </units>
     </comp>
     <comp ref="R169">
-      <value>49k9</value>
+      <value>48k7</value>
       <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
-      <description>49.9 kOhm 1% 0.1 W 0603 Thick Film Resistor (6.7V Floor Reference Top)</description>
+      <description>48.7 kOhm 1% 0.1 W 0603 Thick Film Resistor (U7B Floor 6.49V Fall / 6.79V Rise w/ 1M Hyst)</description>
       <fields>
         <field name="Manufacturer">Yageo</field>
-        <field name="MPN">RC0603FR-0749K9L</field>
+        <field name="MPN">RC0603FR-0748K7L</field>
         <field name="DNP"/>
         <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
         <field name="Datasheet"/>
-        <field name="Description">49.9 kOhm 1% 0.1 W 0603 Thick Film Resistor (6.7V Floor Reference Top)</field>
+        <field name="Description">48.7 kOhm 1% 0.1 W 0603 Thick Film Resistor (U7B Floor 6.49V Fall / 6.79V Rise w/ 1M Hyst)</field>
       </fields>
       <libsource lib="marine_stereo_lib" part="R" description=""/>
       <property name="Manufacturer" value="Yageo"/>
-      <property name="MPN" value="RC0603FR-0749K9L"/>
+      <property name="MPN" value="RC0603FR-0748K7L"/>
       <property name="DNP" value=""/>
       <property name="Sheetname" value="01 Power &amp; Surge Protection"/>
       <property name="Sheetfile" value="01_Power_Protection.kicad_sch"/>
@@ -2826,6 +2826,35 @@
       <property name="Sheetfile" value="01_Power_Protection.kicad_sch"/>
       <sheetpath names="/01 Power &amp; Surge Protection/" tstamps="/aba8b1c7-9f0b-5d0d-9c08-50a88a91d1de/"/>
       <tstamps>026277b3-f658-4952-931b-9883c8eda2b4</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R173">
+      <value>1M</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <description>1.0 MOhm 1% 0.1 W 0603 Thick Film Resistor (U7 ~27 mV / ~0.30 V Hysteresis Feedback)</description>
+      <fields>
+        <field name="Manufacturer">Yageo</field>
+        <field name="MPN">RC0603FR-071ML</field>
+        <field name="DNP"/>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">1.0 MOhm 1% 0.1 W 0603 Thick Film Resistor (U7 ~27 mV / ~0.30 V Hysteresis Feedback)</field>
+      </fields>
+      <libsource lib="marine_stereo_lib" part="R" description=""/>
+      <property name="Manufacturer" value="Yageo"/>
+      <property name="MPN" value="RC0603FR-071ML"/>
+      <property name="DNP" value=""/>
+      <property name="Sheetname" value="01 Power &amp; Surge Protection"/>
+      <property name="Sheetfile" value="01_Power_Protection.kicad_sch"/>
+      <sheetpath names="/01 Power &amp; Surge Protection/" tstamps="/aba8b1c7-9f0b-5d0d-9c08-50a88a91d1de/"/>
+      <tstamps>d5adfc2e-02d2-4c9a-aa47-9ce08620d4af</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -11013,20 +11042,20 @@
       </units>
     </comp>
     <comp ref="C167">
-      <value>2.2uF 50V BP</value>
-      <footprint>Capacitor_SMD:CP_Elec_5x5.4</footprint>
-      <description>2.2 uF 50 V Bi-Polar SMD Audio Electrolytic Capacitor (5x5.4 mm)</description>
+      <value>22uF 25V BP</value>
+      <footprint>Capacitor_SMD:CP_Elec_6.3x5.9</footprint>
+      <description>22 uF 25 V -55 to +105 C Bi-Polar SMD Audio Electrolytic Capacitor (6.3x6.1 mm, Aux Hot L DC Block)</description>
       <fields>
         <field name="Manufacturer">Nichicon</field>
-        <field name="MPN">UWP1H2R2MCL1GB</field>
+        <field name="MPN">UUP1E220MCL1GS</field>
         <field name="DNP"/>
-        <field name="Footprint">Capacitor_SMD:CP_Elec_5x5.4</field>
+        <field name="Footprint">Capacitor_SMD:CP_Elec_6.3x5.9</field>
         <field name="Datasheet"/>
-        <field name="Description">2.2 uF 50 V Bi-Polar SMD Audio Electrolytic Capacitor (5x5.4 mm)</field>
+        <field name="Description">22 uF 25 V -55 to +105 C Bi-Polar SMD Audio Electrolytic Capacitor (6.3x6.1 mm, Aux Hot L DC Block)</field>
       </fields>
       <libsource lib="marine_stereo_lib" part="C" description=""/>
       <property name="Manufacturer" value="Nichicon"/>
-      <property name="MPN" value="UWP1H2R2MCL1GB"/>
+      <property name="MPN" value="UUP1E220MCL1GS"/>
       <property name="DNP" value=""/>
       <property name="Sheetname" value="05 FM Tuner, BT &amp; Aux-In ADC"/>
       <property name="Sheetfile" value="05_Radio_BT_AuxIn.kicad_sch"/>
@@ -11042,20 +11071,20 @@
       </units>
     </comp>
     <comp ref="C168">
-      <value>2.2uF 50V BP</value>
-      <footprint>Capacitor_SMD:CP_Elec_5x5.4</footprint>
-      <description>2.2 uF 50 V Bi-Polar SMD Audio Electrolytic Capacitor (5x5.4 mm)</description>
+      <value>22uF 25V BP</value>
+      <footprint>Capacitor_SMD:CP_Elec_6.3x5.9</footprint>
+      <description>22 uF 25 V -55 to +105 C Bi-Polar SMD Audio Electrolytic Capacitor (6.3x6.1 mm, Aux Hot R DC Block)</description>
       <fields>
         <field name="Manufacturer">Nichicon</field>
-        <field name="MPN">UWP1H2R2MCL1GB</field>
+        <field name="MPN">UUP1E220MCL1GS</field>
         <field name="DNP"/>
-        <field name="Footprint">Capacitor_SMD:CP_Elec_5x5.4</field>
+        <field name="Footprint">Capacitor_SMD:CP_Elec_6.3x5.9</field>
         <field name="Datasheet"/>
-        <field name="Description">2.2 uF 50 V Bi-Polar SMD Audio Electrolytic Capacitor (5x5.4 mm)</field>
+        <field name="Description">22 uF 25 V -55 to +105 C Bi-Polar SMD Audio Electrolytic Capacitor (6.3x6.1 mm, Aux Hot R DC Block)</field>
       </fields>
       <libsource lib="marine_stereo_lib" part="C" description=""/>
       <property name="Manufacturer" value="Nichicon"/>
-      <property name="MPN" value="UWP1H2R2MCL1GB"/>
+      <property name="MPN" value="UUP1E220MCL1GS"/>
       <property name="DNP" value=""/>
       <property name="Sheetname" value="05 FM Tuner, BT &amp; Aux-In ADC"/>
       <property name="Sheetfile" value="05_Radio_BT_AuxIn.kicad_sch"/>
@@ -11564,20 +11593,20 @@
       </units>
     </comp>
     <comp ref="C201">
-      <value>2.2uF 50V BP</value>
-      <footprint>Capacitor_SMD:CP_Elec_5x5.4</footprint>
-      <description>2.2 uF 50 V Bi-Polar SMD Audio Electrolytic Capacitor (Shield L DC Block)</description>
+      <value>22uF 25V BP</value>
+      <footprint>Capacitor_SMD:CP_Elec_6.3x5.9</footprint>
+      <description>22 uF 25 V -55 to +105 C Bi-Polar SMD Audio Electrolytic Capacitor (6.3x6.1 mm, Shield L DC Block)</description>
       <fields>
         <field name="Manufacturer">Nichicon</field>
-        <field name="MPN">UWP1H2R2MCL1GB</field>
+        <field name="MPN">UUP1E220MCL1GS</field>
         <field name="DNP"/>
-        <field name="Footprint">Capacitor_SMD:CP_Elec_5x5.4</field>
+        <field name="Footprint">Capacitor_SMD:CP_Elec_6.3x5.9</field>
         <field name="Datasheet"/>
-        <field name="Description">2.2 uF 50 V Bi-Polar SMD Audio Electrolytic Capacitor (Shield L DC Block)</field>
+        <field name="Description">22 uF 25 V -55 to +105 C Bi-Polar SMD Audio Electrolytic Capacitor (6.3x6.1 mm, Shield L DC Block)</field>
       </fields>
       <libsource lib="marine_stereo_lib" part="C" description=""/>
       <property name="Manufacturer" value="Nichicon"/>
-      <property name="MPN" value="UWP1H2R2MCL1GB"/>
+      <property name="MPN" value="UUP1E220MCL1GS"/>
       <property name="DNP" value=""/>
       <property name="Sheetname" value="05 FM Tuner, BT &amp; Aux-In ADC"/>
       <property name="Sheetfile" value="05_Radio_BT_AuxIn.kicad_sch"/>
@@ -11593,20 +11622,20 @@
       </units>
     </comp>
     <comp ref="C202">
-      <value>2.2uF 50V BP</value>
-      <footprint>Capacitor_SMD:CP_Elec_5x5.4</footprint>
-      <description>2.2 uF 50 V Bi-Polar SMD Audio Electrolytic Capacitor (Shield R DC Block)</description>
+      <value>22uF 25V BP</value>
+      <footprint>Capacitor_SMD:CP_Elec_6.3x5.9</footprint>
+      <description>22 uF 25 V -55 to +105 C Bi-Polar SMD Audio Electrolytic Capacitor (6.3x6.1 mm, Shield R DC Block)</description>
       <fields>
         <field name="Manufacturer">Nichicon</field>
-        <field name="MPN">UWP1H2R2MCL1GB</field>
+        <field name="MPN">UUP1E220MCL1GS</field>
         <field name="DNP"/>
-        <field name="Footprint">Capacitor_SMD:CP_Elec_5x5.4</field>
+        <field name="Footprint">Capacitor_SMD:CP_Elec_6.3x5.9</field>
         <field name="Datasheet"/>
-        <field name="Description">2.2 uF 50 V Bi-Polar SMD Audio Electrolytic Capacitor (Shield R DC Block)</field>
+        <field name="Description">22 uF 25 V -55 to +105 C Bi-Polar SMD Audio Electrolytic Capacitor (6.3x6.1 mm, Shield R DC Block)</field>
       </fields>
       <libsource lib="marine_stereo_lib" part="C" description=""/>
       <property name="Manufacturer" value="Nichicon"/>
-      <property name="MPN" value="UWP1H2R2MCL1GB"/>
+      <property name="MPN" value="UUP1E220MCL1GS"/>
       <property name="DNP" value=""/>
       <property name="Sheetname" value="05 FM Tuner, BT &amp; Aux-In ADC"/>
       <property name="Sheetfile" value="05_Radio_BT_AuxIn.kicad_sch"/>
@@ -11680,20 +11709,20 @@
       </units>
     </comp>
     <comp ref="C205">
-      <value>2.2uF 50V BP</value>
-      <footprint>Capacitor_SMD:CP_Elec_5x5.4</footprint>
-      <description>2.2 uF 50 V Bi-Polar SMD Audio Electrolytic Capacitor (ADC VINL1 DC Block)</description>
+      <value>22uF 25V BP</value>
+      <footprint>Capacitor_SMD:CP_Elec_6.3x5.9</footprint>
+      <description>22 uF 25 V -55 to +105 C Bi-Polar SMD Audio Electrolytic Capacitor (6.3x6.1 mm, OPA Out L DC Block)</description>
       <fields>
         <field name="Manufacturer">Nichicon</field>
-        <field name="MPN">UWP1H2R2MCL1GB</field>
+        <field name="MPN">UUP1E220MCL1GS</field>
         <field name="DNP"/>
-        <field name="Footprint">Capacitor_SMD:CP_Elec_5x5.4</field>
+        <field name="Footprint">Capacitor_SMD:CP_Elec_6.3x5.9</field>
         <field name="Datasheet"/>
-        <field name="Description">2.2 uF 50 V Bi-Polar SMD Audio Electrolytic Capacitor (ADC VINL1 DC Block)</field>
+        <field name="Description">22 uF 25 V -55 to +105 C Bi-Polar SMD Audio Electrolytic Capacitor (6.3x6.1 mm, OPA Out L DC Block)</field>
       </fields>
       <libsource lib="marine_stereo_lib" part="C" description=""/>
       <property name="Manufacturer" value="Nichicon"/>
-      <property name="MPN" value="UWP1H2R2MCL1GB"/>
+      <property name="MPN" value="UUP1E220MCL1GS"/>
       <property name="DNP" value=""/>
       <property name="Sheetname" value="05 FM Tuner, BT &amp; Aux-In ADC"/>
       <property name="Sheetfile" value="05_Radio_BT_AuxIn.kicad_sch"/>
@@ -11709,25 +11738,83 @@
       </units>
     </comp>
     <comp ref="C206">
-      <value>2.2uF 50V BP</value>
-      <footprint>Capacitor_SMD:CP_Elec_5x5.4</footprint>
-      <description>2.2 uF 50 V Bi-Polar SMD Audio Electrolytic Capacitor (ADC VINR1 DC Block)</description>
+      <value>22uF 25V BP</value>
+      <footprint>Capacitor_SMD:CP_Elec_6.3x5.9</footprint>
+      <description>22 uF 25 V -55 to +105 C Bi-Polar SMD Audio Electrolytic Capacitor (6.3x6.1 mm, OPA Out R DC Block)</description>
       <fields>
         <field name="Manufacturer">Nichicon</field>
-        <field name="MPN">UWP1H2R2MCL1GB</field>
+        <field name="MPN">UUP1E220MCL1GS</field>
         <field name="DNP"/>
-        <field name="Footprint">Capacitor_SMD:CP_Elec_5x5.4</field>
+        <field name="Footprint">Capacitor_SMD:CP_Elec_6.3x5.9</field>
         <field name="Datasheet"/>
-        <field name="Description">2.2 uF 50 V Bi-Polar SMD Audio Electrolytic Capacitor (ADC VINR1 DC Block)</field>
+        <field name="Description">22 uF 25 V -55 to +105 C Bi-Polar SMD Audio Electrolytic Capacitor (6.3x6.1 mm, OPA Out R DC Block)</field>
       </fields>
       <libsource lib="marine_stereo_lib" part="C" description=""/>
       <property name="Manufacturer" value="Nichicon"/>
-      <property name="MPN" value="UWP1H2R2MCL1GB"/>
+      <property name="MPN" value="UUP1E220MCL1GS"/>
       <property name="DNP" value=""/>
       <property name="Sheetname" value="05 FM Tuner, BT &amp; Aux-In ADC"/>
       <property name="Sheetfile" value="05_Radio_BT_AuxIn.kicad_sch"/>
       <sheetpath names="/05 FM Tuner, BT &amp; Aux-In ADC/" tstamps="/19105d56-d324-556b-9c55-e48885760a32/"/>
       <tstamps>b91ff86f-9359-4b08-bed2-3b3ec873d308</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C207">
+      <value>10uF 25V</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <description>10 uF 25 V X5R 0805 MLCC (TEF_VDDA_3V3 Local Bulk Decoupling)</description>
+      <fields>
+        <field name="Manufacturer">Murata Electronics</field>
+        <field name="MPN">GRM21BR61E106KA73L</field>
+        <field name="DNP"/>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">10 uF 25 V X5R 0805 MLCC (TEF_VDDA_3V3 Local Bulk Decoupling)</field>
+      </fields>
+      <libsource lib="marine_stereo_lib" part="C" description=""/>
+      <property name="Manufacturer" value="Murata Electronics"/>
+      <property name="MPN" value="GRM21BR61E106KA73L"/>
+      <property name="DNP" value=""/>
+      <property name="Sheetname" value="05 FM Tuner, BT &amp; Aux-In ADC"/>
+      <property name="Sheetfile" value="05_Radio_BT_AuxIn.kicad_sch"/>
+      <sheetpath names="/05 FM Tuner, BT &amp; Aux-In ADC/" tstamps="/19105d56-d324-556b-9c55-e48885760a32/"/>
+      <tstamps>1d0c990e-ab9a-468d-8fe2-97565c24eafc</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C208">
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <description>100 nF 16 V X7R 0603 MLCC (Pre-Out Return HF Bypass)</description>
+      <fields>
+        <field name="Manufacturer">Murata Electronics</field>
+        <field name="MPN">GRM188R71C104KA01D</field>
+        <field name="DNP"/>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">100 nF 16 V X7R 0603 MLCC (Pre-Out Return HF Bypass)</field>
+      </fields>
+      <libsource lib="marine_stereo_lib" part="C" description=""/>
+      <property name="Manufacturer" value="Murata Electronics"/>
+      <property name="MPN" value="GRM188R71C104KA01D"/>
+      <property name="DNP" value=""/>
+      <property name="Sheetname" value="05 FM Tuner, BT &amp; Aux-In ADC"/>
+      <property name="Sheetfile" value="05_Radio_BT_AuxIn.kicad_sch"/>
+      <sheetpath names="/05 FM Tuner, BT &amp; Aux-In ADC/" tstamps="/19105d56-d324-556b-9c55-e48885760a32/"/>
+      <tstamps>0f93192e-f623-457e-b721-b40303de8b5c</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -11844,6 +11931,35 @@
       <property name="Sheetfile" value="05_Radio_BT_AuxIn.kicad_sch"/>
       <sheetpath names="/05 FM Tuner, BT &amp; Aux-In ADC/" tstamps="/19105d56-d324-556b-9c55-e48885760a32/"/>
       <tstamps>1c4e2230-17bf-53bb-b9e7-0cc09306bb2f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="FB7">
+      <value>120R</value>
+      <footprint>Inductor_SMD:L_0603_1608Metric</footprint>
+      <description>120 Ohm @ 100 MHz 2 A 0603 Ferrite Bead (TEF6686 VDDA_IFADC + XTAL Filter)</description>
+      <fields>
+        <field name="Manufacturer">Murata Electronics</field>
+        <field name="MPN">BLM18PG121SN1D</field>
+        <field name="DNP"/>
+        <field name="Footprint">Inductor_SMD:L_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">120 Ohm @ 100 MHz 2 A 0603 Ferrite Bead (TEF6686 VDDA_IFADC + XTAL Filter)</field>
+      </fields>
+      <libsource lib="marine_stereo_lib" part="FB" description=""/>
+      <property name="Manufacturer" value="Murata Electronics"/>
+      <property name="MPN" value="BLM18PG121SN1D"/>
+      <property name="DNP" value=""/>
+      <property name="Sheetname" value="05 FM Tuner, BT &amp; Aux-In ADC"/>
+      <property name="Sheetfile" value="05_Radio_BT_AuxIn.kicad_sch"/>
+      <sheetpath names="/05 FM Tuner, BT &amp; Aux-In ADC/" tstamps="/19105d56-d324-556b-9c55-e48885760a32/"/>
+      <tstamps>8c3e8b1c-596b-43db-852c-fb9eadf89525</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -12286,20 +12402,20 @@
       </units>
     </comp>
     <comp ref="R122">
-      <value>20k</value>
+      <value>28k</value>
       <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
-      <description>20 kOhm 1% 0.1 W 0603 Thick Film Resistor (Aux 0.5x Diff Input)</description>
+      <description>28.0 kOhm 1% 0.1 W 0603 Thick Film Resistor (Aux -8.94 dB Diff Input)</description>
       <fields>
         <field name="Manufacturer">Yageo</field>
-        <field name="MPN">RC0603FR-0720KL</field>
+        <field name="MPN">RC0603FR-0728KL</field>
         <field name="DNP"/>
         <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
         <field name="Datasheet"/>
-        <field name="Description">20 kOhm 1% 0.1 W 0603 Thick Film Resistor (Aux 0.5x Diff Input)</field>
+        <field name="Description">28.0 kOhm 1% 0.1 W 0603 Thick Film Resistor (Aux -8.94 dB Diff Input)</field>
       </fields>
       <libsource lib="marine_stereo_lib" part="R" description=""/>
       <property name="Manufacturer" value="Yageo"/>
-      <property name="MPN" value="RC0603FR-0720KL"/>
+      <property name="MPN" value="RC0603FR-0728KL"/>
       <property name="DNP" value=""/>
       <property name="Sheetname" value="05 FM Tuner, BT &amp; Aux-In ADC"/>
       <property name="Sheetfile" value="05_Radio_BT_AuxIn.kicad_sch"/>
@@ -12315,20 +12431,20 @@
       </units>
     </comp>
     <comp ref="R123">
-      <value>20k</value>
+      <value>28k</value>
       <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
-      <description>20 kOhm 1% 0.1 W 0603 Thick Film Resistor (Aux 0.5x Diff Input)</description>
+      <description>28.0 kOhm 1% 0.1 W 0603 Thick Film Resistor (Aux -8.94 dB Diff Input)</description>
       <fields>
         <field name="Manufacturer">Yageo</field>
-        <field name="MPN">RC0603FR-0720KL</field>
+        <field name="MPN">RC0603FR-0728KL</field>
         <field name="DNP"/>
         <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
         <field name="Datasheet"/>
-        <field name="Description">20 kOhm 1% 0.1 W 0603 Thick Film Resistor (Aux 0.5x Diff Input)</field>
+        <field name="Description">28.0 kOhm 1% 0.1 W 0603 Thick Film Resistor (Aux -8.94 dB Diff Input)</field>
       </fields>
       <libsource lib="marine_stereo_lib" part="R" description=""/>
       <property name="Manufacturer" value="Yageo"/>
-      <property name="MPN" value="RC0603FR-0720KL"/>
+      <property name="MPN" value="RC0603FR-0728KL"/>
       <property name="DNP" value=""/>
       <property name="Sheetname" value="05 FM Tuner, BT &amp; Aux-In ADC"/>
       <property name="Sheetfile" value="05_Radio_BT_AuxIn.kicad_sch"/>
@@ -12402,20 +12518,20 @@
       </units>
     </comp>
     <comp ref="R126">
-      <value>20k</value>
+      <value>28k</value>
       <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
-      <description>20 kOhm 1% 0.1 W 0603 Thick Film Resistor (Aux 0.5x Diff Input)</description>
+      <description>28.0 kOhm 1% 0.1 W 0603 Thick Film Resistor (Aux -8.94 dB Diff Input)</description>
       <fields>
         <field name="Manufacturer">Yageo</field>
-        <field name="MPN">RC0603FR-0720KL</field>
+        <field name="MPN">RC0603FR-0728KL</field>
         <field name="DNP"/>
         <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
         <field name="Datasheet"/>
-        <field name="Description">20 kOhm 1% 0.1 W 0603 Thick Film Resistor (Aux 0.5x Diff Input)</field>
+        <field name="Description">28.0 kOhm 1% 0.1 W 0603 Thick Film Resistor (Aux -8.94 dB Diff Input)</field>
       </fields>
       <libsource lib="marine_stereo_lib" part="R" description=""/>
       <property name="Manufacturer" value="Yageo"/>
-      <property name="MPN" value="RC0603FR-0720KL"/>
+      <property name="MPN" value="RC0603FR-0728KL"/>
       <property name="DNP" value=""/>
       <property name="Sheetname" value="05 FM Tuner, BT &amp; Aux-In ADC"/>
       <property name="Sheetfile" value="05_Radio_BT_AuxIn.kicad_sch"/>
@@ -12431,20 +12547,20 @@
       </units>
     </comp>
     <comp ref="R127">
-      <value>20k</value>
+      <value>28k</value>
       <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
-      <description>20 kOhm 1% 0.1 W 0603 Thick Film Resistor (Aux 0.5x Diff Input)</description>
+      <description>28.0 kOhm 1% 0.1 W 0603 Thick Film Resistor (Aux -8.94 dB Diff Input)</description>
       <fields>
         <field name="Manufacturer">Yageo</field>
-        <field name="MPN">RC0603FR-0720KL</field>
+        <field name="MPN">RC0603FR-0728KL</field>
         <field name="DNP"/>
         <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
         <field name="Datasheet"/>
-        <field name="Description">20 kOhm 1% 0.1 W 0603 Thick Film Resistor (Aux 0.5x Diff Input)</field>
+        <field name="Description">28.0 kOhm 1% 0.1 W 0603 Thick Film Resistor (Aux -8.94 dB Diff Input)</field>
       </fields>
       <libsource lib="marine_stereo_lib" part="R" description=""/>
       <property name="Manufacturer" value="Yageo"/>
-      <property name="MPN" value="RC0603FR-0720KL"/>
+      <property name="MPN" value="RC0603FR-0728KL"/>
       <property name="DNP" value=""/>
       <property name="Sheetname" value="05 FM Tuner, BT &amp; Aux-In ADC"/>
       <property name="Sheetfile" value="05_Radio_BT_AuxIn.kicad_sch"/>
@@ -12605,20 +12721,20 @@
       </units>
     </comp>
     <comp ref="R171">
-      <value>16k2</value>
+      <value>13k3</value>
       <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
-      <description>16.2 kOhm 1% 0.1 W 0603 Thick Film Resistor (OPA1678 1.91V Bias Top)</description>
+      <description>13.3 kOhm 1% 0.1 W 0603 Thick Film Resistor (OPA1678 2.15V Bias Top)</description>
       <fields>
         <field name="Manufacturer">Yageo</field>
-        <field name="MPN">RC0603FR-0716K2L</field>
+        <field name="MPN">RC0603FR-0713K3L</field>
         <field name="DNP"/>
         <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
         <field name="Datasheet"/>
-        <field name="Description">16.2 kOhm 1% 0.1 W 0603 Thick Film Resistor (OPA1678 1.91V Bias Top)</field>
+        <field name="Description">13.3 kOhm 1% 0.1 W 0603 Thick Film Resistor (OPA1678 2.15V Bias Top)</field>
       </fields>
       <libsource lib="marine_stereo_lib" part="R" description=""/>
       <property name="Manufacturer" value="Yageo"/>
-      <property name="MPN" value="RC0603FR-0716K2L"/>
+      <property name="MPN" value="RC0603FR-0713K3L"/>
       <property name="DNP" value=""/>
       <property name="Sheetname" value="05 FM Tuner, BT &amp; Aux-In ADC"/>
       <property name="Sheetfile" value="05_Radio_BT_AuxIn.kicad_sch"/>
@@ -12653,6 +12769,35 @@
       <property name="Sheetfile" value="05_Radio_BT_AuxIn.kicad_sch"/>
       <sheetpath names="/05 FM Tuner, BT &amp; Aux-In ADC/" tstamps="/19105d56-d324-556b-9c55-e48885760a32/"/>
       <tstamps>43f3eec8-dc35-4859-b429-6cf118761a1e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R174">
+      <value>10R</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <description>10 Ohm 1% 0.25 W 1206 Thick Film Resistor (Pre-Out Return Ground-Loop Lift, blocks CMC1 bypass)</description>
+      <fields>
+        <field name="Manufacturer">Yageo</field>
+        <field name="MPN">RC1206FR-0710RL</field>
+        <field name="DNP"/>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">10 Ohm 1% 0.25 W 1206 Thick Film Resistor (Pre-Out Return Ground-Loop Lift, blocks CMC1 bypass)</field>
+      </fields>
+      <libsource lib="marine_stereo_lib" part="R" description=""/>
+      <property name="Manufacturer" value="Yageo"/>
+      <property name="MPN" value="RC1206FR-0710RL"/>
+      <property name="DNP" value=""/>
+      <property name="Sheetname" value="05 FM Tuner, BT &amp; Aux-In ADC"/>
+      <property name="Sheetfile" value="05_Radio_BT_AuxIn.kicad_sch"/>
+      <sheetpath names="/05 FM Tuner, BT &amp; Aux-In ADC/" tstamps="/19105d56-d324-556b-9c55-e48885760a32/"/>
+      <tstamps>9ca1fc39-5a7f-4f1a-892a-a82c9145699d</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -12816,19 +12961,19 @@
     </comp>
     <comp ref="Y3">
       <value>9.216MHz</value>
-      <footprint>Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm</footprint>
-      <description>9.216 MHz +/-10 ppm 10 pF Fundamental SMD Crystal (TEF6686)</description>
+      <footprint>Crystal:Crystal_SMD_5032-4Pin_5.0x3.2mm</footprint>
+      <description>9.216 MHz +/-20 ppm 16 pF -40 to +85 C Fundamental 5.0x3.2mm 4-Pad SMD Crystal (ESR &lt;= 100 Ohm)</description>
       <fields>
-        <field name="Manufacturer">TXC Corporation</field>
-        <field name="MPN">7M-9.216MEEQ-T</field>
+        <field name="Manufacturer">Abracon</field>
+        <field name="MPN">ABM3B-9.216MHZ-16-D4Y-T</field>
         <field name="DNP"/>
-        <field name="Footprint">Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm</field>
+        <field name="Footprint">Crystal:Crystal_SMD_5032-4Pin_5.0x3.2mm</field>
         <field name="Datasheet"/>
-        <field name="Description">9.216 MHz +/-10 ppm 10 pF Fundamental SMD Crystal (TEF6686)</field>
+        <field name="Description">9.216 MHz +/-20 ppm 16 pF -40 to +85 C Fundamental 5.0x3.2mm 4-Pad SMD Crystal (ESR &lt;= 100 Ohm)</field>
       </fields>
       <libsource lib="marine_stereo_lib" part="XTAL4" description="24.000 MHz +/-20 ppm 8 pF Fundamental Crystal"/>
-      <property name="Manufacturer" value="TXC Corporation"/>
-      <property name="MPN" value="7M-9.216MEEQ-T"/>
+      <property name="Manufacturer" value="Abracon"/>
+      <property name="MPN" value="ABM3B-9.216MHZ-16-D4Y-T"/>
       <property name="DNP" value=""/>
       <property name="Sheetname" value="05 FM Tuner, BT &amp; Aux-In ADC"/>
       <property name="Sheetfile" value="05_Radio_BT_AuxIn.kicad_sch"/>
@@ -14744,22 +14889,22 @@
       </pins>
     </libpart>
     <libpart lib="marine_stereo_lib" part="CMC_PWR">
-      <description>20 A 1.3 mH High-Current Common-Mode Power Line Choke (WE-CMB XXL)</description>
+      <description>1.0 mH 22 A 2.1 mOhm Compact Vertical Common-Mode Power Line Choke (30x19 mm; RTV retention)</description>
       <fields>
         <field name="Reference">L</field>
-        <field name="Value">7448262013</field>
-        <field name="Footprint">Inductor_THT:L_CommonMode_Wuerth_WE-CMB-XXL</field>
+        <field name="Value">PH9455.105NL</field>
+        <field name="Footprint">Inductor_THT:L_CommonMode_PulseElectronics_PH9455x105NL_1</field>
         <field name="Datasheet"/>
-        <field name="Description">20 A 1.3 mH High-Current Common-Mode Power Line Choke (WE-CMB XXL)</field>
-        <field name="Manufacturer">Wurth Elektronik</field>
-        <field name="MPN">7448262013</field>
+        <field name="Description">1.0 mH 22 A 2.1 mOhm Compact Vertical Common-Mode Power Line Choke (30x19 mm; RTV retention)</field>
+        <field name="Manufacturer">Pulse Electronics</field>
+        <field name="MPN">PH9455.105NL</field>
         <field name="DNP"/>
       </fields>
       <pins>
         <pin num="1" name="1" type="passive"/>
-        <pin num="6" name="6" type="passive"/>
-        <pin num="7" name="7" type="passive"/>
-        <pin num="12" name="12" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+        <pin num="3" name="3" type="passive"/>
+        <pin num="4" name="4" type="passive"/>
       </pins>
     </libpart>
     <libpart lib="marine_stereo_lib" part="CONN_10P_SWD">
@@ -16198,6 +16343,7 @@
     <net code="1" name="/HW_MUTE" class="Default">
       <node ref="R11" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="R12" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R173" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="U1" pin="N12" pinfunction="GPIO_AD_00_N12" pintype="bidirectional"/>
       <node ref="U12" pin="60" pinfunction="~{STBY}_60" pintype="input"/>
       <node ref="U13" pin="17" pinfunction="XSMT_17" pintype="input"/>
@@ -16258,7 +16404,6 @@
     <net code="9" name="3V3_AVDD" class="Default">
       <node ref="C143" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="C144" pin="1" pinfunction="1_1" pintype="passive"/>
-      <node ref="C152" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="C160" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="C180" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="C181" pin="1" pinfunction="1_1" pintype="passive"/>
@@ -16266,12 +16411,11 @@
       <node ref="C26" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="FB3" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="FB6" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="FB7" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U10" pin="1" pinfunction="OUT_1" pintype="power_out"/>
       <node ref="U13" pin="1" pinfunction="CPVDD_1" pintype="power_in"/>
       <node ref="U13" pin="8" pinfunction="AVDD_8" pintype="power_in"/>
       <node ref="U14" pin="8" pinfunction="AVDD_8" pintype="power_in"/>
-      <node ref="U15" pin="1" pinfunction="VDDA_IFADC_1" pintype="power_in"/>
-      <node ref="Y3" pin="3" pinfunction="X2_3" pintype="passive"/>
     </net>
     <net code="10" name="3V3_DIG" class="Default">
       <node ref="C140" pin="1" pinfunction="1_1" pintype="passive"/>
@@ -16535,6 +16679,8 @@
       <node ref="C181" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="C203" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="C204" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C207" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C208" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="C24" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="C25" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="C26" pin="2" pinfunction="2_2" pintype="passive"/>
@@ -16543,10 +16689,10 @@
       <node ref="D12" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="D13" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="D14" pin="2" pinfunction="2_2" pintype="passive"/>
-      <node ref="J3" pin="6" pinfunction="PRE_OUT_AGND_6" pintype="passive"/>
       <node ref="J5" pin="2" pinfunction="RF_GND_2" pintype="passive"/>
       <node ref="R121" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="R172" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R174" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="R2" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U10" pin="2" pinfunction="GND_2" pintype="power_in"/>
       <node ref="U10" pin="5" pinfunction="EP_5" pintype="power_in"/>
@@ -17641,6 +17787,7 @@
     </net>
     <net code="207" name="PF_FAST" class="Default">
       <node ref="C7" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="R173" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="R8" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="R9" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U7" pin="3" pinfunction="IN1+_3" pintype="input"/>
@@ -17705,7 +17852,7 @@
       <node ref="C97" pin="2" pinfunction="-_2" pintype="passive"/>
       <node ref="C98" pin="2" pinfunction="-_2" pintype="passive"/>
       <node ref="C99" pin="2" pinfunction="2_2" pintype="passive"/>
-      <node ref="CMC1" pin="7" pinfunction="7_7" pintype="passive"/>
+      <node ref="CMC1" pin="3" pinfunction="3_3" pintype="passive"/>
       <node ref="R1" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="R5" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="R7" pin="2" pinfunction="2_2" pintype="passive"/>
@@ -17731,7 +17878,7 @@
     </net>
     <net code="211" name="PGND_RAW" class="Default">
       <node ref="C2" pin="2" pinfunction="2_2" pintype="passive"/>
-      <node ref="CMC1" pin="6" pinfunction="6_6" pintype="passive"/>
+      <node ref="CMC1" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="D1" pin="2" pinfunction="A_2" pintype="passive"/>
       <node ref="J1" pin="2" pinfunction="PGND_RAW_2" pintype="passive"/>
     </net>
@@ -17769,7 +17916,12 @@
       <node ref="J3" pin="5" pinfunction="PRE_OUT_R_5" pintype="passive"/>
       <node ref="R113" pin="2" pinfunction="2_2" pintype="passive"/>
     </net>
-    <net code="220" name="PVDD" class="Default">
+    <net code="220" name="PRE_OUT_RET" class="Default">
+      <node ref="C208" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="J3" pin="6" pinfunction="PRE_OUT_AGND_6" pintype="passive"/>
+      <node ref="R174" pin="1" pinfunction="1_1" pintype="passive"/>
+    </net>
+    <net code="221" name="PVDD" class="Default">
       <node ref="C10" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="C100" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="C101" pin="1" pinfunction="1_1" pintype="passive"/>
@@ -17806,473 +17958,480 @@
       <node ref="U8" pin="12" pinfunction="VIN2_12" pintype="power_in"/>
       <node ref="U8" pin="8" pinfunction="VIN1_8" pintype="power_in"/>
     </net>
-    <net code="221" name="QSPI_CLK" class="Default">
+    <net code="222" name="QSPI_CLK" class="Default">
       <node ref="R74" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="U2" pin="6" pinfunction="SCK_6" pintype="input"/>
     </net>
-    <net code="222" name="QSPI_CLK_RT" class="Default">
+    <net code="223" name="QSPI_CLK_RT" class="Default">
       <node ref="R74" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U1" pin="G14" pinfunction="GPIO_SD_B2_07_G14" pintype="bidirectional"/>
     </net>
-    <net code="223" name="QSPI_CS_N" class="Default">
+    <net code="224" name="QSPI_CS_N" class="Default">
       <node ref="R76" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="U1" pin="F17" pinfunction="GPIO_SD_B2_06_F17" pintype="bidirectional"/>
       <node ref="U2" pin="1" pinfunction="~{CS}_1" pintype="input"/>
     </net>
-    <net code="224" name="QSPI_DQS" class="Default">
+    <net code="225" name="QSPI_DQS" class="Default">
       <node ref="R75" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="TP5" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U1" pin="E14" pinfunction="GPIO_SD_B2_05_E14" pintype="bidirectional"/>
     </net>
-    <net code="225" name="QSPI_IO0" class="Default">
+    <net code="226" name="QSPI_IO0" class="Default">
       <node ref="U1" pin="F15" pinfunction="GPIO_SD_B2_08_F15" pintype="bidirectional"/>
       <node ref="U2" pin="5" pinfunction="SI/IO0_5" pintype="bidirectional"/>
     </net>
-    <net code="226" name="QSPI_IO1" class="Default">
+    <net code="227" name="QSPI_IO1" class="Default">
       <node ref="U1" pin="H15" pinfunction="GPIO_SD_B2_09_H15" pintype="bidirectional"/>
       <node ref="U2" pin="2" pinfunction="SO/IO1_2" pintype="bidirectional"/>
     </net>
-    <net code="227" name="QSPI_IO2" class="Default">
+    <net code="228" name="QSPI_IO2" class="Default">
       <node ref="R77" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="U1" pin="H14" pinfunction="GPIO_SD_B2_10_H14" pintype="bidirectional"/>
       <node ref="U2" pin="3" pinfunction="~{WP}/IO2_3" pintype="bidirectional"/>
     </net>
-    <net code="228" name="QSPI_IO3" class="Default">
+    <net code="229" name="QSPI_IO3" class="Default">
       <node ref="R78" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="U1" pin="F16" pinfunction="GPIO_SD_B2_11_F16" pintype="bidirectional"/>
       <node ref="U2" pin="7" pinfunction="~{HOLD}/IO3_7" pintype="bidirectional"/>
     </net>
-    <net code="229" name="REM_FAULT_N" class="Default">
+    <net code="230" name="REM_FAULT_N" class="Default">
       <node ref="R37" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="U1" pin="P16" pinfunction="GPIO_AD_11_P16" pintype="bidirectional"/>
       <node ref="U11" pin="9" pinfunction="~{ERR}_9" pintype="open_collector"/>
     </net>
-    <net code="230" name="REM_OUT_EN" class="Default">
+    <net code="231" name="REM_OUT_EN" class="Default">
       <node ref="R27" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U1" pin="P15" pinfunction="GPIO_AD_03_P15" pintype="bidirectional"/>
       <node ref="U11" pin="2" pinfunction="EN1_2" pintype="input"/>
     </net>
-    <net code="231" name="RTC_32K_IN" class="Default">
+    <net code="232" name="RTC_32K_IN" class="Default">
       <node ref="C75" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U1" pin="T13" pinfunction="RTC_XTALI_T13" pintype="input"/>
       <node ref="Y2" pin="1" pinfunction="1_1" pintype="passive"/>
     </net>
-    <net code="232" name="RTC_32K_OUT" class="Default">
+    <net code="233" name="RTC_32K_OUT" class="Default">
       <node ref="C76" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U1" pin="U13" pinfunction="RTC_XTALO_U13" pintype="output"/>
       <node ref="Y2" pin="2" pinfunction="2_2" pintype="passive"/>
     </net>
-    <net code="233" name="SDP_3V3_BM0" class="Default">
+    <net code="234" name="SDP_3V3_BM0" class="Default">
       <node ref="J9" pin="2" pinfunction="BM0_RECOVERY_3V3_2" pintype="passive"/>
       <node ref="R43" pin="2" pinfunction="2_2" pintype="passive"/>
     </net>
-    <net code="234" name="SDP_GND_BM1" class="Default">
+    <net code="235" name="SDP_GND_BM1" class="Default">
       <node ref="J9" pin="4" pinfunction="BM1_RECOVERY_GND_4" pintype="passive"/>
       <node ref="R44" pin="1" pinfunction="1_1" pintype="passive"/>
     </net>
-    <net code="235" name="SPK_Z1_L+" class="Default">
+    <net code="236" name="SPK_Z1_L+" class="Default">
       <node ref="C114" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="J2" pin="1" pinfunction="Z1_L+_1" pintype="passive"/>
       <node ref="L8" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="R105" pin="1" pinfunction="1_1" pintype="passive"/>
     </net>
-    <net code="236" name="SPK_Z1_L-" class="Default">
+    <net code="237" name="SPK_Z1_L-" class="Default">
       <node ref="C110" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="J2" pin="2" pinfunction="Z1_L-_2" pintype="passive"/>
       <node ref="L6" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="R104" pin="1" pinfunction="1_1" pintype="passive"/>
     </net>
-    <net code="237" name="SPK_Z1_R+" class="Default">
+    <net code="238" name="SPK_Z1_R+" class="Default">
       <node ref="C122" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="J2" pin="3" pinfunction="Z1_R+_3" pintype="passive"/>
       <node ref="L12" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="R107" pin="1" pinfunction="1_1" pintype="passive"/>
     </net>
-    <net code="238" name="SPK_Z1_R-" class="Default">
+    <net code="239" name="SPK_Z1_R-" class="Default">
       <node ref="C118" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="J2" pin="4" pinfunction="Z1_R-_4" pintype="passive"/>
       <node ref="L10" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="R106" pin="1" pinfunction="1_1" pintype="passive"/>
     </net>
-    <net code="239" name="SPK_Z2_L+" class="Default">
+    <net code="240" name="SPK_Z2_L+" class="Default">
       <node ref="C130" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="J2" pin="5" pinfunction="Z2_L+_5" pintype="passive"/>
       <node ref="L16" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="R109" pin="1" pinfunction="1_1" pintype="passive"/>
     </net>
-    <net code="240" name="SPK_Z2_L-" class="Default">
+    <net code="241" name="SPK_Z2_L-" class="Default">
       <node ref="C126" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="J2" pin="6" pinfunction="Z2_L-_6" pintype="passive"/>
       <node ref="L14" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="R108" pin="1" pinfunction="1_1" pintype="passive"/>
     </net>
-    <net code="241" name="SPK_Z2_R+" class="Default">
+    <net code="242" name="SPK_Z2_R+" class="Default">
       <node ref="C138" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="J2" pin="7" pinfunction="Z2_R+_7" pintype="passive"/>
       <node ref="L20" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="R111" pin="1" pinfunction="1_1" pintype="passive"/>
     </net>
-    <net code="242" name="SPK_Z2_R-" class="Default">
+    <net code="243" name="SPK_Z2_R-" class="Default">
       <node ref="C134" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="J2" pin="8" pinfunction="Z2_R-_8" pintype="passive"/>
       <node ref="L18" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="R110" pin="1" pinfunction="1_1" pintype="passive"/>
     </net>
-    <net code="243" name="STATUS_LED" class="Default">
+    <net code="244" name="STATUS_LED" class="Default">
       <node ref="R90" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U1" pin="J17" pinfunction="GPIO_AD_31_J17" pintype="bidirectional"/>
     </net>
-    <net code="244" name="SWD_CLK" class="Default">
+    <net code="245" name="SWD_CLK" class="Default">
       <node ref="J6" pin="4" pinfunction="SWCLK_4" pintype="passive"/>
       <node ref="R82" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U1" pin="T6" pinfunction="GPIO_LPSR_14_T6" pintype="bidirectional"/>
     </net>
-    <net code="245" name="SWD_DIO" class="Default">
+    <net code="246" name="SWD_DIO" class="Default">
       <node ref="J6" pin="2" pinfunction="SWDIO_2" pintype="passive"/>
       <node ref="R81" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="U1" pin="U7" pinfunction="GPIO_LPSR_15_U7" pintype="bidirectional"/>
     </net>
-    <net code="246" name="SWD_NRST" class="Default">
+    <net code="247" name="SWD_NRST" class="Default">
       <node ref="D6" pin="2" pinfunction="K_2" pintype="passive"/>
       <node ref="J6" pin="10" pinfunction="NRST_10" pintype="passive"/>
     </net>
-    <net code="247" name="SWD_SWO" class="Default">
+    <net code="248" name="SWD_SWO" class="Default">
       <node ref="J6" pin="6" pinfunction="SWO_6" pintype="passive"/>
       <node ref="R83" pin="2" pinfunction="2_2" pintype="passive"/>
     </net>
-    <net code="248" name="SWD_SWO_RT" class="Default">
+    <net code="249" name="SWD_SWO_RT" class="Default">
       <node ref="R83" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U1" pin="T5" pinfunction="GPIO_LPSR_11_T5" pintype="bidirectional"/>
     </net>
-    <net code="249" name="TAS_SDOUT_DNP" class="Default">
+    <net code="250" name="TAS_SDOUT_DNP" class="Default">
       <node ref="R52" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="R95" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="U1" pin="E8" pinfunction="GPIO_DISP_B2_00_E8" pintype="bidirectional"/>
     </net>
-    <net code="250" name="TAS_SDOUT_SRC" class="Default">
+    <net code="251" name="TAS_SDOUT_SRC" class="Default">
       <node ref="R95" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U12" pin="8" pinfunction="SDOUT_1_8" pintype="output"/>
     </net>
-    <net code="251" name="TEF_AM_CAP" class="Default">
+    <net code="252" name="TEF_AM_CAP" class="Default">
       <node ref="C159" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U15" pin="10" pinfunction="AM_LNA_CAP_10" pintype="passive"/>
     </net>
-    <net code="252" name="TEF_AM_IN" class="Default">
+    <net code="253" name="TEF_AM_IN" class="Default">
       <node ref="C158" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U15" pin="9" pinfunction="AM_IN_P_9" pintype="input"/>
     </net>
-    <net code="253" name="TEF_FM_CAP" class="Default">
+    <net code="254" name="TEF_FM_CAP" class="Default">
       <node ref="C156" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U15" pin="4" pinfunction="FM_CAP_4" pintype="passive"/>
     </net>
-    <net code="254" name="TEF_GPIO0_RST" class="Default">
+    <net code="255" name="TEF_GPIO0_RST" class="Default">
       <node ref="R115" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="U15" pin="28" pinfunction="GPIO_0_28" pintype="bidirectional"/>
     </net>
-    <net code="255" name="TEF_VBGP" class="Default">
+    <net code="256" name="TEF_VBGP" class="Default">
       <node ref="C157" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U15" pin="3" pinfunction="VBGP_3" pintype="passive"/>
     </net>
-    <net code="256" name="TEF_VDDA_RF" class="Default">
+    <net code="257" name="TEF_VDDA_3V3" class="Default">
+      <node ref="C152" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C207" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="FB7" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="U15" pin="1" pinfunction="VDDA_IFADC_1" pintype="power_in"/>
+      <node ref="Y3" pin="3" pinfunction="X2_3" pintype="passive"/>
+    </net>
+    <net code="258" name="TEF_VDDA_RF" class="Default">
       <node ref="C154" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="C155" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="FB6" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="U15" pin="7" pinfunction="VDDA_RF_7" pintype="power_in"/>
     </net>
-    <net code="257" name="TEF_XTAL_IN" class="Default">
+    <net code="259" name="TEF_XTAL_IN" class="Default">
       <node ref="U15" pin="32" pinfunction="XTAL_IN_32" pintype="input"/>
       <node ref="Y3" pin="1" pinfunction="X1_1" pintype="passive"/>
     </net>
-    <net code="258" name="TP_GPIO0" class="Default">
+    <net code="260" name="TP_GPIO0" class="Default">
       <node ref="TP1" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U1" pin="K3" pinfunction="GPIO_EMC_B2_02_K3" pintype="bidirectional"/>
     </net>
-    <net code="259" name="TP_GPIO1" class="Default">
+    <net code="261" name="TP_GPIO1" class="Default">
       <node ref="TP2" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U1" pin="R1" pinfunction="GPIO_EMC_B2_03_R1" pintype="bidirectional"/>
     </net>
-    <net code="260" name="TP_GPIO2" class="Default">
+    <net code="262" name="TP_GPIO2" class="Default">
       <node ref="TP3" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U1" pin="M1" pinfunction="GPIO_EMC_B2_04_M1" pintype="bidirectional"/>
     </net>
-    <net code="261" name="TP_GPIO3" class="Default">
+    <net code="263" name="TP_GPIO3" class="Default">
       <node ref="TP4" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U1" pin="M4" pinfunction="GPIO_EMC_B2_14_M4" pintype="bidirectional"/>
     </net>
-    <net code="262" name="TP_ONOFF" class="Default">
+    <net code="264" name="TP_ONOFF" class="Default">
       <node ref="TP6" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U1" pin="U10" pinfunction="ONOFF_U10" pintype="bidirectional"/>
     </net>
-    <net code="263" name="U8_CBOOT" class="Default">
+    <net code="265" name="U8_CBOOT" class="Default">
       <node ref="C13" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="R17" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="U8" pin="14" pinfunction="CBOOT_14" pintype="passive"/>
     </net>
-    <net code="264" name="U8_CFF_N" class="Default">
+    <net code="266" name="U8_CFF_N" class="Default">
       <node ref="C17" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="R19" pin="2" pinfunction="2_2" pintype="passive"/>
     </net>
-    <net code="265" name="U8_EN" class="Default">
+    <net code="267" name="U8_EN" class="Default">
       <node ref="R15" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="U8" pin="7" pinfunction="EN/SYNC_7" pintype="input"/>
     </net>
-    <net code="266" name="U8_FB" class="Default">
+    <net code="268" name="U8_FB" class="Default">
       <node ref="C17" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="R18" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="R20" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U8" pin="4" pinfunction="FB_4" pintype="input"/>
     </net>
-    <net code="267" name="U8_RBOOT" class="Default">
+    <net code="269" name="U8_RBOOT" class="Default">
       <node ref="R17" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U8" pin="13" pinfunction="RBOOT_13" pintype="passive"/>
     </net>
-    <net code="268" name="U8_RT" class="Default">
+    <net code="270" name="U8_RT" class="Default">
       <node ref="R16" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U8" pin="6" pinfunction="RT_6" pintype="passive"/>
     </net>
-    <net code="269" name="U8_SW" class="Default">
+    <net code="271" name="U8_SW" class="Default">
       <node ref="C13" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="L1" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U8" pin="10" pinfunction="SW_10" pintype="output"/>
     </net>
-    <net code="270" name="U8_VCC" class="Default">
+    <net code="272" name="U8_VCC" class="Default">
       <node ref="C12" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U8" pin="2" pinfunction="VCC_2" pintype="passive"/>
     </net>
-    <net code="271" name="U9_FB" class="Default">
+    <net code="273" name="U9_FB" class="Default">
       <node ref="R23" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="R24" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U9" pin="9" pinfunction="FB/VSET_9" pintype="input"/>
     </net>
-    <net code="272" name="U9_MODE" class="Default">
+    <net code="274" name="U9_MODE" class="Default">
       <node ref="R22" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U9" pin="7" pinfunction="MODE/S-CONF_7" pintype="input"/>
     </net>
-    <net code="273" name="U9_SS" class="Default">
+    <net code="275" name="U9_SS" class="Default">
       <node ref="C20" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U9" pin="8" pinfunction="SS/TR_8" pintype="passive"/>
     </net>
-    <net code="274" name="U9_SW" class="Default">
+    <net code="276" name="U9_SW" class="Default">
       <node ref="L2" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U9" pin="2" pinfunction="SW_2" pintype="output"/>
     </net>
-    <net code="275" name="U10_VIN" class="Default">
+    <net code="277" name="U10_VIN" class="Default">
       <node ref="C24" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="FB1" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="U10" pin="4" pinfunction="IN_4" pintype="power_in"/>
     </net>
-    <net code="276" name="U11_FB1" class="Default">
+    <net code="278" name="U11_FB1" class="Default">
       <node ref="R31" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="R32" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U11" pin="15" pinfunction="FB1_15" pintype="input"/>
     </net>
-    <net code="277" name="U11_FB2" class="Default">
+    <net code="279" name="U11_FB2" class="Default">
       <node ref="R33" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="R34" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U11" pin="13" pinfunction="FB2_13" pintype="input"/>
     </net>
-    <net code="278" name="U11_LIM1" class="Default">
+    <net code="280" name="U11_LIM1" class="Default">
       <node ref="R29" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U11" pin="10" pinfunction="LIM1_10" pintype="passive"/>
     </net>
-    <net code="279" name="U11_LIM2" class="Default">
+    <net code="281" name="U11_LIM2" class="Default">
       <node ref="R30" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U11" pin="11" pinfunction="LIM2_11" pintype="passive"/>
     </net>
-    <net code="280" name="U11_SENSE2" class="Default">
+    <net code="282" name="U11_SENSE2" class="Default">
       <node ref="C34" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="R35" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U11" pin="6" pinfunction="SENSE2_6" pintype="output"/>
     </net>
-    <net code="281" name="U11_VCC" class="Default">
+    <net code="283" name="U11_VCC" class="Default">
       <node ref="C31" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U11" pin="4" pinfunction="VCC_4" pintype="passive"/>
     </net>
-    <net code="282" name="U12_AVDD_BYP" class="Default">
+    <net code="284" name="U12_AVDD_BYP" class="Default">
       <node ref="C92" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U12" pin="16" pinfunction="AVDD_BYP_16" pintype="passive"/>
     </net>
-    <net code="283" name="U12_DVDD_BYP" class="Default">
+    <net code="285" name="U12_DVDD_BYP" class="Default">
       <node ref="C89" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U12" pin="3" pinfunction="DVDD_BYP_3" pintype="passive"/>
     </net>
-    <net code="284" name="U12_GPIO2" class="Default">
+    <net code="286" name="U12_GPIO2" class="Default">
       <node ref="R99" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U12" pin="10" pinfunction="GPIO_2_10" pintype="bidirectional"/>
     </net>
-    <net code="285" name="U12_GPIO3" class="Default">
+    <net code="287" name="U12_GPIO3" class="Default">
       <node ref="R100" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U12" pin="62" pinfunction="GPIO_3_62" pintype="bidirectional"/>
     </net>
-    <net code="286" name="U12_GVDD_BYP" class="Default">
+    <net code="288" name="U12_GVDD_BYP" class="Default">
       <node ref="C93" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U12" pin="19" pinfunction="GVDD_BYP_19" pintype="passive"/>
     </net>
-    <net code="287" name="U12_PLL_BYP" class="Default">
+    <net code="289" name="U12_PLL_BYP" class="Default">
       <node ref="C90" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U12" pin="63" pinfunction="PLL_BYP_63" pintype="passive"/>
     </net>
-    <net code="288" name="U12_PVDD_SNS" class="Default">
+    <net code="290" name="U12_PVDD_SNS" class="Default">
       <node ref="R102" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="U12" pin="22" pinfunction="PVDD_SNS_22" pintype="input"/>
     </net>
-    <net code="289" name="U12_VBAT" class="Default">
+    <net code="291" name="U12_VBAT" class="Default">
       <node ref="C94" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="R101" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="U12" pin="21" pinfunction="VBAT_21" pintype="power_in"/>
     </net>
-    <net code="290" name="U12_VREG_BYP" class="Default">
+    <net code="292" name="U12_VREG_BYP" class="Default">
       <node ref="C91" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U12" pin="14" pinfunction="VREG_BYP_14" pintype="passive"/>
     </net>
-    <net code="291" name="U13_CAPM" class="Default">
+    <net code="293" name="U13_CAPM" class="Default">
       <node ref="C145" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="U13" pin="4" pinfunction="CAPM_4" pintype="passive"/>
     </net>
-    <net code="292" name="U13_CAPP" class="Default">
+    <net code="294" name="U13_CAPP" class="Default">
       <node ref="C145" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U13" pin="2" pinfunction="CAPP_2" pintype="passive"/>
     </net>
-    <net code="293" name="U13_LDOO" class="Default">
+    <net code="295" name="U13_LDOO" class="Default">
       <node ref="C141" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="C142" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U13" pin="18" pinfunction="LDOO_18" pintype="passive"/>
     </net>
-    <net code="294" name="U13_OUTL" class="Default">
+    <net code="296" name="U13_OUTL" class="Default">
       <node ref="R112" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U13" pin="6" pinfunction="OUTL_6" pintype="output"/>
     </net>
-    <net code="295" name="U13_OUTR" class="Default">
+    <net code="297" name="U13_OUTR" class="Default">
       <node ref="R113" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U13" pin="7" pinfunction="OUTR_7" pintype="output"/>
     </net>
-    <net code="296" name="U13_VNEG" class="Default">
+    <net code="298" name="U13_VNEG" class="Default">
       <node ref="C146" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U13" pin="5" pinfunction="VNEG_5" pintype="passive"/>
     </net>
-    <net code="297" name="UI_BTN_BACK_EXT" class="Default">
+    <net code="299" name="UI_BTN_BACK_EXT" class="Default">
       <node ref="D18" pin="4" pinfunction="D2+_4" pintype="passive"/>
       <node ref="D18" pin="7" pinfunction="NC3_7" pintype="passive"/>
       <node ref="J12" pin="8" pinfunction="BTN_BACK_8" pintype="passive"/>
       <node ref="R167" pin="2" pinfunction="2_2" pintype="passive"/>
     </net>
-    <net code="298" name="UI_BTN_BACK_N" class="Default">
+    <net code="300" name="UI_BTN_BACK_N" class="Default">
       <node ref="C197" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="R166" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="R167" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U1" pin="M14" pinfunction="GPIO_AD_15_M14" pintype="bidirectional"/>
     </net>
-    <net code="299" name="UI_BTN_PWR_EXT" class="Default">
+    <net code="301" name="UI_BTN_PWR_EXT" class="Default">
       <node ref="D17" pin="5" pinfunction="D2-_5" pintype="passive"/>
       <node ref="D17" pin="6" pinfunction="NC4_6" pintype="passive"/>
       <node ref="J12" pin="5" pinfunction="BTN_PWR_5" pintype="passive"/>
       <node ref="R161" pin="2" pinfunction="2_2" pintype="passive"/>
     </net>
-    <net code="300" name="UI_BTN_PWR_MUTE_N" class="Default">
+    <net code="302" name="UI_BTN_PWR_MUTE_N" class="Default">
       <node ref="C194" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="R160" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="R161" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U1" pin="P17" pinfunction="GPIO_AD_12_P17" pintype="bidirectional"/>
     </net>
-    <net code="301" name="UI_BTN_SRC_EXT" class="Default">
+    <net code="303" name="UI_BTN_SRC_EXT" class="Default">
       <node ref="D18" pin="1" pinfunction="D1+_1" pintype="passive"/>
       <node ref="D18" pin="10" pinfunction="NC1_10" pintype="passive"/>
       <node ref="J12" pin="6" pinfunction="BTN_SRC_6" pintype="passive"/>
       <node ref="R163" pin="2" pinfunction="2_2" pintype="passive"/>
     </net>
-    <net code="302" name="UI_BTN_SRC_N" class="Default">
+    <net code="304" name="UI_BTN_SRC_N" class="Default">
       <node ref="C195" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="R162" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="R163" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U1" pin="L12" pinfunction="GPIO_AD_13_L12" pintype="bidirectional"/>
     </net>
-    <net code="303" name="UI_BTN_ZONE_EXT" class="Default">
+    <net code="305" name="UI_BTN_ZONE_EXT" class="Default">
       <node ref="D18" pin="2" pinfunction="D1-_2" pintype="passive"/>
       <node ref="D18" pin="9" pinfunction="NC2_9" pintype="passive"/>
       <node ref="J12" pin="7" pinfunction="BTN_ZONE_7" pintype="passive"/>
       <node ref="R165" pin="2" pinfunction="2_2" pintype="passive"/>
     </net>
-    <net code="304" name="UI_BTN_ZONE_N" class="Default">
+    <net code="306" name="UI_BTN_ZONE_N" class="Default">
       <node ref="C196" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="R164" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="R165" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U1" pin="N14" pinfunction="GPIO_AD_14_N14" pintype="bidirectional"/>
     </net>
-    <net code="305" name="UI_ENC_A" class="Default">
+    <net code="307" name="UI_ENC_A" class="Default">
       <node ref="C191" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="R154" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="R155" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U1" pin="E13" pinfunction="GPIO_DISP_B1_00_E13" pintype="bidirectional"/>
     </net>
-    <net code="306" name="UI_ENC_A_EXT" class="Default">
+    <net code="308" name="UI_ENC_A_EXT" class="Default">
       <node ref="D17" pin="1" pinfunction="D1+_1" pintype="passive"/>
       <node ref="D17" pin="10" pinfunction="NC1_10" pintype="passive"/>
       <node ref="J12" pin="2" pinfunction="ENC_A_2" pintype="passive"/>
       <node ref="R155" pin="2" pinfunction="2_2" pintype="passive"/>
     </net>
-    <net code="307" name="UI_ENC_B" class="Default">
+    <net code="309" name="UI_ENC_B" class="Default">
       <node ref="C192" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="R156" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="R157" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U1" pin="D13" pinfunction="GPIO_DISP_B1_01_D13" pintype="bidirectional"/>
     </net>
-    <net code="308" name="UI_ENC_B_EXT" class="Default">
+    <net code="310" name="UI_ENC_B_EXT" class="Default">
       <node ref="D17" pin="2" pinfunction="D1-_2" pintype="passive"/>
       <node ref="D17" pin="9" pinfunction="NC2_9" pintype="passive"/>
       <node ref="J12" pin="3" pinfunction="ENC_B_3" pintype="passive"/>
       <node ref="R157" pin="2" pinfunction="2_2" pintype="passive"/>
     </net>
-    <net code="309" name="UI_ENC_SW_EXT" class="Default">
+    <net code="311" name="UI_ENC_SW_EXT" class="Default">
       <node ref="D17" pin="4" pinfunction="D2+_4" pintype="passive"/>
       <node ref="D17" pin="7" pinfunction="NC3_7" pintype="passive"/>
       <node ref="J12" pin="4" pinfunction="ENC_SW_4" pintype="passive"/>
       <node ref="R159" pin="2" pinfunction="2_2" pintype="passive"/>
     </net>
-    <net code="310" name="UI_ENC_SW_N" class="Default">
+    <net code="312" name="UI_ENC_SW_N" class="Default">
       <node ref="C193" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="R158" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="R159" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U1" pin="G17" pinfunction="GPIO_AD_35_G17" pintype="bidirectional"/>
     </net>
-    <net code="311" name="USB1_DN" class="Default">
+    <net code="313" name="USB1_DN" class="Default">
       <node ref="D7" pin="2" pinfunction="D2_2" pintype="passive"/>
       <node ref="J8" pin="3" pinfunction="DN_3" pintype="passive"/>
       <node ref="U1" pin="E16" pinfunction="USB1_DN_E16" pintype="bidirectional"/>
     </net>
-    <net code="312" name="USB1_DP" class="Default">
+    <net code="314" name="USB1_DP" class="Default">
       <node ref="D7" pin="1" pinfunction="D1_1" pintype="passive"/>
       <node ref="J8" pin="4" pinfunction="DP_4" pintype="passive"/>
       <node ref="U1" pin="E17" pinfunction="USB1_DP_E17" pintype="bidirectional"/>
     </net>
-    <net code="313" name="USB1_VBUS" class="Default">
+    <net code="315" name="USB1_VBUS" class="Default">
       <node ref="R87" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="U1" pin="D17" pinfunction="USB1_VBUS_D17" pintype="power_in"/>
     </net>
-    <net code="314" name="USB_CC1" class="Default">
+    <net code="316" name="USB_CC1" class="Default">
       <node ref="J8" pin="5" pinfunction="CC1_5" pintype="passive"/>
       <node ref="R88" pin="1" pinfunction="1_1" pintype="passive"/>
     </net>
-    <net code="315" name="USB_CC2" class="Default">
+    <net code="317" name="USB_CC2" class="Default">
       <node ref="J8" pin="6" pinfunction="CC2_6" pintype="passive"/>
       <node ref="R89" pin="1" pinfunction="1_1" pintype="passive"/>
     </net>
-    <net code="316" name="USB_VBUS_EXT" class="Default">
+    <net code="318" name="USB_VBUS_EXT" class="Default">
       <node ref="J8" pin="1" pinfunction="VBUS_1" pintype="passive"/>
       <node ref="R87" pin="1" pinfunction="1_1" pintype="passive"/>
     </net>
-    <net code="317" name="VDD_LPSR_ANA_CAP" class="Default">
+    <net code="319" name="VDD_LPSR_ANA_CAP" class="Default">
       <node ref="C51" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U1" pin="P12" pinfunction="VDD_LPSR_ANA_P12" pintype="power_in"/>
     </net>
-    <net code="318" name="VDD_LPSR_DIG_CAP" class="Default">
+    <net code="320" name="VDD_LPSR_DIG_CAP" class="Default">
       <node ref="C52" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U1" pin="P11" pinfunction="VDD_LPSR_DIG_P11" pintype="power_in"/>
     </net>
-    <net code="319" name="VDD_SNVS_DIG_CAP" class="Default">
+    <net code="321" name="VDD_SNVS_DIG_CAP" class="Default">
       <node ref="C50" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U1" pin="T14" pinfunction="VDD_SNVS_DIG_T14" pintype="power_in"/>
     </net>
-    <net code="320" name="VDD_SOC_CAP" class="Default">
+    <net code="322" name="VDD_SOC_CAP" class="Default">
       <node ref="C37" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="C38" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="C39" pin="1" pinfunction="1_1" pintype="passive"/>
@@ -18293,10 +18452,10 @@
       <node ref="U1" pin="L7" pinfunction="DCDC_DIG_SENSE_L7" pintype="power_in"/>
       <node ref="U1" pin="L8" pinfunction="DCDC_DIG_L8" pintype="power_in"/>
     </net>
-    <net code="321" name="VIN_FILT" class="Default">
+    <net code="323" name="VIN_FILT" class="Default">
       <node ref="C3" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="C4" pin="1" pinfunction="1_1" pintype="passive"/>
-      <node ref="CMC1" pin="12" pinfunction="12_12" pintype="passive"/>
+      <node ref="CMC1" pin="4" pinfunction="4_4" pintype="passive"/>
       <node ref="Q1" pin="1" pinfunction="S1_1" pintype="passive"/>
       <node ref="Q1" pin="2" pinfunction="S2_2" pintype="passive"/>
       <node ref="Q1" pin="3" pinfunction="S3_3" pintype="passive"/>
@@ -18304,500 +18463,500 @@
       <node ref="U6" pin="2" pinfunction="A_2" pintype="input"/>
       <node ref="U6" pin="3" pinfunction="VSNS_3" pintype="input"/>
     </net>
-    <net code="322" name="VIN_RAW" class="Default">
+    <net code="324" name="VIN_RAW" class="Default">
       <node ref="C2" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="CMC1" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="D1" pin="1" pinfunction="K_1" pintype="passive"/>
       <node ref="D2" pin="1" pinfunction="A_1" pintype="passive"/>
       <node ref="J1" pin="1" pinfunction="VBAT_RAW_1" pintype="passive"/>
     </net>
-    <net code="323" name="XTAL_24M_IN" class="Default">
+    <net code="325" name="XTAL_24M_IN" class="Default">
       <node ref="C73" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="R40" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U1" pin="U16" pinfunction="XTALI_U16" pintype="input"/>
       <node ref="Y1" pin="1" pinfunction="X1_1" pintype="passive"/>
     </net>
-    <net code="324" name="XTAL_24M_OUT" class="Default">
+    <net code="326" name="XTAL_24M_OUT" class="Default">
       <node ref="C74" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="R40" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="U1" pin="T16" pinfunction="XTALO_T16" pintype="output"/>
       <node ref="Y1" pin="3" pinfunction="X2_3" pintype="passive"/>
     </net>
-    <net code="325" name="unconnected-(D7-NC-Pad4)" class="Default">
+    <net code="327" name="unconnected-(D7-NC-Pad4)" class="Default">
       <node ref="D7" pin="4" pinfunction="NC_4" pintype="no_connect"/>
     </net>
-    <net code="326" name="unconnected-(D18-D2--Pad5)" class="Default">
+    <net code="328" name="unconnected-(D18-D2--Pad5)" class="Default">
       <node ref="D18" pin="5" pinfunction="D2-_5" pintype="passive+no_connect"/>
     </net>
-    <net code="327" name="unconnected-(D18-NC4-Pad6)" class="Default">
+    <net code="329" name="unconnected-(D18-NC4-Pad6)" class="Default">
       <node ref="D18" pin="6" pinfunction="NC4_6" pintype="passive+no_connect"/>
     </net>
-    <net code="328" name="unconnected-(J6-KEY-Pad7)" class="Default">
+    <net code="330" name="unconnected-(J6-KEY-Pad7)" class="Default">
       <node ref="J6" pin="7" pinfunction="KEY_7" pintype="passive+no_connect"/>
     </net>
-    <net code="329" name="unconnected-(J6-NC-Pad8)" class="Default">
+    <net code="331" name="unconnected-(J6-NC-Pad8)" class="Default">
       <node ref="J6" pin="8" pinfunction="NC_8" pintype="passive+no_connect"/>
     </net>
-    <net code="330" name="unconnected-(J10-NC_11-Pad11)" class="Default">
+    <net code="332" name="unconnected-(J10-NC_11-Pad11)" class="Default">
       <node ref="J10" pin="11" pinfunction="NC_11_11" pintype="passive+no_connect"/>
     </net>
-    <net code="331" name="unconnected-(J10-NC_12-Pad12)" class="Default">
+    <net code="333" name="unconnected-(J10-NC_12-Pad12)" class="Default">
       <node ref="J10" pin="12" pinfunction="NC_12_12" pintype="passive+no_connect"/>
     </net>
-    <net code="332" name="unconnected-(MOD1-ADAP_IN-Pad22)" class="Default">
+    <net code="334" name="unconnected-(MOD1-ADAP_IN-Pad22)" class="Default">
       <node ref="MOD1" pin="22" pinfunction="ADAP_IN_22" pintype="power_in+no_connect"/>
     </net>
-    <net code="333" name="unconnected-(MOD1-AIL-Pad12)" class="Default">
+    <net code="335" name="unconnected-(MOD1-AIL-Pad12)" class="Default">
       <node ref="MOD1" pin="12" pinfunction="AIL_12" pintype="input+no_connect"/>
     </net>
-    <net code="334" name="unconnected-(MOD1-AIR-Pad11)" class="Default">
+    <net code="336" name="unconnected-(MOD1-AIR-Pad11)" class="Default">
       <node ref="MOD1" pin="11" pinfunction="AIR_11" pintype="input+no_connect"/>
     </net>
-    <net code="335" name="unconnected-(MOD1-AOHPL-Pad8)" class="Default">
+    <net code="337" name="unconnected-(MOD1-AOHPL-Pad8)" class="Default">
       <node ref="MOD1" pin="8" pinfunction="AOHPL_8" pintype="output+no_connect"/>
     </net>
-    <net code="336" name="unconnected-(MOD1-AOHPM-Pad7)" class="Default">
+    <net code="338" name="unconnected-(MOD1-AOHPM-Pad7)" class="Default">
       <node ref="MOD1" pin="7" pinfunction="AOHPM_7" pintype="output+no_connect"/>
     </net>
-    <net code="337" name="unconnected-(MOD1-AOHPR-Pad6)" class="Default">
+    <net code="339" name="unconnected-(MOD1-AOHPR-Pad6)" class="Default">
       <node ref="MOD1" pin="6" pinfunction="AOHPR_6" pintype="output+no_connect"/>
     </net>
-    <net code="338" name="unconnected-(MOD1-DM-Pad36)" class="Default">
+    <net code="340" name="unconnected-(MOD1-DM-Pad36)" class="Default">
       <node ref="MOD1" pin="36" pinfunction="DM_36" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="339" name="unconnected-(MOD1-DMIC1_L-Pad19)" class="Default">
+    <net code="341" name="unconnected-(MOD1-DMIC1_L-Pad19)" class="Default">
       <node ref="MOD1" pin="19" pinfunction="DMIC1_L_19" pintype="input+no_connect"/>
     </net>
-    <net code="340" name="unconnected-(MOD1-DMIC1_R-Pad18)" class="Default">
+    <net code="342" name="unconnected-(MOD1-DMIC1_R-Pad18)" class="Default">
       <node ref="MOD1" pin="18" pinfunction="DMIC1_R_18" pintype="input+no_connect"/>
     </net>
-    <net code="341" name="unconnected-(MOD1-DMIC_CLK-Pad17)" class="Default">
+    <net code="343" name="unconnected-(MOD1-DMIC_CLK-Pad17)" class="Default">
       <node ref="MOD1" pin="17" pinfunction="DMIC_CLK_17" pintype="output+no_connect"/>
     </net>
-    <net code="342" name="unconnected-(MOD1-DP-Pad37)" class="Default">
+    <net code="344" name="unconnected-(MOD1-DP-Pad37)" class="Default">
       <node ref="MOD1" pin="37" pinfunction="DP_37" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="343" name="unconnected-(MOD1-LED1-Pad32)" class="Default">
+    <net code="345" name="unconnected-(MOD1-LED1-Pad32)" class="Default">
       <node ref="MOD1" pin="32" pinfunction="LED1_32" pintype="output+no_connect"/>
     </net>
-    <net code="344" name="unconnected-(MOD1-LED2-Pad34)" class="Default">
+    <net code="346" name="unconnected-(MOD1-LED2-Pad34)" class="Default">
       <node ref="MOD1" pin="34" pinfunction="LED2_34" pintype="output+no_connect"/>
     </net>
-    <net code="345" name="unconnected-(MOD1-MCLK1-Pad5)" class="Default">
+    <net code="347" name="unconnected-(MOD1-MCLK1-Pad5)" class="Default">
       <node ref="MOD1" pin="5" pinfunction="MCLK1_5" pintype="output+no_connect"/>
     </net>
-    <net code="346" name="unconnected-(MOD1-MICBIAS-Pad15)" class="Default">
+    <net code="348" name="unconnected-(MOD1-MICBIAS-Pad15)" class="Default">
       <node ref="MOD1" pin="15" pinfunction="MICBIAS_15" pintype="power_out+no_connect"/>
     </net>
-    <net code="347" name="unconnected-(MOD1-MICN1-Pad13)" class="Default">
+    <net code="349" name="unconnected-(MOD1-MICN1-Pad13)" class="Default">
       <node ref="MOD1" pin="13" pinfunction="MICN1_13" pintype="input+no_connect"/>
     </net>
-    <net code="348" name="unconnected-(MOD1-MICN2-Pad9)" class="Default">
+    <net code="350" name="unconnected-(MOD1-MICN2-Pad9)" class="Default">
       <node ref="MOD1" pin="9" pinfunction="MICN2_9" pintype="input+no_connect"/>
     </net>
-    <net code="349" name="unconnected-(MOD1-MICP1-Pad14)" class="Default">
+    <net code="351" name="unconnected-(MOD1-MICP1-Pad14)" class="Default">
       <node ref="MOD1" pin="14" pinfunction="MICP1_14" pintype="input+no_connect"/>
     </net>
-    <net code="350" name="unconnected-(MOD1-MICP2-Pad10)" class="Default">
+    <net code="352" name="unconnected-(MOD1-MICP2-Pad10)" class="Default">
       <node ref="MOD1" pin="10" pinfunction="MICP2_10" pintype="input+no_connect"/>
     </net>
-    <net code="351" name="unconnected-(MOD1-P0_1-Pad44)" class="Default">
+    <net code="353" name="unconnected-(MOD1-P0_1-Pad44)" class="Default">
       <node ref="MOD1" pin="44" pinfunction="P0_1_44" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="352" name="unconnected-(MOD1-P0_2-Pad33)" class="Default">
+    <net code="354" name="unconnected-(MOD1-P0_2-Pad33)" class="Default">
       <node ref="MOD1" pin="33" pinfunction="P0_2_33" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="353" name="unconnected-(MOD1-P0_3-Pad38)" class="Default">
+    <net code="355" name="unconnected-(MOD1-P0_3-Pad38)" class="Default">
       <node ref="MOD1" pin="38" pinfunction="P0_3_38" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="354" name="unconnected-(MOD1-P0_5-Pad40)" class="Default">
+    <net code="356" name="unconnected-(MOD1-P0_5-Pad40)" class="Default">
       <node ref="MOD1" pin="40" pinfunction="P0_5_40" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="355" name="unconnected-(MOD1-P0_6-Pad35)" class="Default">
+    <net code="357" name="unconnected-(MOD1-P0_6-Pad35)" class="Default">
       <node ref="MOD1" pin="35" pinfunction="P0_6_35" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="356" name="unconnected-(MOD1-P0_7-Pad45)" class="Default">
+    <net code="358" name="unconnected-(MOD1-P0_7-Pad45)" class="Default">
       <node ref="MOD1" pin="45" pinfunction="P0_7_45" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="357" name="unconnected-(MOD1-P1_2/SCL-Pad46)" class="Default">
+    <net code="359" name="unconnected-(MOD1-P1_2/SCL-Pad46)" class="Default">
       <node ref="MOD1" pin="46" pinfunction="P1_2/SCL_46" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="358" name="unconnected-(MOD1-P1_3/SDA-Pad47)" class="Default">
+    <net code="360" name="unconnected-(MOD1-P1_3/SDA-Pad47)" class="Default">
       <node ref="MOD1" pin="47" pinfunction="P1_3/SDA_47" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="359" name="unconnected-(MOD1-P1_6-Pad41)" class="Default">
+    <net code="361" name="unconnected-(MOD1-P1_6-Pad41)" class="Default">
       <node ref="MOD1" pin="41" pinfunction="P1_6_41" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="360" name="unconnected-(MOD1-P2_3-Pad42)" class="Default">
+    <net code="362" name="unconnected-(MOD1-P2_3-Pad42)" class="Default">
       <node ref="MOD1" pin="42" pinfunction="P2_3_42" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="361" name="unconnected-(MOD1-P2_6-Pad21)" class="Default">
+    <net code="363" name="unconnected-(MOD1-P2_6-Pad21)" class="Default">
       <node ref="MOD1" pin="21" pinfunction="P2_6_21" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="362" name="unconnected-(MOD1-P2_7-Pad39)" class="Default">
+    <net code="364" name="unconnected-(MOD1-P2_7-Pad39)" class="Default">
       <node ref="MOD1" pin="39" pinfunction="P2_7_39" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="363" name="unconnected-(MOD1-P3_2-Pad20)" class="Default">
+    <net code="365" name="unconnected-(MOD1-P3_2-Pad20)" class="Default">
       <node ref="MOD1" pin="20" pinfunction="P3_2_20" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="364" name="unconnected-(MOD1-SK1_AMB_DET-Pad27)" class="Default">
+    <net code="366" name="unconnected-(MOD1-SK1_AMB_DET-Pad27)" class="Default">
       <node ref="MOD1" pin="27" pinfunction="SK1_AMB_DET_27" pintype="input+no_connect"/>
     </net>
-    <net code="365" name="unconnected-(MOD1-SK2_KEY_AD-Pad28)" class="Default">
+    <net code="367" name="unconnected-(MOD1-SK2_KEY_AD-Pad28)" class="Default">
       <node ref="MOD1" pin="28" pinfunction="SK2_KEY_AD_28" pintype="input+no_connect"/>
     </net>
-    <net code="366" name="unconnected-(MOD1-VDD_IO-Pad25)" class="Default">
+    <net code="368" name="unconnected-(MOD1-VDD_IO-Pad25)" class="Default">
       <node ref="MOD1" pin="25" pinfunction="VDD_IO_25" pintype="power_in+no_connect"/>
     </net>
-    <net code="367" name="unconnected-(U1C-GPIO_EMC_B1_00-PadF3)" class="Default">
+    <net code="369" name="unconnected-(U1C-GPIO_EMC_B1_00-PadF3)" class="Default">
       <node ref="U1" pin="F3" pinfunction="GPIO_EMC_B1_00_F3" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="368" name="unconnected-(U1C-GPIO_EMC_B1_01-PadF2)" class="Default">
+    <net code="370" name="unconnected-(U1C-GPIO_EMC_B1_01-PadF2)" class="Default">
       <node ref="U1" pin="F2" pinfunction="GPIO_EMC_B1_01_F2" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="369" name="unconnected-(U1C-GPIO_EMC_B1_02-PadG4)" class="Default">
+    <net code="371" name="unconnected-(U1C-GPIO_EMC_B1_02-PadG4)" class="Default">
       <node ref="U1" pin="G4" pinfunction="GPIO_EMC_B1_02_G4" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="370" name="unconnected-(U1C-GPIO_EMC_B1_03-PadE4)" class="Default">
+    <net code="372" name="unconnected-(U1C-GPIO_EMC_B1_03-PadE4)" class="Default">
       <node ref="U1" pin="E4" pinfunction="GPIO_EMC_B1_03_E4" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="371" name="unconnected-(U1C-GPIO_EMC_B1_04-PadH5)" class="Default">
+    <net code="373" name="unconnected-(U1C-GPIO_EMC_B1_04-PadH5)" class="Default">
       <node ref="U1" pin="H5" pinfunction="GPIO_EMC_B1_04_H5" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="372" name="unconnected-(U1C-GPIO_EMC_B1_05-PadF4)" class="Default">
+    <net code="374" name="unconnected-(U1C-GPIO_EMC_B1_05-PadF4)" class="Default">
       <node ref="U1" pin="F4" pinfunction="GPIO_EMC_B1_05_F4" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="373" name="unconnected-(U1C-GPIO_EMC_B1_06-PadH4)" class="Default">
+    <net code="375" name="unconnected-(U1C-GPIO_EMC_B1_06-PadH4)" class="Default">
       <node ref="U1" pin="H4" pinfunction="GPIO_EMC_B1_06_H4" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="374" name="unconnected-(U1C-GPIO_EMC_B1_07-PadH3)" class="Default">
+    <net code="376" name="unconnected-(U1C-GPIO_EMC_B1_07-PadH3)" class="Default">
       <node ref="U1" pin="H3" pinfunction="GPIO_EMC_B1_07_H3" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="375" name="unconnected-(U1C-GPIO_EMC_B1_08-PadF5)" class="Default">
+    <net code="377" name="unconnected-(U1C-GPIO_EMC_B1_08-PadF5)" class="Default">
       <node ref="U1" pin="F5" pinfunction="GPIO_EMC_B1_08_F5" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="376" name="unconnected-(U1C-GPIO_EMC_B1_09-PadA3)" class="Default">
+    <net code="378" name="unconnected-(U1C-GPIO_EMC_B1_09-PadA3)" class="Default">
       <node ref="U1" pin="A3" pinfunction="GPIO_EMC_B1_09_A3" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="377" name="unconnected-(U1C-GPIO_EMC_B1_10-PadA2)" class="Default">
+    <net code="379" name="unconnected-(U1C-GPIO_EMC_B1_10-PadA2)" class="Default">
       <node ref="U1" pin="A2" pinfunction="GPIO_EMC_B1_10_A2" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="378" name="unconnected-(U1C-GPIO_EMC_B1_11-PadC2)" class="Default">
+    <net code="380" name="unconnected-(U1C-GPIO_EMC_B1_11-PadC2)" class="Default">
       <node ref="U1" pin="C2" pinfunction="GPIO_EMC_B1_11_C2" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="379" name="unconnected-(U1C-GPIO_EMC_B1_12-PadC5)" class="Default">
+    <net code="381" name="unconnected-(U1C-GPIO_EMC_B1_12-PadC5)" class="Default">
       <node ref="U1" pin="C5" pinfunction="GPIO_EMC_B1_12_C5" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="380" name="unconnected-(U1C-GPIO_EMC_B1_13-PadD5)" class="Default">
+    <net code="382" name="unconnected-(U1C-GPIO_EMC_B1_13-PadD5)" class="Default">
       <node ref="U1" pin="D5" pinfunction="GPIO_EMC_B1_13_D5" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="381" name="unconnected-(U1C-GPIO_EMC_B1_14-PadB1)" class="Default">
+    <net code="383" name="unconnected-(U1C-GPIO_EMC_B1_14-PadB1)" class="Default">
       <node ref="U1" pin="B1" pinfunction="GPIO_EMC_B1_14_B1" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="382" name="unconnected-(U1C-GPIO_EMC_B1_15-PadC1)" class="Default">
+    <net code="384" name="unconnected-(U1C-GPIO_EMC_B1_15-PadC1)" class="Default">
       <node ref="U1" pin="C1" pinfunction="GPIO_EMC_B1_15_C1" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="383" name="unconnected-(U1C-GPIO_EMC_B1_16-PadD3)" class="Default">
+    <net code="385" name="unconnected-(U1C-GPIO_EMC_B1_16-PadD3)" class="Default">
       <node ref="U1" pin="D3" pinfunction="GPIO_EMC_B1_16_D3" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="384" name="unconnected-(U1C-GPIO_EMC_B1_17-PadB3)" class="Default">
+    <net code="386" name="unconnected-(U1C-GPIO_EMC_B1_17-PadB3)" class="Default">
       <node ref="U1" pin="B3" pinfunction="GPIO_EMC_B1_17_B3" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="385" name="unconnected-(U1C-GPIO_EMC_B1_18-PadB4)" class="Default">
+    <net code="387" name="unconnected-(U1C-GPIO_EMC_B1_18-PadB4)" class="Default">
       <node ref="U1" pin="B4" pinfunction="GPIO_EMC_B1_18_B4" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="386" name="unconnected-(U1C-GPIO_EMC_B1_19-PadC4)" class="Default">
+    <net code="388" name="unconnected-(U1C-GPIO_EMC_B1_19-PadC4)" class="Default">
       <node ref="U1" pin="C4" pinfunction="GPIO_EMC_B1_19_C4" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="387" name="unconnected-(U1C-GPIO_EMC_B1_20-PadC3)" class="Default">
+    <net code="389" name="unconnected-(U1C-GPIO_EMC_B1_20-PadC3)" class="Default">
       <node ref="U1" pin="C3" pinfunction="GPIO_EMC_B1_20_C3" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="388" name="unconnected-(U1D-GPIO_EMC_B1_21-PadG2)" class="Default">
+    <net code="390" name="unconnected-(U1D-GPIO_EMC_B1_21-PadG2)" class="Default">
       <node ref="U1" pin="G2" pinfunction="GPIO_EMC_B1_21_G2" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="389" name="unconnected-(U1D-GPIO_EMC_B1_22-PadH2)" class="Default">
+    <net code="391" name="unconnected-(U1D-GPIO_EMC_B1_22-PadH2)" class="Default">
       <node ref="U1" pin="H2" pinfunction="GPIO_EMC_B1_22_H2" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="390" name="unconnected-(U1D-GPIO_EMC_B1_23-PadB2)" class="Default">
+    <net code="392" name="unconnected-(U1D-GPIO_EMC_B1_23-PadB2)" class="Default">
       <node ref="U1" pin="B2" pinfunction="GPIO_EMC_B1_23_B2" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="391" name="unconnected-(U1D-GPIO_EMC_B1_24-PadJ5)" class="Default">
+    <net code="393" name="unconnected-(U1D-GPIO_EMC_B1_24-PadJ5)" class="Default">
       <node ref="U1" pin="J5" pinfunction="GPIO_EMC_B1_24_J5" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="392" name="unconnected-(U1D-GPIO_EMC_B1_25-PadJ4)" class="Default">
+    <net code="394" name="unconnected-(U1D-GPIO_EMC_B1_25-PadJ4)" class="Default">
       <node ref="U1" pin="J4" pinfunction="GPIO_EMC_B1_25_J4" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="393" name="unconnected-(U1D-GPIO_EMC_B1_26-PadJ3)" class="Default">
+    <net code="395" name="unconnected-(U1D-GPIO_EMC_B1_26-PadJ3)" class="Default">
       <node ref="U1" pin="J3" pinfunction="GPIO_EMC_B1_26_J3" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="394" name="unconnected-(U1D-GPIO_EMC_B1_27-PadG5)" class="Default">
+    <net code="396" name="unconnected-(U1D-GPIO_EMC_B1_27-PadG5)" class="Default">
       <node ref="U1" pin="G5" pinfunction="GPIO_EMC_B1_27_G5" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="395" name="unconnected-(U1D-GPIO_EMC_B1_28-PadE5)" class="Default">
+    <net code="397" name="unconnected-(U1D-GPIO_EMC_B1_28-PadE5)" class="Default">
       <node ref="U1" pin="E5" pinfunction="GPIO_EMC_B1_28_E5" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="396" name="unconnected-(U1D-GPIO_EMC_B1_29-PadE6)" class="Default">
+    <net code="398" name="unconnected-(U1D-GPIO_EMC_B1_29-PadE6)" class="Default">
       <node ref="U1" pin="E6" pinfunction="GPIO_EMC_B1_29_E6" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="397" name="unconnected-(U1D-GPIO_EMC_B1_30-PadE3)" class="Default">
+    <net code="399" name="unconnected-(U1D-GPIO_EMC_B1_30-PadE3)" class="Default">
       <node ref="U1" pin="E3" pinfunction="GPIO_EMC_B1_30_E3" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="398" name="unconnected-(U1D-GPIO_EMC_B1_31-PadD2)" class="Default">
+    <net code="400" name="unconnected-(U1D-GPIO_EMC_B1_31-PadD2)" class="Default">
       <node ref="U1" pin="D2" pinfunction="GPIO_EMC_B1_31_D2" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="399" name="unconnected-(U1D-GPIO_EMC_B1_32-PadD1)" class="Default">
+    <net code="401" name="unconnected-(U1D-GPIO_EMC_B1_32-PadD1)" class="Default">
       <node ref="U1" pin="D1" pinfunction="GPIO_EMC_B1_32_D1" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="400" name="unconnected-(U1D-GPIO_EMC_B1_33-PadE2)" class="Default">
+    <net code="402" name="unconnected-(U1D-GPIO_EMC_B1_33-PadE2)" class="Default">
       <node ref="U1" pin="E2" pinfunction="GPIO_EMC_B1_33_E2" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="401" name="unconnected-(U1D-GPIO_EMC_B1_34-PadE1)" class="Default">
+    <net code="403" name="unconnected-(U1D-GPIO_EMC_B1_34-PadE1)" class="Default">
       <node ref="U1" pin="E1" pinfunction="GPIO_EMC_B1_34_E1" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="402" name="unconnected-(U1D-GPIO_EMC_B1_35-PadF1)" class="Default">
+    <net code="404" name="unconnected-(U1D-GPIO_EMC_B1_35-PadF1)" class="Default">
       <node ref="U1" pin="F1" pinfunction="GPIO_EMC_B1_35_F1" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="403" name="unconnected-(U1D-GPIO_EMC_B1_36-PadG1)" class="Default">
+    <net code="405" name="unconnected-(U1D-GPIO_EMC_B1_36-PadG1)" class="Default">
       <node ref="U1" pin="G1" pinfunction="GPIO_EMC_B1_36_G1" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="404" name="unconnected-(U1D-GPIO_EMC_B1_37-PadH1)" class="Default">
+    <net code="406" name="unconnected-(U1D-GPIO_EMC_B1_37-PadH1)" class="Default">
       <node ref="U1" pin="H1" pinfunction="GPIO_EMC_B1_37_H1" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="405" name="unconnected-(U1D-GPIO_EMC_B1_38-PadJ1)" class="Default">
+    <net code="407" name="unconnected-(U1D-GPIO_EMC_B1_38-PadJ1)" class="Default">
       <node ref="U1" pin="J1" pinfunction="GPIO_EMC_B1_38_J1" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="406" name="unconnected-(U1D-GPIO_EMC_B1_39-PadJ2)" class="Default">
+    <net code="408" name="unconnected-(U1D-GPIO_EMC_B1_39-PadJ2)" class="Default">
       <node ref="U1" pin="J2" pinfunction="GPIO_EMC_B1_39_J2" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="407" name="unconnected-(U1D-GPIO_EMC_B1_40-PadK1)" class="Default">
+    <net code="409" name="unconnected-(U1D-GPIO_EMC_B1_40-PadK1)" class="Default">
       <node ref="U1" pin="K1" pinfunction="GPIO_EMC_B1_40_K1" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="408" name="unconnected-(U1D-GPIO_EMC_B1_41-PadL1)" class="Default">
+    <net code="410" name="unconnected-(U1D-GPIO_EMC_B1_41-PadL1)" class="Default">
       <node ref="U1" pin="L1" pinfunction="GPIO_EMC_B1_41_L1" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="409" name="unconnected-(U1E-GPIO_EMC_B2_15-PadL2)" class="Default">
+    <net code="411" name="unconnected-(U1E-GPIO_EMC_B2_15-PadL2)" class="Default">
       <node ref="U1" pin="L2" pinfunction="GPIO_EMC_B2_15_L2" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="410" name="unconnected-(U1E-GPIO_EMC_B2_16-PadP2)" class="Default">
+    <net code="412" name="unconnected-(U1E-GPIO_EMC_B2_16-PadP2)" class="Default">
       <node ref="U1" pin="P2" pinfunction="GPIO_EMC_B2_16_P2" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="411" name="unconnected-(U1E-GPIO_EMC_B2_17-PadT2)" class="Default">
+    <net code="413" name="unconnected-(U1E-GPIO_EMC_B2_17-PadT2)" class="Default">
       <node ref="U1" pin="T2" pinfunction="GPIO_EMC_B2_17_T2" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="412" name="unconnected-(U1E-GPIO_EMC_B2_18-PadN3)" class="Default">
+    <net code="414" name="unconnected-(U1E-GPIO_EMC_B2_18-PadN3)" class="Default">
       <node ref="U1" pin="N3" pinfunction="GPIO_EMC_B2_18_N3" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="413" name="unconnected-(U1E-GPIO_EMC_B2_19-PadU2)" class="Default">
+    <net code="415" name="unconnected-(U1E-GPIO_EMC_B2_19-PadU2)" class="Default">
       <node ref="U1" pin="U2" pinfunction="GPIO_EMC_B2_19_U2" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="414" name="unconnected-(U1E-GPIO_EMC_B2_20-PadR3)" class="Default">
+    <net code="416" name="unconnected-(U1E-GPIO_EMC_B2_20-PadR3)" class="Default">
       <node ref="U1" pin="R3" pinfunction="GPIO_EMC_B2_20_R3" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="415" name="unconnected-(U1F-GPIO_SD_B1_00-PadB16)" class="Default">
+    <net code="417" name="unconnected-(U1F-GPIO_SD_B1_00-PadB16)" class="Default">
       <node ref="U1" pin="B16" pinfunction="GPIO_SD_B1_00_B16" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="416" name="unconnected-(U1F-GPIO_SD_B1_01-PadD15)" class="Default">
+    <net code="418" name="unconnected-(U1F-GPIO_SD_B1_01-PadD15)" class="Default">
       <node ref="U1" pin="D15" pinfunction="GPIO_SD_B1_01_D15" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="417" name="unconnected-(U1F-GPIO_SD_B1_02-PadC15)" class="Default">
+    <net code="419" name="unconnected-(U1F-GPIO_SD_B1_02-PadC15)" class="Default">
       <node ref="U1" pin="C15" pinfunction="GPIO_SD_B1_02_C15" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="418" name="unconnected-(U1F-GPIO_SD_B1_03-PadB17)" class="Default">
+    <net code="420" name="unconnected-(U1F-GPIO_SD_B1_03-PadB17)" class="Default">
       <node ref="U1" pin="B17" pinfunction="GPIO_SD_B1_03_B17" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="419" name="unconnected-(U1F-GPIO_SD_B1_04-PadB15)" class="Default">
+    <net code="421" name="unconnected-(U1F-GPIO_SD_B1_04-PadB15)" class="Default">
       <node ref="U1" pin="B15" pinfunction="GPIO_SD_B1_04_B15" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="420" name="unconnected-(U1F-GPIO_SD_B1_05-PadA16)" class="Default">
+    <net code="422" name="unconnected-(U1F-GPIO_SD_B1_05-PadA16)" class="Default">
       <node ref="U1" pin="A16" pinfunction="GPIO_SD_B1_05_A16" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="421" name="unconnected-(U1F-GPIO_SD_B2_00-PadJ15)" class="Default">
+    <net code="423" name="unconnected-(U1F-GPIO_SD_B2_00-PadJ15)" class="Default">
       <node ref="U1" pin="J15" pinfunction="GPIO_SD_B2_00_J15" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="422" name="unconnected-(U1F-GPIO_SD_B2_01-PadJ14)" class="Default">
+    <net code="424" name="unconnected-(U1F-GPIO_SD_B2_01-PadJ14)" class="Default">
       <node ref="U1" pin="J14" pinfunction="GPIO_SD_B2_01_J14" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="423" name="unconnected-(U1F-GPIO_SD_B2_02-PadH13)" class="Default">
+    <net code="425" name="unconnected-(U1F-GPIO_SD_B2_02-PadH13)" class="Default">
       <node ref="U1" pin="H13" pinfunction="GPIO_SD_B2_02_H13" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="424" name="unconnected-(U1F-GPIO_SD_B2_03-PadE15)" class="Default">
+    <net code="426" name="unconnected-(U1F-GPIO_SD_B2_03-PadE15)" class="Default">
       <node ref="U1" pin="E15" pinfunction="GPIO_SD_B2_03_E15" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="425" name="unconnected-(U1F-GPIO_SD_B2_04-PadF14)" class="Default">
+    <net code="427" name="unconnected-(U1F-GPIO_SD_B2_04-PadF14)" class="Default">
       <node ref="U1" pin="F14" pinfunction="GPIO_SD_B2_04_F14" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="426" name="unconnected-(U1H-MIPI_CSI_CKN-PadA12)" class="Default">
+    <net code="428" name="unconnected-(U1H-MIPI_CSI_CKN-PadA12)" class="Default">
       <node ref="U1" pin="A12" pinfunction="MIPI_CSI_CKN_A12" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="427" name="unconnected-(U1H-MIPI_CSI_CKP-PadB12)" class="Default">
+    <net code="429" name="unconnected-(U1H-MIPI_CSI_CKP-PadB12)" class="Default">
       <node ref="U1" pin="B12" pinfunction="MIPI_CSI_CKP_B12" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="428" name="unconnected-(U1H-MIPI_CSI_DN0-PadA11)" class="Default">
+    <net code="430" name="unconnected-(U1H-MIPI_CSI_DN0-PadA11)" class="Default">
       <node ref="U1" pin="A11" pinfunction="MIPI_CSI_DN0_A11" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="429" name="unconnected-(U1H-MIPI_CSI_DN1-PadA13)" class="Default">
+    <net code="431" name="unconnected-(U1H-MIPI_CSI_DN1-PadA13)" class="Default">
       <node ref="U1" pin="A13" pinfunction="MIPI_CSI_DN1_A13" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="430" name="unconnected-(U1H-MIPI_CSI_DP0-PadB11)" class="Default">
+    <net code="432" name="unconnected-(U1H-MIPI_CSI_DP0-PadB11)" class="Default">
       <node ref="U1" pin="B11" pinfunction="MIPI_CSI_DP0_B11" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="431" name="unconnected-(U1H-MIPI_CSI_DP1-PadB13)" class="Default">
+    <net code="433" name="unconnected-(U1H-MIPI_CSI_DP1-PadB13)" class="Default">
       <node ref="U1" pin="B13" pinfunction="MIPI_CSI_DP1_B13" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="432" name="unconnected-(U1H-USB2_DN-PadC16)" class="Default">
+    <net code="434" name="unconnected-(U1H-USB2_DN-PadC16)" class="Default">
       <node ref="U1" pin="C16" pinfunction="USB2_DN_C16" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="433" name="unconnected-(U1H-USB2_DP-PadC17)" class="Default">
+    <net code="435" name="unconnected-(U1H-USB2_DP-PadC17)" class="Default">
       <node ref="U1" pin="C17" pinfunction="USB2_DP_C17" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="434" name="unconnected-(U1I-GPIO_AD_16-PadN17)" class="Default">
+    <net code="436" name="unconnected-(U1I-GPIO_AD_16-PadN17)" class="Default">
       <node ref="U1" pin="N17" pinfunction="GPIO_AD_16_N17" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="435" name="unconnected-(U1K-GPIO_LPSR_04-PadN7)" class="Default">
+    <net code="437" name="unconnected-(U1K-GPIO_LPSR_04-PadN7)" class="Default">
       <node ref="U1" pin="N7" pinfunction="GPIO_LPSR_04_N7" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="436" name="unconnected-(U1K-GPIO_LPSR_05-PadN8)" class="Default">
+    <net code="438" name="unconnected-(U1K-GPIO_LPSR_05-PadN8)" class="Default">
       <node ref="U1" pin="N8" pinfunction="GPIO_LPSR_05_N8" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="437" name="unconnected-(U1K-GPIO_LPSR_06-PadP8)" class="Default">
+    <net code="439" name="unconnected-(U1K-GPIO_LPSR_06-PadP8)" class="Default">
       <node ref="U1" pin="P8" pinfunction="GPIO_LPSR_06_P8" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="438" name="unconnected-(U1K-GPIO_LPSR_07-PadR8)" class="Default">
+    <net code="440" name="unconnected-(U1K-GPIO_LPSR_07-PadR8)" class="Default">
       <node ref="U1" pin="R8" pinfunction="GPIO_LPSR_07_R8" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="439" name="unconnected-(U1K-GPIO_LPSR_08-PadU8)" class="Default">
+    <net code="441" name="unconnected-(U1K-GPIO_LPSR_08-PadU8)" class="Default">
       <node ref="U1" pin="U8" pinfunction="GPIO_LPSR_08_U8" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="440" name="unconnected-(U1K-GPIO_LPSR_09-PadP5)" class="Default">
+    <net code="442" name="unconnected-(U1K-GPIO_LPSR_09-PadP5)" class="Default">
       <node ref="U1" pin="P5" pinfunction="GPIO_LPSR_09_P5" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="441" name="unconnected-(U1K-GPIO_LPSR_12-PadU5)" class="Default">
+    <net code="443" name="unconnected-(U1K-GPIO_LPSR_12-PadU5)" class="Default">
       <node ref="U1" pin="U5" pinfunction="GPIO_LPSR_12_U5" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="442" name="unconnected-(U1K-GPIO_SNVS_00-PadR10)" class="Default">
+    <net code="444" name="unconnected-(U1K-GPIO_SNVS_00-PadR10)" class="Default">
       <node ref="U1" pin="R10" pinfunction="GPIO_SNVS_00_R10" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="443" name="unconnected-(U1K-GPIO_SNVS_01-PadP10)" class="Default">
+    <net code="445" name="unconnected-(U1K-GPIO_SNVS_01-PadP10)" class="Default">
       <node ref="U1" pin="P10" pinfunction="GPIO_SNVS_01_P10" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="444" name="unconnected-(U1K-GPIO_SNVS_02-PadL9)" class="Default">
+    <net code="446" name="unconnected-(U1K-GPIO_SNVS_02-PadL9)" class="Default">
       <node ref="U1" pin="L9" pinfunction="GPIO_SNVS_02_L9" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="445" name="unconnected-(U1K-GPIO_SNVS_03-PadM10)" class="Default">
+    <net code="447" name="unconnected-(U1K-GPIO_SNVS_03-PadM10)" class="Default">
       <node ref="U1" pin="M10" pinfunction="GPIO_SNVS_03_M10" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="446" name="unconnected-(U1K-GPIO_SNVS_04-PadN10)" class="Default">
+    <net code="448" name="unconnected-(U1K-GPIO_SNVS_04-PadN10)" class="Default">
       <node ref="U1" pin="N10" pinfunction="GPIO_SNVS_04_N10" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="447" name="unconnected-(U1K-GPIO_SNVS_05-PadP9)" class="Default">
+    <net code="449" name="unconnected-(U1K-GPIO_SNVS_05-PadP9)" class="Default">
       <node ref="U1" pin="P9" pinfunction="GPIO_SNVS_05_P9" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="448" name="unconnected-(U1K-GPIO_SNVS_06-PadM9)" class="Default">
+    <net code="450" name="unconnected-(U1K-GPIO_SNVS_06-PadM9)" class="Default">
       <node ref="U1" pin="M9" pinfunction="GPIO_SNVS_06_M9" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="449" name="unconnected-(U1K-GPIO_SNVS_07-PadR9)" class="Default">
+    <net code="451" name="unconnected-(U1K-GPIO_SNVS_07-PadR9)" class="Default">
       <node ref="U1" pin="R9" pinfunction="GPIO_SNVS_07_R9" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="450" name="unconnected-(U1K-GPIO_SNVS_08-PadN9)" class="Default">
+    <net code="452" name="unconnected-(U1K-GPIO_SNVS_08-PadN9)" class="Default">
       <node ref="U1" pin="N9" pinfunction="GPIO_SNVS_08_N9" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="451" name="unconnected-(U1K-GPIO_SNVS_09-PadR11)" class="Default">
+    <net code="453" name="unconnected-(U1K-GPIO_SNVS_09-PadR11)" class="Default">
       <node ref="U1" pin="R11" pinfunction="GPIO_SNVS_09_R11" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="452" name="unconnected-(U1L-CLK1_N-PadT15)" class="Default">
+    <net code="454" name="unconnected-(U1L-CLK1_N-PadT15)" class="Default">
       <node ref="U1" pin="T15" pinfunction="CLK1_N_T15" pintype="input+no_connect"/>
     </net>
-    <net code="453" name="unconnected-(U1L-CLK1_P-PadU15)" class="Default">
+    <net code="455" name="unconnected-(U1L-CLK1_P-PadU15)" class="Default">
       <node ref="U1" pin="U15" pinfunction="CLK1_P_U15" pintype="input+no_connect"/>
     </net>
-    <net code="454" name="unconnected-(U1L-DAC_OUT-PadH16)" class="Default">
+    <net code="456" name="unconnected-(U1L-DAC_OUT-PadH16)" class="Default">
       <node ref="U1" pin="H16" pinfunction="DAC_OUT_H16" pintype="output+no_connect"/>
     </net>
-    <net code="455" name="unconnected-(U1L-PMIC_ON_REQ-PadU9)" class="Default">
+    <net code="457" name="unconnected-(U1L-PMIC_ON_REQ-PadU9)" class="Default">
       <node ref="U1" pin="U9" pinfunction="PMIC_ON_REQ_U9" pintype="output+no_connect"/>
     </net>
-    <net code="456" name="unconnected-(U1L-PMIC_STBY_REQ-PadT9)" class="Default">
+    <net code="458" name="unconnected-(U1L-PMIC_STBY_REQ-PadT9)" class="Default">
       <node ref="U1" pin="T9" pinfunction="PMIC_STBY_REQ_T9" pintype="output+no_connect"/>
     </net>
-    <net code="457" name="unconnected-(U1L-WAKEUP-PadT8)" class="Default">
+    <net code="459" name="unconnected-(U1L-WAKEUP-PadT8)" class="Default">
       <node ref="U1" pin="T8" pinfunction="WAKEUP_T8" pintype="input+no_connect"/>
     </net>
-    <net code="458" name="unconnected-(U3-NC_1-Pad1)" class="Default">
+    <net code="460" name="unconnected-(U3-NC_1-Pad1)" class="Default">
       <node ref="U3" pin="1" pinfunction="NC_1_1" pintype="no_connect"/>
     </net>
-    <net code="459" name="unconnected-(U3-NC_2-Pad2)" class="Default">
+    <net code="461" name="unconnected-(U3-NC_2-Pad2)" class="Default">
       <node ref="U3" pin="2" pinfunction="NC_2_2" pintype="no_connect"/>
     </net>
-    <net code="460" name="unconnected-(U3-NC_3-Pad3)" class="Default">
+    <net code="462" name="unconnected-(U3-NC_3-Pad3)" class="Default">
       <node ref="U3" pin="3" pinfunction="NC_3_3" pintype="no_connect"/>
     </net>
-    <net code="461" name="unconnected-(U5-DELAY-Pad7)" class="Default">
+    <net code="463" name="unconnected-(U5-DELAY-Pad7)" class="Default">
       <node ref="U5" pin="7" pinfunction="DELAY_7" pintype="passive+no_connect"/>
     </net>
-    <net code="462" name="unconnected-(U5-FB/DNC-Pad2)" class="Default">
+    <net code="464" name="unconnected-(U5-FB/DNC-Pad2)" class="Default">
       <node ref="U5" pin="2" pinfunction="FB/DNC_2" pintype="no_connect"/>
     </net>
-    <net code="463" name="unconnected-(U5-NC-Pad6)" class="Default">
+    <net code="465" name="unconnected-(U5-NC-Pad6)" class="Default">
       <node ref="U5" pin="6" pinfunction="NC_6" pintype="no_connect"/>
     </net>
-    <net code="464" name="unconnected-(U5-PG-Pad3)" class="Default">
+    <net code="466" name="unconnected-(U5-PG-Pad3)" class="Default">
       <node ref="U5" pin="3" pinfunction="PG_3" pintype="open_collector+no_connect"/>
     </net>
-    <net code="465" name="unconnected-(U6-EP/RTN-Pad13)" class="Default">
+    <net code="467" name="unconnected-(U6-EP/RTN-Pad13)" class="Default">
       <node ref="U6" pin="13" pinfunction="EP/RTN_13" pintype="no_connect"/>
     </net>
-    <net code="466" name="unconnected-(U12-NC-Pad58)" class="Default">
+    <net code="468" name="unconnected-(U12-NC-Pad58)" class="Default">
       <node ref="U12" pin="58" pinfunction="NC_58" pintype="no_connect"/>
     </net>
-    <net code="467" name="unconnected-(U14-GPIO2/INTB-Pad20)" class="Default">
+    <net code="469" name="unconnected-(U14-GPIO2/INTB-Pad20)" class="Default">
       <node ref="U14" pin="20" pinfunction="GPIO2/INTB_20" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="468" name="unconnected-(U14-GPIO3/INTC-Pad19)" class="Default">
+    <net code="470" name="unconnected-(U14-GPIO3/INTC-Pad19)" class="Default">
       <node ref="U14" pin="19" pinfunction="GPIO3/INTC_19" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="469" name="unconnected-(U14-MICBIAS-Pad5)" class="Default">
+    <net code="471" name="unconnected-(U14-MICBIAS-Pad5)" class="Default">
       <node ref="U14" pin="5" pinfunction="MICBIAS_5" pintype="power_out+no_connect"/>
     </net>
-    <net code="470" name="unconnected-(U14-XO-Pad9)" class="Default">
+    <net code="472" name="unconnected-(U14-XO-Pad9)" class="Default">
       <node ref="U14" pin="9" pinfunction="XO_9" pintype="output+no_connect"/>
     </net>
-    <net code="471" name="unconnected-(U15-DAC_L-Pad30)" class="Default">
+    <net code="473" name="unconnected-(U15-DAC_L-Pad30)" class="Default">
       <node ref="U15" pin="30" pinfunction="DAC_L_30" pintype="output+no_connect"/>
     </net>
-    <net code="472" name="unconnected-(U15-DAC_R-Pad29)" class="Default">
+    <net code="474" name="unconnected-(U15-DAC_R-Pad29)" class="Default">
       <node ref="U15" pin="29" pinfunction="DAC_R_29" pintype="output+no_connect"/>
     </net>
-    <net code="473" name="unconnected-(U15-GPIO_1-Pad27)" class="Default">
+    <net code="475" name="unconnected-(U15-GPIO_1-Pad27)" class="Default">
       <node ref="U15" pin="27" pinfunction="GPIO_1_27" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="474" name="unconnected-(U15-GPIO_2-Pad26)" class="Default">
+    <net code="476" name="unconnected-(U15-GPIO_2-Pad26)" class="Default">
       <node ref="U15" pin="26" pinfunction="GPIO_2_26" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="475" name="unconnected-(U15-I2S_SD_1-Pad19)" class="Default">
+    <net code="477" name="unconnected-(U15-I2S_SD_1-Pad19)" class="Default">
       <node ref="U15" pin="19" pinfunction="I2S_SD_1_19" pintype="output+no_connect"/>
     </net>
-    <net code="476" name="unconnected-(U15-IC_11-Pad11)" class="Default">
+    <net code="478" name="unconnected-(U15-IC_11-Pad11)" class="Default">
       <node ref="U15" pin="11" pinfunction="IC_11_11" pintype="no_connect"/>
     </net>
-    <net code="477" name="unconnected-(U15-IC_12-Pad12)" class="Default">
+    <net code="479" name="unconnected-(U15-IC_12-Pad12)" class="Default">
       <node ref="U15" pin="12" pinfunction="IC_12_12" pintype="no_connect"/>
     </net>
-    <net code="478" name="unconnected-(U15-IC_13-Pad13)" class="Default">
+    <net code="480" name="unconnected-(U15-IC_13-Pad13)" class="Default">
       <node ref="U15" pin="13" pinfunction="IC_13_13" pintype="no_connect"/>
     </net>
-    <net code="479" name="unconnected-(U15-IC_14-Pad14)" class="Default">
+    <net code="481" name="unconnected-(U15-IC_14-Pad14)" class="Default">
       <node ref="U15" pin="14" pinfunction="IC_14_14" pintype="no_connect"/>
     </net>
-    <net code="480" name="unconnected-(U15-IC_15-Pad15)" class="Default">
+    <net code="482" name="unconnected-(U15-IC_15-Pad15)" class="Default">
       <node ref="U15" pin="15" pinfunction="IC_15_15" pintype="no_connect"/>
     </net>
-    <net code="481" name="unconnected-(U15-IC_20-Pad20)" class="Default">
+    <net code="483" name="unconnected-(U15-IC_20-Pad20)" class="Default">
       <node ref="U15" pin="20" pinfunction="IC_20_20" pintype="no_connect"/>
     </net>
-    <net code="482" name="unconnected-(U16-50MHzOut/LED2-Pad2)" class="Default">
+    <net code="484" name="unconnected-(U16-50MHzOut/LED2-Pad2)" class="Default">
       <node ref="U16" pin="2" pinfunction="50MHzOut/LED2_2" pintype="output+no_connect"/>
     </net>
-    <net code="483" name="unconnected-(U16-XO-Pad12)" class="Default">
+    <net code="485" name="unconnected-(U16-XO-Pad12)" class="Default">
       <node ref="U16" pin="12" pinfunction="XO_12" pintype="output+no_connect"/>
     </net>
   </nets>

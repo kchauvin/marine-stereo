@@ -4869,6 +4869,17 @@
 		)
 		(uuid "65415c00-8fbb-57b1-982c-43c7044c7364")
 	)
+	(text "NXP TEF668X Fig.4 / Table 14: Y3 connects 32:XTAL_IN (2.8V) to 1:VDDA_IFADC (TEF_VDDA_3V3 via FB7+C207+C152); no external load caps."
+		(exclude_from_sim no)
+		(at 48 128 0)
+		(effects
+			(font
+				(size 0.95 0.95)
+			)
+			(justify left)
+		)
+		(uuid "86571e0f-14fa-4c4b-9f79-236e5687796f")
+	)
 	(junction
 		(at 320.4 206.22)
 		(diameter 0)
@@ -4894,10 +4905,22 @@
 		(uuid "7a8ef5df-c726-4f3c-bf88-eed0e4bdad37")
 	)
 	(junction
+		(at 117 99)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "91641d0e-651a-4c76-879c-36470bec2121")
+	)
+	(junction
 		(at 324.54 125.64)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "9cc04bcf-495f-4e90-b00f-8aecf6f7bfd2")
+	)
+	(junction
+		(at 103.08 99)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "ac397a98-a5a2-42d5-a733-c5a3abea7bde")
 	)
 	(junction
 		(at 320.4 229.08)
@@ -5175,6 +5198,16 @@
 	)
 	(wire
 		(pts
+			(xy 103.08 104.19) (xy 103.08 99)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "07b38f24-26df-4d48-b2b1-5a90eb1ffc02")
+	)
+	(wire
+		(pts
 			(xy 364 223.81) (xy 364 225.08)
 		)
 		(stroke
@@ -5282,6 +5315,16 @@
 			(type default)
 		)
 		(uuid "13248fb6-331b-5cd5-8829-e489851562d3")
+	)
+	(wire
+		(pts
+			(xy 103.08 99) (xy 117 99)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "13785a39-5201-4e25-a734-f7e7eacf34f9")
 	)
 	(wire
 		(pts
@@ -5502,16 +5545,6 @@
 			(type default)
 		)
 		(uuid "2749b26c-ea53-529e-8b80-61e424a5274c")
-	)
-	(wire
-		(pts
-			(xy 103.08 104.19) (xy 103.08 102.92)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "28e79283-0e31-5ca3-85c6-5297f4e74cfd")
 	)
 	(wire
 		(pts
@@ -5742,16 +5775,6 @@
 			(type default)
 		)
 		(uuid "415e380b-581b-5353-b9f6-918d07c33769")
-	)
-	(wire
-		(pts
-			(xy 52.22 115.46) (xy 52.22 121)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "426192c2-6710-5333-80eb-a851e956fabd")
 	)
 	(wire
 		(pts
@@ -6105,6 +6128,16 @@
 	)
 	(wire
 		(pts
+			(xy 117 104.19) (xy 117 99)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "66d487ef-ada7-47c5-ad97-fac71a960f71")
+	)
+	(wire
+		(pts
 			(xy 190.86 107.24) (xy 193.4 107.24)
 		)
 		(stroke
@@ -6212,6 +6245,16 @@
 			(type default)
 		)
 		(uuid "76bc61d6-04e8-46df-b351-408689027aa3")
+	)
+	(wire
+		(pts
+			(xy 24 271.81) (xy 24 273.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "76fcf4a5-8ea7-435d-b074-24bd97f9f2a6")
 	)
 	(wire
 		(pts
@@ -6442,6 +6485,16 @@
 			(type default)
 		)
 		(uuid "8ddf686d-6745-5ada-8424-769736d48308")
+	)
+	(wire
+		(pts
+			(xy 92.19 99) (xy 90.92 99)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8df69ea6-0902-4e14-9b5d-3bfd86d3224c")
 	)
 	(wire
 		(pts
@@ -6685,6 +6738,16 @@
 	)
 	(wire
 		(pts
+			(xy 117 111.81) (xy 117 115.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a6dbf668-7c91-4a80-8c06-f24b70851425")
+	)
+	(wire
+		(pts
 			(xy 292 275.81) (xy 292 277.08)
 		)
 		(stroke
@@ -6915,6 +6978,16 @@
 	)
 	(wire
 		(pts
+			(xy 24 264.19) (xy 24 262.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c0fd5297-b982-4c68-b771-c01e59bb5e30")
+	)
+	(wire
+		(pts
 			(xy 156 268.19) (xy 156 266.92)
 		)
 		(stroke
@@ -7065,6 +7138,16 @@
 	)
 	(wire
 		(pts
+			(xy 117 99) (xy 118.27 99)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d5e85e27-bac8-43e3-942c-0e6aa85c95d1")
+	)
+	(wire
+		(pts
 			(xy 397 199.81) (xy 397 201.08)
 		)
 		(stroke
@@ -7082,6 +7165,16 @@
 			(type default)
 		)
 		(uuid "d834b9d6-9ed4-5839-9c0e-75e43e186da1")
+	)
+	(wire
+		(pts
+			(xy 99.81 99) (xy 103.08 99)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d8fc04bc-4dfe-48f2-88dd-13294babdd2e")
 	)
 	(wire
 		(pts
@@ -7195,6 +7288,16 @@
 	)
 	(wire
 		(pts
+			(xy 38 271.81) (xy 38 273.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e19cba47-7b70-4323-a0f5-57fe4e9ad310")
+	)
+	(wire
+		(pts
 			(xy 191 142.19) (xy 191 140.92)
 		)
 		(stroke
@@ -7262,6 +7365,16 @@
 			(type default)
 		)
 		(uuid "e84ef55e-2d9c-5722-9480-de0c69a93e2f")
+	)
+	(wire
+		(pts
+			(xy 38 264.19) (xy 38 262.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e87473d4-fcb9-4f92-8fb7-69d64776baee")
 	)
 	(wire
 		(pts
@@ -7679,6 +7792,29 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "TEF_VDDA_3V3"
+		(shape bidirectional)
+		(at 118.27 99 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify left)
+		)
+		(uuid "2061a47c-9342-401c-bdae-1d9b7f3c8cc2")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 118.27 99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
 				)
 			)
 		)
@@ -8258,6 +8394,29 @@
 			)
 		)
 	)
+	(global_label "PRE_OUT_RET"
+		(shape bidirectional)
+		(at 39.97 219.08 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify left)
+		)
+		(uuid "4ea95499-fbdf-4774-8879-5c23e181a1b0")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 39.97 219.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+	)
 	(global_label "AUX_AC_L"
 		(shape bidirectional)
 		(at 95 200 90)
@@ -8392,6 +8551,29 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "PRE_OUT_RET"
+		(shape bidirectional)
+		(at 38 262.92 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify left)
+		)
+		(uuid "5b20a8cd-35e2-44c7-8a4e-d004810a9967")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 38 262.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
 				)
 			)
 		)
@@ -9868,6 +10050,29 @@
 			)
 		)
 	)
+	(global_label "TEF_VDDA_3V3"
+		(shape bidirectional)
+		(at 143.87 74.22 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify right)
+		)
+		(uuid "d490b856-6f62-4043-8a55-98e2fe23db8e")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 143.87 74.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+	)
 	(global_label "ADC_LDO_1V8"
 		(shape bidirectional)
 		(at 319.13 211.3 0)
@@ -9983,6 +10188,29 @@
 			)
 		)
 	)
+	(global_label "TEF_VDDA_3V3"
+		(shape bidirectional)
+		(at 52.22 115.46 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify right)
+		)
+		(uuid "dac06bfd-148f-4bd6-98d0-832e1d077011")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 52.22 115.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+	)
 	(global_label "AUD_I2C2_SDA"
 		(shape bidirectional)
 		(at 192.13 76.76 0)
@@ -10025,6 +10253,29 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "PRE_OUT_RET"
+		(shape bidirectional)
+		(at 24 262.92 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify left)
+		)
+		(uuid "dc67085d-f1cb-4586-82fd-17d760e379bb")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 24 262.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
 				)
 			)
 		)
@@ -11535,82 +11786,6 @@
 		)
 	)
 	(symbol
-		(lib_id "marine_stereo_lib:PWR_3V3_AVDD")
-		(at 52.22 121 180)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "0b53412c-474e-5cb9-9ab8-ea54ee45d4da")
-		(property "Reference" "#PWR0698"
-			(at 52.22 121 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "3V3_AVDD"
-			(at 52.22 124.8 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.016 1.016)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 52.22 121 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 52.22 121 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 52.22 121 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "70559244-ce9e-536d-9fac-740594cdd417")
-		)
-		(instances
-			(project "marine_stereo_v1"
-				(path "/b0adbb94-8878-5608-9008-8aacd65faa19/d1cdd74f-6cdc-583a-b526-9c4a4efc17d2"
-					(reference "#PWR0698")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "marine_stereo_lib:R")
 		(at 112 276 0)
 		(unit 1)
@@ -11631,7 +11806,7 @@
 				)
 			)
 		)
-		(property "Value" "20k"
+		(property "Value" "28k"
 			(at 115.81 277 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11663,7 +11838,7 @@
 				)
 			)
 		)
-		(property "Description" "20 kOhm 1% 0.1 W 0603 Thick Film Resistor (Aux 0.5x Diff Input)"
+		(property "Description" "28.0 kOhm 1% 0.1 W 0603 Thick Film Resistor (Aux -8.94 dB Diff Input)"
 			(at 112 276 0)
 			(hide yes)
 			(show_name no)
@@ -11685,7 +11860,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-0720KL"
+		(property "MPN" "RC0603FR-0728KL"
 			(at 112 276 0)
 			(hide yes)
 			(show_name no)
@@ -11829,6 +12004,118 @@
 			(project "marine_stereo_v1"
 				(path "/b0adbb94-8878-5608-9008-8aacd65faa19/d1cdd74f-6cdc-583a-b526-9c4a4efc17d2"
 					(reference "C159")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "marine_stereo_lib:C")
+		(at 38 268 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "0f93192e-f623-457e-b721-b40303de8b5c")
+		(property "Reference" "C208"
+			(at 42.55 267.19 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.143 1.143)
+				)
+			)
+		)
+		(property "Value" "100nF"
+			(at 43.09 268.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.143 1.143)
+				)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 38 268 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 38 268 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(property "Description" "100 nF 16 V X7R 0603 MLCC (Pre-Out Return HF Bypass)"
+			(at 38 268 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(property "Manufacturer" "Murata Electronics"
+			(at 38 268 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(property "MPN" "GRM188R71C104KA01D"
+			(at 38 268 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(property "DNP" ""
+			(at 38 268 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "1d1150af-0a87-43e0-95fc-443d6ad9a4c4")
+		)
+		(pin "2"
+			(uuid "56ccf4dd-fb8c-4ff3-9193-f1f6a7ae6398")
+		)
+		(instances
+			(project "marine_stereo_v1"
+				(path "/b0adbb94-8878-5608-9008-8aacd65faa19/d1cdd74f-6cdc-583a-b526-9c4a4efc17d2"
+					(reference "C208")
 					(unit 1)
 				)
 			)
@@ -12034,7 +12321,7 @@
 		(dnp no)
 		(uuid "147d037e-0003-4ca4-a45f-3fa8bf36824c")
 		(property "Reference" "C202"
-			(at 92 273.3 90)
+			(at 92 272.8 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12043,8 +12330,8 @@
 				)
 			)
 		)
-		(property "Value" "2.2uF 50V BP"
-			(at 92 274.9 90)
+		(property "Value" "22uF 25V BP"
+			(at 92 275 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12053,7 +12340,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:CP_Elec_5x5.4"
+		(property "Footprint" "Capacitor_SMD:CP_Elec_6.3x5.9"
 			(at 92 278 0)
 			(hide yes)
 			(show_name no)
@@ -12075,7 +12362,7 @@
 				)
 			)
 		)
-		(property "Description" "2.2 uF 50 V Bi-Polar SMD Audio Electrolytic Capacitor (Shield R DC Block)"
+		(property "Description" "22 uF 25 V -55 to +105 C Bi-Polar SMD Audio Electrolytic Capacitor (6.3x6.1 mm, Shield R DC Block)"
 			(at 92 278 0)
 			(hide yes)
 			(show_name no)
@@ -12097,7 +12384,7 @@
 				)
 			)
 		)
-		(property "MPN" "UWP1H2R2MCL1GB"
+		(property "MPN" "UUP1E220MCL1GS"
 			(at 92 278 0)
 			(hide yes)
 			(show_name no)
@@ -12729,6 +13016,120 @@
 			(project "marine_stereo_v1"
 				(path "/b0adbb94-8878-5608-9008-8aacd65faa19/d1cdd74f-6cdc-583a-b526-9c4a4efc17d2"
 					(reference "FB6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "marine_stereo_lib:C")
+		(at 117 108 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "1d0c990e-ab9a-468d-8fe2-97565c24eafc")
+		(property "Reference" "C207"
+			(at 119.5 107.19 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.143 1.143)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10uF 25V"
+			(at 119.5 108.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.143 1.143)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+			(at 117 108 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 117 108 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(property "Description" "10 uF 25 V X5R 0805 MLCC (TEF_VDDA_3V3 Local Bulk Decoupling)"
+			(at 117 108 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(property "Manufacturer" "Murata Electronics"
+			(at 117 108 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(property "MPN" "GRM21BR61E106KA73L"
+			(at 117 108 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(property "DNP" ""
+			(at 117 108 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "5cbfeff4-e9d4-4e1c-8be7-44a5c2481dee")
+		)
+		(pin "2"
+			(uuid "f7a34c9f-c1fa-4d65-adf9-16411f403d79")
+		)
+		(instances
+			(project "marine_stereo_v1"
+				(path "/b0adbb94-8878-5608-9008-8aacd65faa19/d1cdd74f-6cdc-583a-b526-9c4a4efc17d2"
+					(reference "C207")
 					(unit 1)
 				)
 			)
@@ -14701,82 +15102,6 @@
 		)
 	)
 	(symbol
-		(lib_id "marine_stereo_lib:PWR_3V3_AVDD")
-		(at 103.08 102.92 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "420c3b63-3a83-5514-9495-4af6b87419e7")
-		(property "Reference" "#PWR0609"
-			(at 103.08 102.92 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "3V3_AVDD"
-			(at 103.08 99.2704 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.016 1.016)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 103.08 102.92 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 103.08 102.92 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 103.08 102.92 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "92fa1d25-dcb6-5d03-9351-a7268a825287")
-		)
-		(instances
-			(project "marine_stereo_v1"
-				(path "/b0adbb94-8878-5608-9008-8aacd65faa19/d1cdd74f-6cdc-583a-b526-9c4a4efc17d2"
-					(reference "#PWR0609")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "marine_stereo_lib:R")
 		(at 156 272 0)
 		(unit 1)
@@ -15126,7 +15451,7 @@
 		(dnp no)
 		(uuid "4c2b378f-013c-5696-909f-38bc92552e29")
 		(property "Reference" "C167"
-			(at 86 195.3146 90)
+			(at 86 194.8 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15135,8 +15460,8 @@
 				)
 			)
 		)
-		(property "Value" "2.2uF 50V BP"
-			(at 86 196.9362 90)
+		(property "Value" "22uF 25V BP"
+			(at 86 197 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15145,7 +15470,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:CP_Elec_5x5.4"
+		(property "Footprint" "Capacitor_SMD:CP_Elec_6.3x5.9"
 			(at 86 200 0)
 			(hide yes)
 			(show_name no)
@@ -15167,7 +15492,7 @@
 				)
 			)
 		)
-		(property "Description" "2.2 uF 50 V Bi-Polar SMD Audio Electrolytic Capacitor (5x5.4 mm)"
+		(property "Description" "22 uF 25 V -55 to +105 C Bi-Polar SMD Audio Electrolytic Capacitor (6.3x6.1 mm, Aux Hot L DC Block)"
 			(at 86 200 0)
 			(hide yes)
 			(show_name no)
@@ -15189,7 +15514,7 @@
 				)
 			)
 		)
-		(property "MPN" "UWP1H2R2MCL1GB"
+		(property "MPN" "UUP1E220MCL1GS"
 			(at 86 200 0)
 			(hide yes)
 			(show_name no)
@@ -16220,7 +16545,7 @@
 		(dnp no)
 		(uuid "5fd4efb9-0b0c-44b1-b860-b2e77e9731d4")
 		(property "Reference" "C205"
-			(at 204 201.3 90)
+			(at 204 200.8 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16229,8 +16554,8 @@
 				)
 			)
 		)
-		(property "Value" "2.2uF 50V BP"
-			(at 204 202.9 90)
+		(property "Value" "22uF 25V BP"
+			(at 204 203 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16239,7 +16564,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:CP_Elec_5x5.4"
+		(property "Footprint" "Capacitor_SMD:CP_Elec_6.3x5.9"
 			(at 204 206 0)
 			(hide yes)
 			(show_name no)
@@ -16261,7 +16586,7 @@
 				)
 			)
 		)
-		(property "Description" "2.2 uF 50 V Bi-Polar SMD Audio Electrolytic Capacitor (ADC VINL1 DC Block)"
+		(property "Description" "22 uF 25 V -55 to +105 C Bi-Polar SMD Audio Electrolytic Capacitor (6.3x6.1 mm, OPA Out L DC Block)"
 			(at 204 206 0)
 			(hide yes)
 			(show_name no)
@@ -16283,7 +16608,7 @@
 				)
 			)
 		)
-		(property "MPN" "UWP1H2R2MCL1GB"
+		(property "MPN" "UUP1E220MCL1GS"
 			(at 204 206 0)
 			(hide yes)
 			(show_name no)
@@ -16549,6 +16874,83 @@
 		)
 	)
 	(symbol
+		(lib_id "marine_stereo_lib:PWR_3V3_AVDD")
+		(at 90.92 99 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "64ef93e3-2fe5-4598-a032-f1b8cf032230")
+		(property "Reference" "#PWR0609"
+			(at 90.92 99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.143 1.143)
+				)
+			)
+		)
+		(property "Value" "3V3_AVDD"
+			(at 83.8 99 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.143 1.143)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 90.92 99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 90.92 99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 90.92 99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "52d6be66-65e1-45ef-ae53-f9d1f45fcce0")
+		)
+		(instances
+			(project "marine_stereo_v1"
+				(path "/b0adbb94-8878-5608-9008-8aacd65faa19/d1cdd74f-6cdc-583a-b526-9c4a4efc17d2"
+					(reference "#PWR0609")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "marine_stereo_lib:PWR_AGND")
 		(at 114 93.08 0)
 		(unit 1)
@@ -16645,7 +17047,7 @@
 				)
 			)
 		)
-		(property "Value" "20k"
+		(property "Value" "28k"
 			(at 104 221.6982 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16677,7 +17079,7 @@
 				)
 			)
 		)
-		(property "Description" "20 kOhm 1% 0.1 W 0603 Thick Film Resistor (Aux 0.5x Diff Input)"
+		(property "Description" "28.0 kOhm 1% 0.1 W 0603 Thick Film Resistor (Aux -8.94 dB Diff Input)"
 			(at 104 224 0)
 			(hide yes)
 			(show_name no)
@@ -16699,7 +17101,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-0720KL"
+		(property "MPN" "RC0603FR-0728KL"
 			(at 104 224 0)
 			(hide yes)
 			(show_name no)
@@ -17428,7 +17830,7 @@
 		(dnp no)
 		(uuid "7ce3995e-354a-42ee-ad18-81f6bfba1340")
 		(property "Reference" "C201"
-			(at 92 259.3 90)
+			(at 92 258.8 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -17437,8 +17839,8 @@
 				)
 			)
 		)
-		(property "Value" "2.2uF 50V BP"
-			(at 92 260.9 90)
+		(property "Value" "22uF 25V BP"
+			(at 92 261 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -17447,7 +17849,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:CP_Elec_5x5.4"
+		(property "Footprint" "Capacitor_SMD:CP_Elec_6.3x5.9"
 			(at 92 264 0)
 			(hide yes)
 			(show_name no)
@@ -17469,7 +17871,7 @@
 				)
 			)
 		)
-		(property "Description" "2.2 uF 50 V Bi-Polar SMD Audio Electrolytic Capacitor (Shield L DC Block)"
+		(property "Description" "22 uF 25 V -55 to +105 C Bi-Polar SMD Audio Electrolytic Capacitor (6.3x6.1 mm, Shield L DC Block)"
 			(at 92 264 0)
 			(hide yes)
 			(show_name no)
@@ -17491,7 +17893,7 @@
 				)
 			)
 		)
-		(property "MPN" "UWP1H2R2MCL1GB"
+		(property "MPN" "UUP1E220MCL1GS"
 			(at 92 264 0)
 			(hide yes)
 			(show_name no)
@@ -17523,82 +17925,6 @@
 			(project "marine_stereo_v1"
 				(path "/b0adbb94-8878-5608-9008-8aacd65faa19/d1cdd74f-6cdc-583a-b526-9c4a4efc17d2"
 					(reference "C201")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "marine_stereo_lib:PWR_AGND")
-		(at 39.97 219.08 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "7e7cd996-8f69-51db-bc75-3a8d27c1f309")
-		(property "Reference" "#PWR0649"
-			(at 39.97 219.08 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "AGND"
-			(at 44.9404 219.08 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.016 1.016)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 39.97 219.08 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 39.97 219.08 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 39.97 219.08 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "5ceed291-24e6-54a0-9107-91baf6f923f6")
-		)
-		(instances
-			(project "marine_stereo_v1"
-				(path "/b0adbb94-8878-5608-9008-8aacd65faa19/d1cdd74f-6cdc-583a-b526-9c4a4efc17d2"
-					(reference "#PWR0649")
 					(unit 1)
 				)
 			)
@@ -18018,6 +18344,83 @@
 	)
 	(symbol
 		(lib_id "marine_stereo_lib:PWR_AGND")
+		(at 24 273.08 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "86a47193-ec8e-45a3-b0eb-d865a3ec5f65")
+		(property "Reference" "#PWR0775"
+			(at 24 273.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.143 1.143)
+				)
+			)
+		)
+		(property "Value" "AGND"
+			(at 24 276.88 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.143 1.143)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 24 273.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 24 273.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 24 273.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "93adeccc-ada8-4da4-9b58-33697601d834")
+		)
+		(instances
+			(project "marine_stereo_v1"
+				(path "/b0adbb94-8878-5608-9008-8aacd65faa19/d1cdd74f-6cdc-583a-b526-9c4a4efc17d2"
+					(reference "#PWR0775")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "marine_stereo_lib:PWR_AGND")
 		(at 147 151.08 0)
 		(unit 1)
 		(body_style 1)
@@ -18169,6 +18572,118 @@
 		)
 	)
 	(symbol
+		(lib_id "marine_stereo_lib:FB")
+		(at 96 99 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "8c3e8b1c-596b-43db-852c-fb9eadf89525")
+		(property "Reference" "FB7"
+			(at 96 95.1 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.143 1.143)
+				)
+			)
+		)
+		(property "Value" "120R"
+			(at 96 96.7 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.143 1.143)
+				)
+			)
+		)
+		(property "Footprint" "Inductor_SMD:L_0603_1608Metric"
+			(at 96 99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 96 99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(property "Description" "120 Ohm @ 100 MHz 2 A 0603 Ferrite Bead (TEF6686 VDDA_IFADC + XTAL Filter)"
+			(at 96 99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(property "Manufacturer" "Murata Electronics"
+			(at 96 99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(property "MPN" "BLM18PG121SN1D"
+			(at 96 99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(property "DNP" ""
+			(at 96 99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "f21ff9cc-2e60-47ba-8e38-f16295188e19")
+		)
+		(pin "2"
+			(uuid "f42ad9ee-0ec3-4abe-a9e9-e18c2bbc52d2")
+		)
+		(instances
+			(project "marine_stereo_v1"
+				(path "/b0adbb94-8878-5608-9008-8aacd65faa19/d1cdd74f-6cdc-583a-b526-9c4a4efc17d2"
+					(reference "FB7")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "marine_stereo_lib:PWR_GND")
 		(at 386 225.08 0)
 		(unit 1)
@@ -18265,7 +18780,7 @@
 				)
 			)
 		)
-		(property "Value" "20k"
+		(property "Value" "28k"
 			(at 104 197.6982 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18297,7 +18812,7 @@
 				)
 			)
 		)
-		(property "Description" "20 kOhm 1% 0.1 W 0603 Thick Film Resistor (Aux 0.5x Diff Input)"
+		(property "Description" "28.0 kOhm 1% 0.1 W 0603 Thick Film Resistor (Aux -8.94 dB Diff Input)"
 			(at 104 200 0)
 			(hide yes)
 			(show_name no)
@@ -18319,7 +18834,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-0720KL"
+		(property "MPN" "RC0603FR-0728KL"
 			(at 104 200 0)
 			(hide yes)
 			(show_name no)
@@ -19339,6 +19854,83 @@
 		)
 	)
 	(symbol
+		(lib_id "marine_stereo_lib:PWR_AGND")
+		(at 38 273.08 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "99ebc3aa-83f4-4b1a-a4db-5d19b5dd7352")
+		(property "Reference" "#PWR0776"
+			(at 38 273.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.143 1.143)
+				)
+			)
+		)
+		(property "Value" "AGND"
+			(at 38 276.88 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.143 1.143)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 38 273.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 38 273.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 38 273.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "fb0d3316-4777-46c1-ad5c-2f5323d8dc70")
+		)
+		(instances
+			(project "marine_stereo_v1"
+				(path "/b0adbb94-8878-5608-9008-8aacd65faa19/d1cdd74f-6cdc-583a-b526-9c4a4efc17d2"
+					(reference "#PWR0776")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "marine_stereo_lib:PWR_GND")
 		(at 322.94 229.08 90)
 		(unit 1)
@@ -19485,6 +20077,118 @@
 			(project "marine_stereo_v1"
 				(path "/b0adbb94-8878-5608-9008-8aacd65faa19/d1cdd74f-6cdc-583a-b526-9c4a4efc17d2"
 					(reference "#PWR0668")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "marine_stereo_lib:R")
+		(at 24 268 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "9ca1fc39-5a7f-4f1a-892a-a82c9145699d")
+		(property "Reference" "R174"
+			(at 27.81 267 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.143 1.143)
+				)
+			)
+		)
+		(property "Value" "10R"
+			(at 27.81 269 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.143 1.143)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
+			(at 24 268 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 24 268 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(property "Description" "10 Ohm 1% 0.25 W 1206 Thick Film Resistor (Pre-Out Return Ground-Loop Lift, blocks CMC1 bypass)"
+			(at 24 268 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 24 268 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(property "MPN" "RC1206FR-0710RL"
+			(at 24 268 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(property "DNP" ""
+			(at 24 268 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "0f552e80-e949-4ad5-8405-a1d6f8839d2b")
+		)
+		(pin "2"
+			(uuid "80320fda-f895-40ad-8aec-71dfe9eeeed4")
+		)
+		(instances
+			(project "marine_stereo_v1"
+				(path "/b0adbb94-8878-5608-9008-8aacd65faa19/d1cdd74f-6cdc-583a-b526-9c4a4efc17d2"
+					(reference "R174")
 					(unit 1)
 				)
 			)
@@ -21118,7 +21822,7 @@
 		(dnp no)
 		(uuid "b91ff86f-9359-4b08-bed2-3b3ec873d308")
 		(property "Reference" "C206"
-			(at 204 217.3 90)
+			(at 204 216.8 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -21127,8 +21831,8 @@
 				)
 			)
 		)
-		(property "Value" "2.2uF 50V BP"
-			(at 204 218.9 90)
+		(property "Value" "22uF 25V BP"
+			(at 204 219 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -21137,7 +21841,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:CP_Elec_5x5.4"
+		(property "Footprint" "Capacitor_SMD:CP_Elec_6.3x5.9"
 			(at 204 222 0)
 			(hide yes)
 			(show_name no)
@@ -21159,7 +21863,7 @@
 				)
 			)
 		)
-		(property "Description" "2.2 uF 50 V Bi-Polar SMD Audio Electrolytic Capacitor (ADC VINR1 DC Block)"
+		(property "Description" "22 uF 25 V -55 to +105 C Bi-Polar SMD Audio Electrolytic Capacitor (6.3x6.1 mm, OPA Out R DC Block)"
 			(at 204 222 0)
 			(hide yes)
 			(show_name no)
@@ -21181,7 +21885,7 @@
 				)
 			)
 		)
-		(property "MPN" "UWP1H2R2MCL1GB"
+		(property "MPN" "UUP1E220MCL1GS"
 			(at 204 222 0)
 			(hide yes)
 			(show_name no)
@@ -23045,82 +23749,6 @@
 		)
 	)
 	(symbol
-		(lib_id "marine_stereo_lib:PWR_3V3_AVDD")
-		(at 143.87 74.22 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "cf8d918b-1a7b-5749-9d7c-50b07a7ef8f7")
-		(property "Reference" "#PWR0614"
-			(at 143.87 74.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "3V3_AVDD"
-			(at 136.9692 74.22 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.016 1.016)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 143.87 74.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 143.87 74.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 143.87 74.22 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "4270e6aa-3d46-5970-90b7-f13a2e9e3c4b")
-		)
-		(instances
-			(project "marine_stereo_v1"
-				(path "/b0adbb94-8878-5608-9008-8aacd65faa19/d1cdd74f-6cdc-583a-b526-9c4a4efc17d2"
-					(reference "#PWR0614")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "marine_stereo_lib:TEF6686HN_V205")
 		(at 168 92 0)
 		(unit 1)
@@ -23554,6 +24182,83 @@
 		)
 	)
 	(symbol
+		(lib_id "marine_stereo_lib:PWR_AGND")
+		(at 117 115.62 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "d3999b65-e79b-46c3-b3f0-be74105bfe29")
+		(property "Reference" "#PWR0774"
+			(at 117 115.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.143 1.143)
+				)
+			)
+		)
+		(property "Value" "AGND"
+			(at 117 119.42 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.143 1.143)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 117 115.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 117 115.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 117 115.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "9cedcfc1-8f01-49fd-bc52-97fd6d3fac51")
+		)
+		(instances
+			(project "marine_stereo_v1"
+				(path "/b0adbb94-8878-5608-9008-8aacd65faa19/d1cdd74f-6cdc-583a-b526-9c4a4efc17d2"
+					(reference "#PWR0774")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "marine_stereo_lib:R")
 		(at 130 252 0)
 		(unit 1)
@@ -23829,7 +24534,7 @@
 		(dnp no)
 		(uuid "d9ad2489-410c-4026-b1dc-1a7f1ffbe7ad")
 		(property "Reference" "R171"
-			(at 160 248 90)
+			(at 160 248.5 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -23838,8 +24543,8 @@
 				)
 			)
 		)
-		(property "Value" "16k2"
-			(at 160 249.6 90)
+		(property "Value" "13k3"
+			(at 160 255.5 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -23870,7 +24575,7 @@
 				)
 			)
 		)
-		(property "Description" "16.2 kOhm 1% 0.1 W 0603 Thick Film Resistor (OPA1678 1.91V Bias Top)"
+		(property "Description" "13.3 kOhm 1% 0.1 W 0603 Thick Film Resistor (OPA1678 2.15V Bias Top)"
 			(at 160 252 0)
 			(hide yes)
 			(show_name no)
@@ -23892,7 +24597,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-0716K2L"
+		(property "MPN" "RC0603FR-0713K3L"
 			(at 160 252 0)
 			(hide yes)
 			(show_name no)
@@ -24402,7 +25107,7 @@
 				)
 			)
 		)
-		(property "Value" "20k"
+		(property "Value" "28k"
 			(at 139.81 277 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24434,7 +25139,7 @@
 				)
 			)
 		)
-		(property "Description" "20 kOhm 1% 0.1 W 0603 Thick Film Resistor (Aux 0.5x Diff Input)"
+		(property "Description" "28.0 kOhm 1% 0.1 W 0603 Thick Film Resistor (Aux -8.94 dB Diff Input)"
 			(at 136 276 0)
 			(hide yes)
 			(show_name no)
@@ -24456,7 +25161,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-0720KL"
+		(property "MPN" "RC0603FR-0728KL"
 			(at 136 276 0)
 			(hide yes)
 			(show_name no)
@@ -25145,7 +25850,7 @@
 		(dnp no)
 		(uuid "fd5f57a0-0f1c-59ef-8069-768829141803")
 		(property "Reference" "C168"
-			(at 86 219.3146 90)
+			(at 86 218.8 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -25154,8 +25859,8 @@
 				)
 			)
 		)
-		(property "Value" "2.2uF 50V BP"
-			(at 86 220.9362 90)
+		(property "Value" "22uF 25V BP"
+			(at 86 221 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -25164,7 +25869,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:CP_Elec_5x5.4"
+		(property "Footprint" "Capacitor_SMD:CP_Elec_6.3x5.9"
 			(at 86 224 0)
 			(hide yes)
 			(show_name no)
@@ -25186,7 +25891,7 @@
 				)
 			)
 		)
-		(property "Description" "2.2 uF 50 V Bi-Polar SMD Audio Electrolytic Capacitor (5x5.4 mm)"
+		(property "Description" "22 uF 25 V -55 to +105 C Bi-Polar SMD Audio Electrolytic Capacitor (6.3x6.1 mm, Aux Hot R DC Block)"
 			(at 86 224 0)
 			(hide yes)
 			(show_name no)
@@ -25208,7 +25913,7 @@
 				)
 			)
 		)
-		(property "MPN" "UWP1H2R2MCL1GB"
+		(property "MPN" "UUP1E220MCL1GS"
 			(at 86 224 0)
 			(hide yes)
 			(show_name no)
@@ -25352,7 +26057,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm"
+		(property "Footprint" "Crystal:Crystal_SMD_5032-4Pin_5.0x3.2mm"
 			(at 70 115.46 0)
 			(hide yes)
 			(show_name no)
@@ -25374,7 +26079,7 @@
 				)
 			)
 		)
-		(property "Description" "9.216 MHz +/-10 ppm 10 pF Fundamental SMD Crystal (TEF6686)"
+		(property "Description" "9.216 MHz +/-20 ppm 16 pF -40 to +85 C Fundamental 5.0x3.2mm 4-Pad SMD Crystal (ESR <= 100 Ohm)"
 			(at 70 115.46 0)
 			(hide yes)
 			(show_name no)
@@ -25385,7 +26090,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "TXC Corporation"
+		(property "Manufacturer" "Abracon"
 			(at 70 115.46 0)
 			(hide yes)
 			(show_name no)
@@ -25396,7 +26101,7 @@
 				)
 			)
 		)
-		(property "MPN" "7M-9.216MEEQ-T"
+		(property "MPN" "ABM3B-9.216MHZ-16-D4Y-T"
 			(at 70 115.46 0)
 			(hide yes)
 			(show_name no)

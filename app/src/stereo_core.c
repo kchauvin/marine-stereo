@@ -34,9 +34,17 @@ struct fram_record {
 	uint32_t crc32;
 } __packed;
 
+#define VBAT_FLOOR_FALL_MV        6600U
+#define VBAT_FLOOR_RISE_MV        6900U
+#define VBAT_DROOP_TRIP_PCT       80U
+#define VBAT_DROOP_RECOV_PCT      95U
+#define VBAT_RECOV_STABLE_SAMPLES 3U
+
 static struct k_mutex g_lock;
 static struct stereo_state g_state;
 static struct n2k_ctx *g_n2k;
+static uint32_t g_vbat_env_mv;
+static uint8_t g_vbat_recover_cnt;
 
 static const struct device *const dev_fram = DEVICE_DT_GET(DT_ALIAS(eeprom_0));
 static const struct device *const dev_amp = DEVICE_DT_GET(DT_NODELABEL(tas6584));
@@ -83,8 +91,10 @@ static void load_defaults_locked(void)
 	g_state.amp_fault_mask = 0U;
 	g_state.rem_fault_active = false;
 	g_state.fm.freq_khz = 98500U;
-	g_state.aux_gain_db = 6;
+	g_state.aux_gain_db = 9;
 	g_state.vbat_mv = 12800U;
+	g_vbat_env_mv = 12800U;
+	g_vbat_recover_cnt = 0U;
 	g_state.ant_ma = 45U;
 	g_state.amp_temp_dc = 320;
 	g_state.bt.play_status = BM83_PLAY_STOPPED;
@@ -425,16 +435,37 @@ void stereo_core_set_telemetry(uint32_t vbat_mv, uint32_t ant_ma, int16_t amp_te
 	bool droop_mute;
 
 	k_mutex_lock(&g_lock, K_FOREVER);
-	uint32_t prev_vbat_mv = g_state.vbat_mv;
-
 	droop_mute = g_state.vbat_droop_mute;
-	if (vbat_mv > 0U &&
-	    (vbat_mv < 6800U ||
-	     (prev_vbat_mv >= 7000U && (vbat_mv * 100U) < (prev_vbat_mv * 84U)))) {
-		droop_mute = true;
-	} else if (vbat_mv >= 7000U &&
-		   (prev_vbat_mv == 0U || (vbat_mv * 100U) >= (prev_vbat_mv * 95U))) {
-		droop_mute = false;
+	if (vbat_mv > 0U) {
+		if (g_vbat_env_mv == 0U) {
+			g_vbat_env_mv = vbat_mv;
+		}
+		if (vbat_mv < VBAT_FLOOR_FALL_MV ||
+		    (g_vbat_env_mv >= VBAT_FLOOR_RISE_MV &&
+		     (vbat_mv * 100U) < (g_vbat_env_mv * VBAT_DROOP_TRIP_PCT))) {
+			droop_mute = true;
+			g_vbat_recover_cnt = 0U;
+			/* Decay envelope slowly while tripped so a step drop stays muted */
+			g_vbat_env_mv = ((g_vbat_env_mv * 15U) + vbat_mv) / 16U;
+		} else {
+			if (vbat_mv > g_vbat_env_mv) {
+				g_vbat_env_mv = ((g_vbat_env_mv * 3U) + vbat_mv) / 4U;
+			} else {
+				g_vbat_env_mv = ((g_vbat_env_mv * 7U) + vbat_mv) / 8U;
+			}
+			if (droop_mute) {
+				if (vbat_mv >= VBAT_FLOOR_RISE_MV &&
+				    (vbat_mv * 100U) >= (g_vbat_env_mv * VBAT_DROOP_RECOV_PCT)) {
+					g_vbat_recover_cnt++;
+					if (g_vbat_recover_cnt >= VBAT_RECOV_STABLE_SAMPLES) {
+						droop_mute = false;
+						g_vbat_recover_cnt = 0U;
+					}
+				} else {
+					g_vbat_recover_cnt = 0U;
+				}
+			}
+		}
 	}
 
 	g_state.vbat_mv = vbat_mv;

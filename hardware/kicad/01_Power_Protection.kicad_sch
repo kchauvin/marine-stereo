@@ -220,7 +220,7 @@
 					)
 				)
 			)
-			(property "Value" "7448262013"
+			(property "Value" "PH9455.105NL"
 				(at 0 -3.81 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -230,7 +230,7 @@
 					)
 				)
 			)
-			(property "Footprint" "Inductor_THT:L_CommonMode_Wuerth_WE-CMB-XXL"
+			(property "Footprint" "Inductor_THT:L_CommonMode_PulseElectronics_PH9455x105NL_1"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -252,7 +252,7 @@
 					)
 				)
 			)
-			(property "Description" "20 A 1.3 mH High-Current Common-Mode Power Line Choke (WE-CMB XXL)"
+			(property "Description" "1.0 mH 22 A 2.1 mOhm Compact Vertical Common-Mode Power Line Choke (30x19 mm; RTV retention)"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -263,7 +263,7 @@
 					)
 				)
 			)
-			(property "Manufacturer" "Wurth Elektronik"
+			(property "Manufacturer" "Pulse Electronics"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -274,7 +274,7 @@
 					)
 				)
 			)
-			(property "MPN" "7448262013"
+			(property "MPN" "PH9455.105NL"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -353,14 +353,14 @@
 				(pin passive line
 					(at -15.24 0 0)
 					(length 2.54)
-					(name "6"
+					(name "2"
 						(effects
 							(font
 								(size 1.016 1.016)
 							)
 						)
 					)
-					(number "6"
+					(number "2"
 						(effects
 							(font
 								(size 1.016 1.016)
@@ -371,14 +371,14 @@
 				(pin passive line
 					(at 15.24 0 180)
 					(length 2.54)
-					(name "7"
+					(name "3"
 						(effects
 							(font
 								(size 1.016 1.016)
 							)
 						)
 					)
-					(number "7"
+					(number "3"
 						(effects
 							(font
 								(size 1.016 1.016)
@@ -389,14 +389,14 @@
 				(pin passive line
 					(at 15.24 2.54 180)
 					(length 2.54)
-					(name "12"
+					(name "4"
 						(effects
 							(font
 								(size 1.016 1.016)
 							)
 						)
 					)
-					(number "12"
+					(number "4"
 						(effects
 							(font
 								(size 1.016 1.016)
@@ -4951,7 +4951,7 @@
 	)
 	(polyline
 		(pts
-			(xy 18 120) (xy 136 120) (xy 136 196) (xy 18 196) (xy 18 120)
+			(xy 18 120) (xy 136 120) (xy 136 204) (xy 18 204) (xy 18 120)
 		)
 		(stroke
 			(width 0.254)
@@ -4974,7 +4974,17 @@
 		)
 		(uuid "2cfbf94e-2d86-5fde-9273-d4f006174fa1")
 	)
-	(text "ZERO-POP /HW_MUTE RELATIVE-DROOP & 6.7V FLOOR SUPERVISOR"
+	(text "Mech note: bond CMC1 baseplate\nwith neutral-cure RTV silicone"
+		(exclude_from_sim no)
+		(at 86.92 64 0)
+		(effects
+			(font
+				(size 0.9 0.9)
+			)
+		)
+		(uuid "c6fe48fe-a98a-4432-bbfb-7ebe2a7aec24")
+	)
+	(text "ZERO-POP /HW_MUTE RELATIVE-DROOP & 6.5V FLOOR SUPERVISOR (300mV HYST)"
 		(exclude_from_sim no)
 		(at 21 125 0)
 		(effects
@@ -5804,6 +5814,16 @@
 	)
 	(wire
 		(pts
+			(xy 81.81 195) (xy 83.08 195)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4ad10b47-5edd-4579-9fdb-156680c922b3")
+	)
+	(wire
+		(pts
 			(xy 299.54 88.19) (xy 299.54 86.92)
 		)
 		(stroke
@@ -5931,6 +5951,16 @@
 			(type default)
 		)
 		(uuid "604400e5-9911-48cc-a42a-44a1a4887636")
+	)
+	(wire
+		(pts
+			(xy 74.19 195) (xy 72.92 195)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "60cf45d1-aef0-4442-a23b-ba7ea7561175")
 	)
 	(wire
 		(pts
@@ -8372,6 +8402,29 @@
 	)
 	(global_label "PF_FAST"
 		(shape bidirectional)
+		(at 72.92 195 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify right)
+		)
+		(uuid "64ce31af-a0de-4ce7-b07a-a7ce06ef454a")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 72.92 195 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+	)
+	(global_label "PF_FAST"
+		(shape bidirectional)
 		(at 79.49 152 180)
 		(fields_autoplaced yes)
 		(effects
@@ -9401,6 +9454,29 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "/HW_MUTE"
+		(shape bidirectional)
+		(at 83.08 195 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify left)
+		)
+		(uuid "cbeb6ec5-ba5d-4db6-902d-15c27b667a4d")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 83.08 195 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
 				)
 			)
 		)
@@ -12398,7 +12474,7 @@
 				)
 			)
 		)
-		(property "Value" "49k9"
+		(property "Value" "48k7"
 			(at 86 131.5 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12430,7 +12506,7 @@
 				)
 			)
 		)
-		(property "Description" "49.9 kOhm 1% 0.1 W 0603 Thick Film Resistor (6.7V Floor Reference Top)"
+		(property "Description" "48.7 kOhm 1% 0.1 W 0603 Thick Film Resistor (U7B Floor 6.49V Fall / 6.79V Rise w/ 1M Hyst)"
 			(at 86 134 0)
 			(hide yes)
 			(show_name no)
@@ -12452,7 +12528,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-0749K9L"
+		(property "MPN" "RC0603FR-0748K7L"
 			(at 86 134 0)
 			(hide yes)
 			(show_name no)
@@ -22329,7 +22405,7 @@
 				)
 			)
 		)
-		(property "Value" "121k"
+		(property "Value" "133k"
 			(at 49 151.5 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22361,7 +22437,7 @@
 				)
 			)
 		)
-		(property "Description" "121 kOhm 1% 0.1 W 0603 Thick Film Resistor (Droop Envelope Top)"
+		(property "Description" "133 kOhm 1% 0.1 W 0603 Thick Film Resistor (PF_ENV ~23% Fast-Droop Envelope, tau=93ms)"
 			(at 49 154 0)
 			(hide yes)
 			(show_name no)
@@ -22383,7 +22459,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-07121KL"
+		(property "MPN" "RC0603FR-07133KL"
 			(at 49 154 0)
 			(hide yes)
 			(show_name no)
@@ -23162,7 +23238,7 @@
 				)
 			)
 		)
-		(property "Value" "7448262013"
+		(property "Value" "PH9455.105NL"
 			(at 86.92 53.81 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23172,7 +23248,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Inductor_THT:L_CommonMode_Wuerth_WE-CMB-XXL"
+		(property "Footprint" "Inductor_THT:L_CommonMode_PulseElectronics_PH9455x105NL_1"
 			(at 86.92 50 0)
 			(hide yes)
 			(show_name no)
@@ -23194,7 +23270,7 @@
 				)
 			)
 		)
-		(property "Description" "20 A 1.3 mH High-Current Common-Mode Power Line Choke (WE-CMB XXL)"
+		(property "Description" "1.0 mH 22 A 2.1 mOhm Compact Vertical Common-Mode Power Line Choke (30x19 mm; secure with RTV adhesive)"
 			(at 86.92 50 0)
 			(hide yes)
 			(show_name no)
@@ -23205,7 +23281,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Wurth Elektronik"
+		(property "Manufacturer" "Pulse Electronics"
 			(at 86.92 50 0)
 			(hide yes)
 			(show_name no)
@@ -23216,7 +23292,7 @@
 				)
 			)
 		)
-		(property "MPN" "7448262013"
+		(property "MPN" "PH9455.105NL"
 			(at 86.92 50 0)
 			(hide yes)
 			(show_name no)
@@ -23241,13 +23317,13 @@
 		(pin "1"
 			(uuid "9ca902b6-d336-5ebd-8749-fc386d066b10")
 		)
-		(pin "6"
+		(pin "2"
 			(uuid "a93ff3e8-1f5c-5797-92e5-eef89623548f")
 		)
-		(pin "12"
+		(pin "4"
 			(uuid "766d21cc-8243-561d-8562-2693abe84599")
 		)
-		(pin "7"
+		(pin "3"
 			(uuid "b609e35f-b78f-5230-b13f-d03080ab44fd")
 		)
 		(instances
@@ -26430,6 +26506,118 @@
 			(project "marine_stereo_v1"
 				(path "/b0adbb94-8878-5608-9008-8aacd65faa19/3e18b7b2-766a-5ad4-9edd-9366744a04a2"
 					(reference "#PWR0263")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "marine_stereo_lib:R")
+		(at 78 195 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "d5adfc2e-02d2-4c9a-aa47-9ce08620d4af")
+		(property "Reference" "R173"
+			(at 78 191.5 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1M"
+			(at 78 198.5 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 78 195 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 78 195 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "1.0 MOhm 1% 0.1 W 0603 Thick Film Resistor (U7 ~27 mV / ~0.30 V Hysteresis Feedback)"
+			(at 78 195 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 78 195 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0603FR-071ML"
+			(at 78 195 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DNP" ""
+			(at 78 195 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "4ad7129c-eaa7-49cb-8987-a41b2cb80c42")
+		)
+		(pin "2"
+			(uuid "88293ae5-2cd2-4cd2-a1ed-eb2e47ec0f69")
+		)
+		(instances
+			(project "marine_stereo_v1"
+				(path "/b0adbb94-8878-5608-9008-8aacd65faa19/3e18b7b2-766a-5ad4-9edd-9366744a04a2"
+					(reference "R173")
 					(unit 1)
 				)
 			)
