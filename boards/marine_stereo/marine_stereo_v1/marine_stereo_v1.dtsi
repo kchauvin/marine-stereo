@@ -215,6 +215,9 @@
 		reset-gpios = <&gpio3 25 GPIO_ACTIVE_LOW>;  /* GPIO_AD_26 */
 		mfb-gpios = <&gpio3 26 GPIO_ACTIVE_HIGH>;   /* GPIO_AD_27 */
 		status-gpios = <&gpio3 27 GPIO_ACTIVE_LOW>; /* GPIO_AD_28 */
+		device-index = <0>;
+		rx-poll-ms = <20>;
+		rx-init-delay-ms = <50>;
 		status = "okay";
 	};
 };
@@ -249,6 +252,11 @@
 		pd-gpios = <&gpio3 1 GPIO_ACTIVE_LOW>;     /* GPIO_AD_02 */
 		fault-gpios = <&gpio3 17 GPIO_ACTIVE_LOW>; /* GPIO_AD_18 */
 		warn-gpios = <&gpio3 18 GPIO_ACTIVE_LOW>;  /* GPIO_AD_19 */
+		sample-rate = <48000>;
+		audio-format = "dsp-tdm";
+		volume-max-reg = <0xcf>;
+		zone0-channels = <0 1>;
+		zone1-channels = <2 3>;
 		status = "okay";
 	};
 
@@ -256,6 +264,12 @@
 		compatible = "ti,pcm1862";
 		reg = <0x4a>;
 		int-gpios = <&gpio3 29 GPIO_ACTIVE_LOW>;   /* GPIO_AD_30 */
+		input-mux = "vin1";
+		audio-format = "i2s";
+		word-length = <24>;
+		pga-smooth;
+		pga-zero-cross;
+		auto-clock-detect;
 		status = "okay";
 	};
 
@@ -263,6 +277,11 @@
 		compatible = "nxp,tef6686";
 		reg = <0x64>;
 		reset-gpios = <&gpio3 28 GPIO_ACTIVE_LOW>; /* GPIO_AD_29 (DNP 0-Ohm) */
+		default-freq-khz = <98500>;
+		fm-min-khz = <87500>;
+		fm-max-khz = <108000>;
+		fm-step-khz = <200>;
+		rds-enabled;
 		status = "okay";
 	};
 };

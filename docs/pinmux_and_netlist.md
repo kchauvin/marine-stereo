@@ -210,7 +210,7 @@ Every `BT_CFG` ball carries a **`47 kΩ` pull-down to `GND`** (`12'h000`). Only 
 | Ball | Pad Name | IO Rail | ALT | Zephyr Pinctrl Label | Net Name | Dir | Pull / Term | Destination |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | `N12` | `GPIO_AD_00` | `NVCC_GPIO` | `ALT10` | `iomuxc_gpio_ad_00_gpio8_io31` | `PWR_FAIL_IRQ_N` | In | Monitors `/HW_MUTE` wire directly (`< 5 µs` edge IRQ) | `/HW_MUTE` (`U7.1 /RESET`, `U12.60 STBY_N`, `U13.17 XSMT`) |
-| `R14` | `GPIO_AD_01` | `NVCC_GPIO` | `ALT10` | `iomuxc_gpio_ad_01_gpio9_io00` | `MCU_UNMUTE` | Out | Drives `/HW_MUTE` through `4.7 kΩ` series (`47 kΩ` PD at `/HW_MUTE`) | `R_MUTE` -> `/HW_MUTE` (`U7` overrides low if `VIN < 6.22 V`) |
+| `R14` | `GPIO_AD_01` | `NVCC_GPIO` | `ALT10` | `iomuxc_gpio_ad_01_gpio9_io00` | `MCU_UNMUTE` | Out | Drives `/HW_MUTE` through `4.7 kΩ` series (`47 kΩ` PD at `/HW_MUTE`) | `R12` -> `/HW_MUTE` (`U7` overrides low on ~23% droop or `VIN < 6.49 V`, `~0.30 V` hyst) |
 | `R13` | `GPIO_AD_02` | `NVCC_GPIO` | `ALT10` | `iomuxc_gpio_ad_02_gpio9_io01` | `AMP_PD_N` | Out | `47 kΩ` PD to `GND` (never pull up at boot) | `U12.59 PD_N` (`TAS6584QPHDRQ1`) |
 | `P15` | `GPIO_AD_03` | `NVCC_GPIO` | `ALT10` | `iomuxc_gpio_ad_03_gpio9_io02` | `REM_OUT_EN` | Out | `10 kΩ` PD to `GND` | `U11.2 EN1` |
 | `P13` | `GPIO_AD_05` | `NVCC_GPIO` | `ALT10` | `iomuxc_gpio_ad_05_gpio9_io04` | `ANT_PWR_EN` | Out | `10 kΩ` PD to `GND` | `U11.3 EN2` |
@@ -259,21 +259,24 @@ Every `BT_CFG` ball carries a **`47 kΩ` pull-down to `GND`** (`12'h000`). Only 
 | **`U14` `PCM1862DBTR`** (RCA Line-In ADC) | `SAI1 RX` | `RT1176` Master (`MCLK = 12.288 MHz`, `3.072 MHz` BCLK) | `48.000 kHz` I²S | Locked to `SAI1` TX frame/bit clock — **0 ASRC pairs used** |
 | **`U13` `PCM5102AQPWRQ1`** (RCA Pre-Out DAC) | `SAI2 TX` | `RT1176` Master (`BCK = 3.072 MHz`, internal PLL) | `48.000 kHz` I²S | Locked to `48 kHz` Audio PLL (`SAI2` TX) |
 | **`MOD1` `BM83SM1-00AA`** (BT 5.0 A2DP) | `SAI2 RX` | `BM83` Clock Master (phone BT clock) | `44.1 / 48 kHz` I²S | **Hardware ASRC Pair A** resamples to `48.000 kHz` |
-| **`U15` `TEF6686HN/V205`** (FM + RDS) | `SAI3 RX` | `TEF6686` Clock Master (`9.216 MHz` `U15.32 XTAL_IN` CMOS osc) | `48.000 kHz` I²S | **Hardware ASRC Pair B** resamples to `48.000 kHz` |
+| **`U15` `TEF6686HN/V205`** (FM + RDS) | `SAI3 RX` | `TEF6686` Clock Master (`9.216 MHz` `ABM3B-9.216MHZ-16-D4Y-T`, `32:XTAL_IN` ↔ `1:VDDA_IFADC` `TEF_VDDA_3V3`) | `48.000 kHz` I²S | **Hardware ASRC Pair B** resamples to `48.000 kHz` |
 
 ### 4.2 `/HW_MUTE` Zero-Pop Hard Breaker Supervisor Netlist
 
 ```text
-VIN_RAW (upstream of Q1 / LM74800-Q1 ideal diode)
-  └──[D_PF_REV: BAT54HT1G]──[R_PF1: 100kΩ 1%]──┬──> U7.2 (TLV840MADL30DBVRQ1 VDD, trip = 6.22 V)
-                                               ├──[R_PF2: 100kΩ 1%]──> PGND
-                                               └──[D_PF_CLAMP: MMSZ5231B 5.1V || 10 nF]──> PGND
+VIN_RAW (upstream of Q1 / LM74800-Q1 ideal diode; UVLO lowered to 6.22V rise / 5.67V fall via R7=24.9kΩ)
+  └──[D2: BAS21HT1G 250V]──┬──[R8: 100kΩ 1%]──> PF_FAST ──[R9: 10kΩ || C7: 10nF]──> GND   (τ = 91 µs)
+                           └──[R10: 133kΩ 1%]─> PF_ENV  ──[R168: 10kΩ || C198: 10µF]──> GND (0.778×, τ = 93 ms)
+3V3_DIG ──[R169: 48.7kΩ 1%]──> PF_REF ──[R170: 10kΩ || C199: 100nF]──> GND (0.565 V => 6.49 V fall / 6.79 V rise)
 
-U7.1 (/RESET open-drain active-low) ─┬──> /HW_MUTE Node <──[47kΩ PD]── GND
-                                     ├──> U1.N12 (PWR_FAIL_IRQ_N) [Falling-edge IRQ: log & FRAM flush]
-                                     ├──> U12.60 (TAS6584QPHDRQ1 STBY_N) [Hard mute < 5 µs]
-                                     ├──> U13.17 (PCM5102AQPWRQ1 XSMT) [104-sample clickless mute]
-                                     └──<──[4.7kΩ series]── U1.R14 (MCU_UNMUTE, 0V at POR/mute)
+U7A (LM393LVQDGKRQ1: IN1+=PF_FAST, IN1-=PF_ENV)  ──> OUT1 (600 ns open-drain, ~23% fast droop) ─┐
+U7B (LM393LVQDGKRQ1: IN2+=PF_FAST, IN2-=PF_REF) ──> OUT2 (600 ns open-drain, 6.49 V fall floor) ─┴──> /HW_MUTE
+  ├── [R173: 1.0MΩ]──> PF_FAST (~27 mV / ~0.30 V snap hysteresis on both comparators)
+  ├── [R11: 47kΩ PD]──> GND
+  ├── U1.N12 (PWR_FAIL_IRQ_N) [Falling-edge IRQ: log & FRAM flush]
+  ├── U12.60 (TAS6584QPHDRQ1 STBY_N) [Halts switching immediately]
+  ├── U13.17 (PCM5102AQPWRQ1 XSMT) [104-sample / 2.17 ms clickless mute]
+  └── [R12: 4.7kΩ series]── U1.R14 (MCU_UNMUTE, 0V at POR/mute)
 ```
 
 * **`U1.R13` (`AMP_PD_N`) -> `U12.59` (`TAS6584QPHDRQ1.PD_N`):** Pulled down via `47 kΩ` to `GND` (zero pull-up) so the amplifier stays cleanly in Power-Down until `U1` releases `PD_N` and runs `TAS6584` DC load diagnostics.
@@ -302,12 +305,12 @@ U7.1 (/RESET open-drain active-low) ─┬──> /HW_MUTE Node <──[47kΩ PD
 | | | `3` / `4` | `SPK_Z1_R+` / `SPK_Z1_R-` | Zone 1 Right BTL (`U12` Ch2 after `WE-MAPI` LC filter + CM choke) |
 | | | `5` / `6` | `SPK_Z2_L+` / `SPK_Z2_L-` | Zone 2 Left BTL (`U12` Ch3 after `WE-MAPI` LC filter + CM choke) |
 | | | `7` / `8` | `SPK_Z2_R+` / `SPK_Z2_R-` | Zone 2 Right BTL (`U12` Ch4 after `WE-MAPI` LC filter + CM choke) |
-| **`J_AUX_PRE`** | Deutsch `DT04-6P-L012` (to `J_AUX_INT` `JST-XH` 6p) | `1` | `AUX_IN_L` | Stereo RCA Line-In Left center (`AC-coupled` -> `OPA1678-Q1` non-inv) |
-| | | `2` | `AUX_IN_R` | Stereo RCA Line-In Right center (`AC-coupled` -> `OPA1678-Q1` non-inv) |
-| | | `3` | `AUX_IN_SHIELD` | RCA Line-In shield (`100 Ω || 100 nF` to `AGND`, pseudo-diff inv sense for ground-loop rejection) |
+| **`J_AUX_PRE`** | Deutsch `DT04-6P-L012` (to `J_AUX_INT` `JST-XH` 6p) | `1` | `AUX_IN_L` | Stereo RCA Line-In Left center (`22 µF BP 105 °C` AC-coupled -> `0.357×` `OPA1678-Q1` `IN+`, `OPA_VBIAS 2.15 V`) |
+| | | `2` | `AUX_IN_R` | Stereo RCA Line-In Right center (`22 µF BP 105 °C` AC-coupled -> `0.357×` `OPA1678-Q1` `IN+`, `OPA_VBIAS 2.15 V`) |
+| | | `3` | `AUX_IN_SHIELD` | RCA Line-In shield (`100 Ω || 100 nF` to `AGND` + symmetric `22 µF BP 105 °C` AC-coupling -> `0.357×` `OPA1678-Q1` `IN-`) |
 | | | `4` | `PRE_OUT_L` | `U13.6 VOUTL` (`PCM5102A-Q1`) via `470 Ω` + `2.2 nF` RC EMI filter (`2.1 Vrms`, capless) |
 | | | `5` | `PRE_OUT_R` | `U13.7 VOUTR` (`PCM5102A-Q1`) via `470 Ω` + `2.2 nF` RC EMI filter (`2.1 Vrms`, capless) |
-| | | `6` | `PRE_OUT_AGND` | Quiet `AGND` reference tied strictly at `U13` `CPGND`/`AGND` star node |
+| | | `6` | `PRE_OUT_RET` | Ground-loop lifted pre-out return (`R174 = 10 Ω 1206 || C208 = 100 nF` to `AGND`, blocks `CMC1` bypass) |
 | **`J_N2K`** | Amphenol LTW `M12A-05PMMP-SF8001` (M12 Micro-C 5p Male) | `1` | `N2K_SHIELD` | Coupled via `10 nF / 2 kV` + `1 MΩ` bleed to `CHASSIS_GND` (DC-isolated from `PGND` and `GND_ISO`) |
 | | | `2` | `N2K_NET_S` (`+12 V`) | `9–16 V` N2K bus power -> reverse-polarity diode `S1M` + `SMBJ36A` -> `U5` `TPS7A1650DGNR` (`5V0_N2K`, `ISO1042.8 VCC2`) |
 | | | `3` | `N2K_NET_C` (`GND_ISO`) | Isolated N2K return (`U5.4/9 GND`, `U4.5 GND2`; `>= 2.5 mm` creepage moat from main `GND`) |

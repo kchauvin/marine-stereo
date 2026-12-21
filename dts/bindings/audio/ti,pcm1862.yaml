@@ -11,3 +11,46 @@ properties:
   int-gpios:
     type: phandle-array
     description: Open-drain active-low interrupt output (U14A.21 GPIO1/INTA).
+
+  input-mux:
+    type: string
+    default: "vin1"
+    enum:
+      - "vin1"
+      - "vin2"
+      - "vin3"
+      - "vin4"
+      - "diff-vin1-2"
+    description: Analog input multiplexer selection for ADC1 L/R.
+
+  audio-format:
+    type: string
+    default: "i2s"
+    enum:
+      - "i2s"
+      - "left-j"
+      - "right-j"
+      - "tdm"
+    description: Serial audio interface format.
+
+  word-length:
+    type: int
+    default: 24
+    enum:
+      - 16
+      - 20
+      - 24
+      - 32
+    description: Transmit audio word length in bits.
+
+  pga-smooth:
+    type: boolean
+    description: Enable smooth PGA gain ramping to suppress audible zipper noise.
+
+  pga-zero-cross:
+    type: boolean
+    description: Enable zero-crossing detection for PGA gain updates.
+
+  auto-clock-detect:
+    type: boolean
+    description: Enable automatic clock rate detection in CLK_CTRL (0x20).

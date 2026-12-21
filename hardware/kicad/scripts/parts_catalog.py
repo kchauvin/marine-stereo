@@ -212,12 +212,11 @@ def build_symbol_library(rt1176_sym_path: str) -> Dict[str, SymbolDef]:
     )
     add(
         make_ic_symbol(
-            "TLV840MADL30DBVRQ1", "U", "TLV840MADL30DBVRQ1",
-            "Package_TO_SOT_SMD:SOT-23-5",
-            "Texas Instruments", "TLV840MADL30DBVRQ1", "Fast-Response (400 ns) 3.0 V Power-Fail Reset Supervisor",
-            left_pins=[("2", "VDD", "power_in"), ("4", "~{MR}", "input"), ("5", "CT", "passive")],
-            right_pins=[("1", "~{RESET}", "open_collector")],
-            bottom_pins=[("3", "GND", "power_in")],
+            "LM393LVQDGKRQ1", "U", "LM393LVQDGKRQ1",
+            "Package_SO:VSSOP-8_3x3mm_P0.65mm",
+            "Texas Instruments", "LM393LVQDGKRQ1", "Automotive Dual Rail-to-Rail Open-Drain Comparator (600 ns, 1.65-5.5 V, VSSOP-8)",
+            left_pins=[("3", "IN1+", "input"), ("2", "IN1-", "input"), ("5", "IN2+", "input"), ("6", "IN2-", "input")],
+            right_pins=[("8", "V+", "power_in"), ("1", "OUT1", "open_collector"), ("7", "OUT2", "open_collector"), ("4", "GND", "power_in")],
         )
     )
     add(
@@ -433,7 +432,7 @@ def build_symbol_library(rt1176_sym_path: str) -> Dict[str, SymbolDef]:
     add(
         make_ic_symbol(
             "OPA1678Q", "U", "OPA1678Q",
-            "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+            "Package_SO:VSSOP-8_3x3mm_P0.65mm",
             "Texas Instruments", "OPA1678QDGKRQ1", "Automotive Low-Noise Rail-to-Rail Dual Op-Amp (Aux Diff RX)",
             left_pins=[("3", "INA+", "input"), ("2", "INA-", "input"), ("5", "INB+", "input"), ("6", "INB-", "input")],
             right_pins=[("8", "V+", "power_in"), ("1", "OUTA", "output"), ("7", "OUTB", "output"), ("4", "V-", "power_in")],
@@ -442,7 +441,7 @@ def build_symbol_library(rt1176_sym_path: str) -> Dict[str, SymbolDef]:
     add(
         make_ic_symbol(
             "TEF6686HN_V205", "U", "TEF6686HN/V205",
-            "Package_DFN_QFN:HVQFN-32-1EP_7x7mm_P0.65mm_EP5.3x5.3mm",
+            "Package_DFN_QFN:QFN-32-1EP_5x5mm_P0.5mm_EP3.6x3.6mm",
             "NXP Semiconductors", "TEF6686HN/V205", "DSP Marine/Automotive FM + RDS Tuner IC (HVQFN-32)",
             left_pins=[
                 ("7", "VDDA_RF", "power_in"),
@@ -598,11 +597,11 @@ def build_symbol_library(rt1176_sym_path: str) -> Dict[str, SymbolDef]:
     # 6. CMCs, ESD Arrays, Crystals, Oscillators
     add(
         make_ic_symbol(
-            "CMC_PWR", "L", "WE-CMBXL",
-            "Inductor_THT:L_CommonMode_Wuerth_WE-CMB-XL",
-            "Wurth Elektronik", "7448261004", "15 A High-Current Conducted EMI Common-Mode Choke",
-            left_pins=[("1", "1", "passive"), ("4", "4", "passive")],
-            right_pins=[("2", "2", "passive"), ("3", "3", "passive")],
+            "CMC_PWR", "L", "PH9455.105NL",
+            "Inductor_THT:L_CommonMode_PulseElectronics_PH9455x105NL_1",
+            "Pulse Electronics", "PH9455.105NL", "1.0 mH 22 A 2.1 mOhm Compact Vertical Common-Mode Power Line Choke (30x19 mm; RTV retention)",
+            left_pins=[("1", "1", "passive"), ("2", "2", "passive")],
+            right_pins=[("4", "4", "passive"), ("3", "3", "passive")],
         )
     )
     add(
@@ -683,14 +682,14 @@ def build_symbol_library(rt1176_sym_path: str) -> Dict[str, SymbolDef]:
         )
 
     conn("CONN_4P", "Mega-Fit_4p", "Connector_Molex:Molex_Mega-Fit_76829-0104_2x02_P5.70mm_Vertical",
-         "Molex", "105310-1104", "Internal 4-Pin Power / Trigger Harness Header", 4,
-         ["VBAT_RAW", "PGND", "12V_REM_OUT", "12V_ANT_PWR"])
+         "Molex", "172065-0304", "Internal 4-Pin Mega-Fit Power / Trigger Harness Header (23 A/pin)", 4,
+         ["VBAT_RAW", "PGND_RAW", "12V_REM_OUT", "12V_ANT_PWR"])
     conn("CONN_8P_MF", "Mini-Fit_Jr_8p", "Connector_Molex:Molex_Mini-Fit_Jr_5566-08A_2x04_P4.20mm_Vertical",
          "Molex", "0039281083", "Internal 8-Pin Speaker BTL Output Header", 8,
          ["Z1_L+", "Z1_L-", "Z1_R+", "Z1_R-", "Z2_L+", "Z2_L-", "Z2_R+", "Z2_R-"])
     conn("CONN_6P_XH", "JST-XH_6p", "Connector_JST:JST_XH_B6B-XH-A_1x06_P2.50mm_Vertical",
          "JST", "B6B-XH-A(LF)(SN)", "Internal 6-Pin RCA Aux Line-In & Pre-Out Header", 6,
-         ["AUX_IN_L", "AUX_IN_R", "AUX_IN_SHIELD", "PRE_OUT_L", "PRE_OUT_R", "PRE_OUT_AGND"])
+         ["AUX_IN_L", "AUX_IN_R", "AUX_IN_SHIELD", "PRE_OUT_L", "PRE_OUT_R", "PRE_OUT_RET"])
     conn("CONN_5P_N2K", "M12_MicroC_5p", "Connector_M12:M12_Amphenol_LTW_M12A-05PMMP-SF8001",
          "Amphenol LTW", "M12A-05PMMP-SF8001", "IP68 M12 A-Coded 5-Pin NMEA 2000 Drop Connector", 5,
          ["SHIELD", "NET_S(+12V)", "NET_C(GND_ISO)", "CAN_H", "CAN_L"])

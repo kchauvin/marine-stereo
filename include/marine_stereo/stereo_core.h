@@ -40,6 +40,7 @@ struct stereo_state {
 	struct stereo_zone zones[STEREO_NUM_ZONES];
 	bool global_mute;
 	bool hw_mute_active;
+	bool vbat_droop_mute;
 	uint8_t amp_fault_mask;
 	bool rem_fault_active;
 	struct tef6686_status fm;

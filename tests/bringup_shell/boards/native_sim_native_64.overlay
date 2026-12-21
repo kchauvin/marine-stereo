@@ -1,0 +1,2 @@
+/* Reuse the application's native_sim hardware emulation overlay verbatim. */
+#include "../../../app/boards/native_sim.overlay"

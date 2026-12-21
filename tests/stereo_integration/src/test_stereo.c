@@ -181,8 +181,8 @@ ZTEST(stereo_suite, test_fusion_cmd_loopback_to_tas6584_and_tef6686)
 	pump_can();
 	pump_can();
 
-	zassert_ok(emul_tas6584_get_reg(emul_amp, 0x04U, &reg_val));
-	zassert_equal(reg_val, 18U, "reg_val=%u (n=%d, rx_vol=%u, got=%d)",
+	zassert_ok(emul_tas6584_get_reg(emul_amp, 0x05U, &reg_val));
+	zassert_equal(reg_val, 155U, "reg_val=%u (n=%d, rx_vol=%u, got=%d)",
 		      reg_val, n, rx_vol_z1, rx_got_volumes);
 	zassert_true(rx_got_volumes);
 	zassert_equal(rx_vol_z1, 18U);
@@ -238,8 +238,8 @@ ZTEST(stereo_suite, test_hw_mute_fault_injection_and_adc_telemetry)
 	hw_monitor_poll();
 	stereo_core_get_state(&st);
 	zassert_true(st.hw_mute_active);
-	zassert_ok(emul_tas6584_get_reg(emul_amp, 0x06U, &mute_reg));
-	zassert_equal(mute_reg, 0x0FU);
+	zassert_ok(emul_tas6584_get_reg(emul_amp, 0x04U, &mute_reg));
+	zassert_equal(mute_reg, 0xAAU);
 
 	/* Release /HW_MUTE and inject TAS6584 overtemp fault */
 	zassert_ok(gpio_emul_input_set(dev_gpio0, 1, 1));
@@ -248,8 +248,8 @@ ZTEST(stereo_suite, test_hw_mute_fault_injection_and_adc_telemetry)
 	stereo_core_get_state(&st);
 	zassert_false(st.hw_mute_active);
 	zassert_equal(st.amp_fault_mask, TAS6584_FAULT_OVERTEMP);
-	zassert_ok(emul_tas6584_get_reg(emul_amp, 0x06U, &mute_reg));
-	zassert_equal(mute_reg, 0x0FU);
+	zassert_ok(emul_tas6584_get_reg(emul_amp, 0x04U, &mute_reg));
+	zassert_equal(mute_reg, 0xAAU);
 
 	/* Inject ADC values: VBAT=540 mV -> 13.50 V, ANT=330 mV -> 60 mA, TEMP=900 mV -> 25.0 C */
 	zassert_ok(adc_emul_const_value_set(dev_adc0, 0, 540U));

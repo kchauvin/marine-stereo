@@ -34,9 +34,17 @@ struct fram_record {
 	uint32_t crc32;
 } __packed;
 
+#define VBAT_FLOOR_FALL_MV        6600U
+#define VBAT_FLOOR_RISE_MV        6900U
+#define VBAT_DROOP_TRIP_PCT       80U
+#define VBAT_DROOP_RECOV_PCT      95U
+#define VBAT_RECOV_STABLE_SAMPLES 3U
+
 static struct k_mutex g_lock;
 static struct stereo_state g_state;
 static struct n2k_ctx *g_n2k;
+static uint32_t g_vbat_env_mv;
+static uint8_t g_vbat_recover_cnt;
 
 static const struct device *const dev_fram = DEVICE_DT_GET(DT_ALIAS(eeprom_0));
 static const struct device *const dev_amp = DEVICE_DT_GET(DT_NODELABEL(tas6584));
@@ -79,11 +87,14 @@ static void load_defaults_locked(void)
 	g_state.zones[1].limit = TAS6584_VOLUME_MAX;
 	g_state.global_mute = false;
 	g_state.hw_mute_active = false;
+	g_state.vbat_droop_mute = false;
 	g_state.amp_fault_mask = 0U;
 	g_state.rem_fault_active = false;
 	g_state.fm.freq_khz = 98500U;
-	g_state.aux_gain_db = 0;
+	g_state.aux_gain_db = 9;
 	g_state.vbat_mv = 12800U;
+	g_vbat_env_mv = 12800U;
+	g_vbat_recover_cnt = 0U;
 	g_state.ant_ma = 45U;
 	g_state.amp_temp_dc = 320;
 	g_state.bt.play_status = BM83_PLAY_STOPPED;
@@ -95,10 +106,12 @@ static void load_defaults_locked(void)
 static void apply_hardware_locked(void)
 {
 	bool eff_mute = !g_state.power_on || g_state.global_mute ||
-			g_state.hw_mute_active || (g_state.amp_fault_mask != 0U);
+			g_state.hw_mute_active || g_state.vbat_droop_mute ||
+			(g_state.amp_fault_mask != 0U);
 
 	if (device_is_ready(dev_amp)) {
-		(void)tas6584_set_power(dev_amp, g_state.power_on && !g_state.hw_mute_active);
+		(void)tas6584_set_power(dev_amp, g_state.power_on &&
+					!g_state.hw_mute_active && !g_state.vbat_droop_mute);
 		for (uint8_t z = 0; z < STEREO_NUM_ZONES; z++) {
 			uint8_t capped = MIN(g_state.zones[z].volume, g_state.zones[z].limit);
 
@@ -121,7 +134,8 @@ static void apply_hardware_locked(void)
 	}
 	if (gpio_is_ready_dt(&gpio_rem_en)) {
 		(void)gpio_pin_set_dt(&gpio_rem_en,
-				      (g_state.power_on && !g_state.hw_mute_active) ? 1 : 0);
+				      (g_state.power_on && !g_state.hw_mute_active &&
+				       !g_state.vbat_droop_mute) ? 1 : 0);
 	}
 	if (gpio_is_ready_dt(&gpio_ant_en)) {
 		(void)gpio_pin_set_dt(&gpio_ant_en,
@@ -281,7 +295,8 @@ void stereo_core_build_fusion_snapshot(const struct stereo_state *st,
 {
 	memset(snap, 0, sizeof(*snap));
 	snap->power_on = st->power_on;
-	snap->muted = st->global_mute || st->hw_mute_active || (st->amp_fault_mask != 0U);
+	snap->muted = st->global_mute || st->hw_mute_active || st->vbat_droop_mute ||
+		      (st->amp_fault_mask != 0U);
 	snap->active_source_id = (uint8_t)st->source;
 	snap->zone_vol[0] = st->zones[0].volume;
 	snap->zone_vol[1] = st->zones[1].volume;
@@ -416,11 +431,58 @@ void stereo_core_set_rem_fault(bool active)
 
 void stereo_core_set_telemetry(uint32_t vbat_mv, uint32_t ant_ma, int16_t amp_temp_dc)
 {
+	bool changed = false;
+	bool droop_mute;
+
 	k_mutex_lock(&g_lock, K_FOREVER);
+	droop_mute = g_state.vbat_droop_mute;
+	if (vbat_mv > 0U) {
+		if (g_vbat_env_mv == 0U) {
+			g_vbat_env_mv = vbat_mv;
+		}
+		if (vbat_mv < VBAT_FLOOR_FALL_MV ||
+		    (g_vbat_env_mv >= VBAT_FLOOR_RISE_MV &&
+		     (vbat_mv * 100U) < (g_vbat_env_mv * VBAT_DROOP_TRIP_PCT))) {
+			droop_mute = true;
+			g_vbat_recover_cnt = 0U;
+			/* Decay envelope slowly while tripped so a step drop stays muted */
+			g_vbat_env_mv = ((g_vbat_env_mv * 15U) + vbat_mv) / 16U;
+		} else {
+			if (vbat_mv > g_vbat_env_mv) {
+				g_vbat_env_mv = ((g_vbat_env_mv * 3U) + vbat_mv) / 4U;
+			} else {
+				g_vbat_env_mv = ((g_vbat_env_mv * 7U) + vbat_mv) / 8U;
+			}
+			if (droop_mute) {
+				if (vbat_mv >= VBAT_FLOOR_RISE_MV &&
+				    (vbat_mv * 100U) >= (g_vbat_env_mv * VBAT_DROOP_RECOV_PCT)) {
+					g_vbat_recover_cnt++;
+					if (g_vbat_recover_cnt >= VBAT_RECOV_STABLE_SAMPLES) {
+						droop_mute = false;
+						g_vbat_recover_cnt = 0U;
+					}
+				} else {
+					g_vbat_recover_cnt = 0U;
+				}
+			}
+		}
+	}
+
 	g_state.vbat_mv = vbat_mv;
 	g_state.ant_ma = ant_ma;
 	g_state.amp_temp_dc = amp_temp_dc;
+	if (g_state.vbat_droop_mute != droop_mute) {
+		g_state.vbat_droop_mute = droop_mute;
+		changed = true;
+		apply_hardware_locked();
+	}
 	k_mutex_unlock(&g_lock);
+
+	if (changed && droop_mute) {
+		LOG_WRN("VBAT fast droop/brownout (%u mV) - outputs muted", vbat_mv);
+	} else if (changed && !droop_mute) {
+		LOG_INF("VBAT recovered (%u mV) - droop mute released", vbat_mv);
+	}
 }
 
 int stereo_core_tune_fm(uint32_t freq_khz)
