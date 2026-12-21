@@ -17,11 +17,20 @@
 struct pcm1862_emul_data {
 	uint8_t regs[128];
 	uint8_t cur_reg;
+	uint8_t cur_page;
 };
 
 struct pcm1862_emul_cfg {
 	uint16_t addr;
 };
+
+static void pcm1862_emul_reset(struct pcm1862_emul_data *data)
+{
+	memset(data->regs, 0, sizeof(data->regs));
+	data->cur_page = 0x00U;
+	data->regs[PCM1862_REG_SUPPLY_STATUS] =
+		PCM1862_SUPPLY_DVDD | PCM1862_SUPPLY_AVDD | PCM1862_SUPPLY_LDO;
+}
 
 static int pcm1862_emul_transfer(const struct emul *target, struct i2c_msg *msgs,
 				 int num_msgs, int addr)
@@ -45,7 +54,19 @@ static int pcm1862_emul_transfer(const struct emul *target, struct i2c_msg *msgs
 		}
 		data->cur_reg = msgs[0].buf[0] & 0x7FU;
 		for (uint32_t i = 1; i < msgs[0].len; i++) {
-			data->regs[(data->cur_reg + i - 1U) & 0x7FU] = msgs[0].buf[i];
+			uint8_t r = (uint8_t)((data->cur_reg + i - 1U) & 0x7FU);
+			uint8_t v = msgs[0].buf[i];
+
+			if (r == PCM1862_REG_PAGE) {
+				if (v == PCM1862_PAGE_RESET_VAL) {
+					pcm1862_emul_reset(data);
+				} else {
+					data->cur_page = v;
+					data->regs[r] = v;
+				}
+			} else if (data->cur_page == 0x00U && r != PCM1862_REG_SUPPLY_STATUS) {
+				data->regs[r] = v;
+			}
 		}
 		return 0;
 	}
@@ -83,7 +104,8 @@ static int emul_pcm1862_init(const struct emul *target, const struct device *par
 	struct pcm1862_emul_data *data = target->data;
 
 	ARG_UNUSED(parent);
-	memset(data, 0, sizeof(*data));
+	data->cur_reg = 0U;
+	pcm1862_emul_reset(data);
 	return 0;
 }
 
