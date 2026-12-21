@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <export version="E">
   <design>
-    <source>/Users/rob/Documents/GitHub/marine-stereo/hardware/kicad/marine_stereo_v1.kicad_sch</source>
-    <date>2026-12-19T18:33:58</date>
+    <source>c:\Users\Kevin\projects\marine-stereo\hardware\kicad\marine_stereo_v1.kicad_sch</source>
+    <date>2026-12-20T16:37:13</date>
     <tool>Eeschema 10.0.9</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -6339,7 +6339,7 @@
       <property name="Sheetname" value="02 MCU, Memory &amp; Debug"/>
       <property name="Sheetfile" value="02_MCU_Memory_Debug.kicad_sch"/>
       <sheetpath names="/02 MCU, Memory &amp; Debug/" tstamps="/1109944d-d266-5f20-94aa-2af9c1994abc/"/>
-      <tstamps>2348ebac-6fc8-5996-b248-3e9cc909e32b 4cc44c1c-3249-59d6-80ec-2f780800fb12 351125d6-8d54-57ce-bca3-31f606da5bf2 731cbf7c-88d5-5f44-a733-22c53ab139ae 33278935-3b59-55b3-80d9-ad149c00741d dbe3fa2d-8936-5341-81d2-57f70fdb0113 1fe88fb6-b844-57e4-8e44-0978d7d2e6a8 393e2c20-510c-5c6c-a56d-405b460e8336 118a29c4-7643-5a97-a1c9-6342a0b3496a 0ed70117-4946-5bf0-a9b8-ebb1a24d438e 2270ea90-0f4e-5974-87b6-664c35d1eb1d 0e997d94-0cb2-506b-bdb7-de8d9f0feeaa</tstamps>
+      <tstamps>351125d6-8d54-57ce-bca3-31f606da5bf2 2348ebac-6fc8-5996-b248-3e9cc909e32b 0ed70117-4946-5bf0-a9b8-ebb1a24d438e 1fe88fb6-b844-57e4-8e44-0978d7d2e6a8 731cbf7c-88d5-5f44-a733-22c53ab139ae dbe3fa2d-8936-5341-81d2-57f70fdb0113 4cc44c1c-3249-59d6-80ec-2f780800fb12 393e2c20-510c-5c6c-a56d-405b460e8336 118a29c4-7643-5a97-a1c9-6342a0b3496a 33278935-3b59-55b3-80d9-ad149c00741d 2270ea90-0f4e-5974-87b6-664c35d1eb1d 0e997d94-0cb2-506b-bdb7-de8d9f0feeaa</tstamps>
       <units>
         <unit name="A">
           <pins>
