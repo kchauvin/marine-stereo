@@ -26,6 +26,13 @@ struct tas6584_emul_cfg {
 	uint16_t addr;
 };
 
+static void tas6584_emul_reset(struct tas6584_emul_data *data)
+{
+	memset(data->regs, 0, sizeof(data->regs));
+	data->regs[TAS6584_REG_CH_STATE_CTRL] = TAS6584_ALL_STATE_HIZ;
+	data->regs[TAS6584_REG_CHANNEL_STATE] = TAS6584_ALL_STATE_HIZ;
+}
+
 static int tas6584_emul_transfer(const struct emul *target, struct i2c_msg *msgs,
 				 int num_msgs, int addr)
 {
@@ -49,9 +56,22 @@ static int tas6584_emul_transfer(const struct emul *target, struct i2c_msg *msgs
 		data->cur_reg = msgs[0].buf[0] & 0x7FU;
 		for (uint32_t i = 1; i < msgs[0].len; i++) {
 			uint8_t r = (uint8_t)((data->cur_reg + i - 1U) & 0x7FU);
+			uint8_t v = msgs[0].buf[i];
 
-			if (r != TAS6584_REG_DEVICE_ID) {
-				data->regs[r] = msgs[0].buf[i];
+			if (r == TAS6584_REG_MODE_CTRL && (v & TAS6584_MODE_RESET) != 0U) {
+				tas6584_emul_reset(data);
+				continue;
+			}
+			if (r == TAS6584_REG_MISC_CTRL3 && (v & TAS6584_MISC3_CLEAR_FAULT) != 0U) {
+				data->regs[TAS6584_REG_CHANNEL_FAULT] = 0U;
+				data->regs[TAS6584_REG_GLOB_FAULT1] = 0U;
+				data->regs[TAS6584_REG_GLOB_FAULT2] = 0U;
+				data->regs[TAS6584_REG_WARN] = 0U;
+				v &= (uint8_t)~TAS6584_MISC3_CLEAR_FAULT;
+			}
+			data->regs[r] = v;
+			if (r == TAS6584_REG_CH_STATE_CTRL) {
+				data->regs[TAS6584_REG_CHANNEL_STATE] = v;
 			}
 		}
 		return 0;
@@ -89,7 +109,32 @@ int emul_tas6584_inject_fault(const struct emul *target, uint8_t fault_mask)
 		return -EINVAL;
 	}
 	data = target->data;
-	data->regs[TAS6584_REG_FAULT_STATUS] = fault_mask;
+	data->regs[TAS6584_REG_CHANNEL_FAULT] = 0U;
+	data->regs[TAS6584_REG_GLOB_FAULT1] = 0U;
+	data->regs[TAS6584_REG_GLOB_FAULT2] = 0U;
+	data->regs[TAS6584_REG_WARN] = 0U;
+
+	if ((fault_mask & TAS6584_FAULT_OVERCURRENT) != 0U) {
+		data->regs[TAS6584_REG_CHANNEL_FAULT] |= BIT(7);
+	}
+	if ((fault_mask & TAS6584_FAULT_DC_DETECT) != 0U) {
+		data->regs[TAS6584_REG_CHANNEL_FAULT] |= BIT(3);
+	}
+	if ((fault_mask & TAS6584_FAULT_CLOCK) != 0U) {
+		data->regs[TAS6584_REG_GLOB_FAULT1] |= TAS6584_GFAULT1_CLOCK;
+	}
+	if ((fault_mask & TAS6584_FAULT_PVDD_UV) != 0U) {
+		data->regs[TAS6584_REG_GLOB_FAULT1] |= TAS6584_GFAULT1_PVDD_UV;
+	}
+	if ((fault_mask & TAS6584_FAULT_PVDD_OV) != 0U) {
+		data->regs[TAS6584_REG_GLOB_FAULT1] |= TAS6584_GFAULT1_PVDD_OV;
+	}
+	if ((fault_mask & TAS6584_FAULT_OVERTEMP) != 0U) {
+		data->regs[TAS6584_REG_GLOB_FAULT2] |= TAS6584_GFAULT2_OTSD;
+	}
+	if ((fault_mask & TAS6584_WARN_CLIP_OTW) != 0U) {
+		data->regs[TAS6584_REG_WARN] |= BIT(4);
+	}
 	return 0;
 }
 
@@ -102,9 +147,8 @@ static int emul_tas6584_init(const struct emul *target, const struct device *par
 	struct tas6584_emul_data *data = target->data;
 
 	ARG_UNUSED(parent);
-	memset(data, 0, sizeof(*data));
-	data->regs[TAS6584_REG_DEVICE_ID] = TAS6584_DEVICE_ID_VAL;
-	data->regs[TAS6584_REG_MUTE] = TAS6584_MUTE_ALL_MASK;
+	data->cur_reg = 0U;
+	tas6584_emul_reset(data);
 	return 0;
 }
 
