@@ -11,3 +11,27 @@ properties:
   reset-gpios:
     type: phandle-array
     description: Optional DNP reset strap connected to U15.28 GPIO_0 via 0-Ohm jumper.
+
+  default-freq-khz:
+    type: int
+    default: 98500
+    description: Default FM tuner frequency at boot in kHz.
+
+  fm-min-khz:
+    type: int
+    default: 87500
+    description: Regional FM band lower bound in kHz (e.g. 87500 US/EU, 76000 JP).
+
+  fm-max-khz:
+    type: int
+    default: 108000
+    description: Regional FM band upper bound in kHz (e.g. 108000 US/EU, 95000 JP).
+
+  fm-step-khz:
+    type: int
+    default: 200
+    description: Regional FM channel spacing in kHz (200 US, 100 EU).
+
+  rds-enabled:
+    type: boolean
+    description: Enable the TEF6686 RDS Group 0A/2A decoder at initialization.
